@@ -1,13 +1,24 @@
-name: ci
+name: Rate My Accessibility CI
+
+on:
+  push:
+    branches: [main, issue-15-JWT]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-on:
 
 jobs:
   test:
+    name: Build, lint, and acceptance tests
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:18
@@ -22,40 +33,65 @@ jobs:
           --health-retries 5
         ports:
           - 5432:5432
-    
+
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/playwright_test
+      DATABASE_URL_POOLED: postgresql://postgres:postgres@localhost:5432/playwright_test
       AUTH_SECRET: thisisanauthsecretfortestingonly
       AUTH_URL: http://localhost:3000
+      APP_URL: http://localhost:3000
       PLAYWRIGHT_TEST_BASE_URL: http://localhost:3000
-      NODE_ENV: test
-    
+      AUTH_TRUST_HOST: 'true'
+      EMAIL_CODE_SECRET: local-e2e-code-secret-not-for-production-12345
+      PLAYWRIGHT_E2E: '1'
+      EMAIL_DELIVERY_MODE: mock
+      EMAIL_TEST_OUTBOX: .test-emails
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          node-version: 22
+          cache: npm
+
       - name: Install dependencies
-        run: npm install
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+        run: npm ci
+
       - name: Generate Prisma Client
         run: npx prisma generate
+
+      - name: Check isolated test environment
+        run: npm run check:playwright-env
+
       - name: Run database migrations
         run: npx prisma migrate deploy
-      - name: Seed database
-        run: npm run seed
-      - name: Verify database connection
-        run: npx prisma db execute --stdin <<< "SELECT COUNT(*) FROM \"User\";"
+
+      - name: Seed dedicated acceptance-test users
+        run: npm run seed:playwright
+
       - name: Run ESLint
         run: npm run lint
+
       - name: Build Next.js application
         run: npm run build
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
       - name: Clean up session files
-        run: rm -rf tests/playwright-auth-sessions/*
-      # Playwright should start the server automatically using webServer config
-      - name: Run Playwright tests
+        run: rm -rf tests/playwright-auth-sessions/* .test-emails
+
+      # playwright.config.ts must define webServer to launch localhost:3000.
+      - name: Run Playwright acceptance tests
         run: npm run playwright
+
+      - name: Remove test email outbox
+        if: always()
+        run: rm -rf .test-emails
+
       - name: Upload Playwright report
         uses: actions/upload-artifact@v4
         if: always() && env.ACT != 'true'
@@ -63,8 +99,9 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
-      - name: Playwright Report Access Note
+          if-no-files-found: warn
+
+      - name: Playwright report access note
         if: always() && env.ACT != 'true'
         run: |
-          echo "::notice::To view the Playwright test report, download the 'playwright-report' artifact from the workflow run's summary page in GitHub Actions."
-     
+          echo "::notice::Download the 'playwright-report' artifact from this workflow run to view test results."
