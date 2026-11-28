@@ -9,7 +9,10 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "npx tsx src/seed.ts",
-    "playwright": "npx playwright test",
+    "playwright": "playwright test",
+    "playwright-development": "playwright test --ui",
+    "seed:playwright": "tsx tests/fixtures/seed.ts",
+    "check:playwright-env": "tsx tests/helpers/checkEnvironment.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
@@ -35,12 +38,14 @@
     "react-leaflet": "^5.0.0",
     "react-leaflet-cluster": "^4.1.3",
     "resend": "^6.38.1",
+    "server-only": "^0.0.1",
     "sweetalert": "^2.1.2",
     "sweetalert2": "^11.26.21",
     "ts-node": "^10.9.2",
     "yup": "^1.7.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.1",
     "@types/bcrypt": "^6.0.0",
     "@types/esri-leaflet": "^3.0.4",
     "@types/leaflet": "^1.9.22",

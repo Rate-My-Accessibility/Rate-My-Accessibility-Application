@@ -26,7 +26,14 @@ const SignUp = () => {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<SignUpForm>({ resolver: yupResolver(SignUpSchema) });
+  } = useForm<SignUpForm>({
+  resolver: yupResolver(SignUpSchema),
+  defaultValues: {
+    email: '',
+    password: '',
+    confirmPassword: '',
+  },
+});
 
   const onSubmit = async (data: SignUpForm) => {
     setError('');
@@ -153,7 +160,22 @@ const SignUp = () => {
                           Request a new code / change email
                         </Button>
                       )}
-                      <Button type="button" variant="warning" onClick={() => { restart(); reset(); }}>
+                      <Button
+                        type="button"
+                        variant="warning"
+                        onClick={() => {
+                          restart();
+
+                          reset({
+                            email: '',
+                            password: '',
+                            confirmPassword: '',
+                          });
+
+                          setMessage('');
+                          setError('');
+                        }}
+                      >
                         Reset
                       </Button>
                     </div>
