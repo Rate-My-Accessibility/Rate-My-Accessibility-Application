@@ -44,7 +44,7 @@ model EmailVerificationToken {
 model Elevator {
   id              Int           @id @default(autoincrement())
   name            String        @unique
-  photos          String[]
+  photos          String[]      @default([])
   // order: [speed, size, availability, crowding, reliability, cleanliness]
   scores          Float[]
   coordinates     Float[]
