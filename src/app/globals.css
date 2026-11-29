@@ -205,7 +205,7 @@ body {
 body.wrapper > main {
   flex: 1;
 }
-
+}
 :root {
   --nat-navbar-bg: rgb(0, 71, 48);
   --nat-navbar-bg-color: #004730;

@@ -13,7 +13,8 @@
     "playwright-development": "playwright test --ui",
     "seed:playwright": "tsx tests/fixtures/seed.ts",
     "check:playwright-env": "tsx tests/helpers/checkEnvironment.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "vercel-build": "prisma generate && prisma migrate deploy && next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
