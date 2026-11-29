@@ -34,10 +34,13 @@ async expectIncorrectCode() {
     }),
   ).toBeVisible();
 }
-  async expectSuccessfulSignup() {
-    await expect(this.page).toHaveURL(/\/list$/);
-    await expect(this.page.getByRole('heading', { name: 'Features', exact: true })).toBeVisible();
-  }
+async expectSuccessfulSignup() {
+  await expect(this.page).toHaveURL(/\/list$/);
+  await expect(this.page.getByRole('heading', {
+    name: 'Access Features',
+    exact: true,
+  })).toBeVisible();
+}
 async resetForm() {
   await this.page.getByRole('button', {
     name: 'Reset',
