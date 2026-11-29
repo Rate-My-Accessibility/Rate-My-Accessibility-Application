@@ -17,7 +17,7 @@ const updateFeatureScore = async (featureId: number) => {
     where: { id: featureId },
     data: {
       scoreAverages: means,
-      accessScore: accessScore(means, aspects) || 0, // TODO: Handle null case better? For now, 0 is simply an illegal AccessScore value that maps to N/A in the card.
+      accessScore: accessScore(means, aspects)
     }
   })
 }
