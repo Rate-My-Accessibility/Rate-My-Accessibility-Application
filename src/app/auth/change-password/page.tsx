@@ -113,12 +113,12 @@ const ChangePassword = () => {
                   <Form.Group className="form-group py-3">
                     <Row>
                       <Col>
-                        <Button type="submit" className="btn btn-primary">
+                        <Button id="auth-change" type="submit" className="btn btn-primary">
                           Change
                         </Button>
                       </Col>
                       <Col>
-                        <Button type="button" onClick={() => reset()} className="btn btn-warning float-right">
+                        <Button id="auth-reset" type="button" onClick={() => reset()} className="btn btn-warning float-right">
                           Reset
                         </Button>
                       </Col>
