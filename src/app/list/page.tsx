@@ -1,54 +1,63 @@
-import { Col, Container, Row, Table } from 'react-bootstrap';
-import { prisma } from '@/lib/prisma';
-// import StuffItem from '@/components/StuffItem';
-import { loggedInProtectedPage } from '@/lib/page-protection';
-import { auth } from '@/lib/auth';
-import ElevatorCard from '@/components/ElevatorCard';
+import { Container } from "react-bootstrap";
+import { prisma } from "@/lib/prisma";
+import FeatureCard from "@/components/FeatureCard";
+import Link from "next/link";
 
-/** Render a list of elevators for the logged in user. */
+/* Render the list of features for the logged in user. */
 const ListPage = async () => {
-  // Protect the page, only logged in users can access it.
-  // const session = await auth();
-  // loggedInProtectedPage(
-  //   session as {
-  //     user: { email: string; id: string; name: string };
-  //   } | null,
-  // );
-  //const owner = (session && session.user && session.user.email) || '';
-  const elevators = await prisma.elevator.findMany({
-    where: {}
-  })
-  const scores = elevators.map(async (elevator) => {
-    const ratings = await prisma.elevatorRating.findMany({
-      where: { elevatorName: elevator.name}
-    });
-    if (ratings.length === 0) {
-      return [];
+  const features = await prisma.feature.findMany({
+    orderBy: { name: "asc" },
+    select: {
+      id: true,
+      name: true,
+      type: true,
+      building: true,
+      accessScore: true,
+      scoreAverages: true,
+      featuredPhotos: { where: { priority: 1 }, take: 1 },
+      _count: { select: { reviews: true } },
     }
-    const averaged = [0, 0, 0, 0, 0, 0]
-    return averaged.map((_, i) => {
-      return ratings.reduce((acc, rating) => acc + rating.scores[i], 0) / ratings.length;
-    });
-  })
-  // const stuff = await prisma.stuff.findMany({
-  //   where: {
-  //     owner,
-  //   },
-  // });
-  // console.log(stuff);
+  });
+  // console.log(features);
+
+  // Get unique types from feature set and extract their aspects
+  const types = Array.from(new Set(features.map(f => f.type)));
+  const aspects = await prisma.featureAspect.findMany({ where: { type: { in: types } } });
+
+  // Define structure for grouped aspects by feature type
+  const aspectsByType: Record<string, { aspectKey: string; label: string; weight: number }[]> = {};
+  aspects.forEach(aspect => {
+    if (!aspectsByType[aspect.type]) aspectsByType[aspect.type] = [];
+    const typeAspects =  aspectsByType[aspect.type];
+    typeAspects.push({ aspectKey: aspect.aspectKey, label: aspect.label, weight: aspect.weight });
+  });
+
   return (
     <main>
-      <Container id="list" fluid className="py-3 justify-content-center align-items-center">
-        <Row>
-          <Col>
-            <h1>Elevators</h1>
-            </Col>
-        </Row>
-        <Row>
-            {elevators.map(async (elevator, i) => (
-              <ElevatorCard key = {elevator.name} {...elevator} scores={await scores[i]} />
-            ))}
-        </Row>
+      <Container fluid className="py-4 rma-feature-grid-container">
+        <div className="mb-4">
+          <span className="rma-campus-label">University of Hawai&#699;i at Mānoa Campus</span>
+          <h1 className="mb-0">Access Features</h1>
+          <p className="text-secondary mb-0">{features.length} features · missing a feature? <Link href="/suggest" className="text-decoration-none">make a suggestion</Link></p>
+        </div>
+
+        <div className="rma-card-grid">
+          {features.map(feature => {
+            const means = (feature.scoreAverages ?? {}) as Record<string, number | null>;
+            const aspectMeans = (aspectsByType[feature.type] ?? []).map(({ aspectKey, label, weight }) => ({
+              label,
+              weight,
+              value: means[aspectKey] ?? null,
+            }));
+
+            return (
+              <FeatureCard key={feature.id} 
+                           id={feature.id} name={feature.name} type={feature.type} building={feature.building}
+                           accessScore={feature.accessScore} aspectMeans={aspectMeans} reviewCount={feature._count.reviews}
+                           image={feature.featuredPhotos[0] ?? null} />
+            );
+          })}
+        </div>
       </Container>
     </main>
   );
