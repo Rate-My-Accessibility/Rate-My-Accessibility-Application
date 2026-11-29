@@ -54,7 +54,7 @@ const NavBar: React.FC = () => {
                   href="/list"
                   active={pathName === '/list'}
                 >
-                  Browse All Reviews
+                  Browse All Features
                 </Nav.Link>
             {currentUser && (
               <>
