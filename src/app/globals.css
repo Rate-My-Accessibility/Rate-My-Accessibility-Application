@@ -18,6 +18,14 @@ body {
   --rma-card-bg: #FCFDFC; 
   --rma-border: #E3E8E4;
   --rma-brand: #004730;
+
+  --nat-navbar-bg: rgb(0, 71, 48);
+  --nat-navbar-bg-color: #004730;
+  --nat-navbar-text-highlight: khaki;
+  --nat-navbar-highlight-text: var(--bs-gray-500);
+  --nat-navbar-highlight-bsg: lightblue;
+  --nat-navbar-bg-rgb: 0, 71, 48;
+  --nat-navbar-text-color: white;
 }
 
 .rma-card-grid {
@@ -205,16 +213,7 @@ body {
 body.wrapper > main {
   flex: 1;
 }
-}
-:root {
-  --nat-navbar-bg: rgb(0, 71, 48);
-  --nat-navbar-bg-color: #004730;
-  --nat-navbar-text-highlight: khaki;
-  --nat-navbar-highlight-text: var(--bs-gray-500);
-  --nat-navbar-highlight-bsg: lightblue;
-  --nat-navbar-bg-rgb: 0, 71, 48;
-  --nat-navbar-text-color: white;
-}
+
 body .navbar {
   --bs-navbar-active-color: var(--nat-navbar-highlight-text);
   --bs-navbar-brand-color: var(--nat-navbar-text-color);
