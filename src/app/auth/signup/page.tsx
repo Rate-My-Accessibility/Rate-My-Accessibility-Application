@@ -152,7 +152,7 @@ const SignUp = () => {
                       </Form.Group>
                     )}
                     <div className="d-flex flex-wrap gap-2">
-                      <Button type="submit">
+                      <Button id="auth-verify" type="submit">
                         {isSubmitting ? 'Please wait…' : verificationId ? 'Verify and continue' : 'Send verification code'}
                       </Button>
                       {verificationId && (
@@ -161,6 +161,7 @@ const SignUp = () => {
                         </Button>
                       )}
                       <Button
+                        id="auth-reset"
                         type="button"
                         variant="warning"
                         onClick={() => {
