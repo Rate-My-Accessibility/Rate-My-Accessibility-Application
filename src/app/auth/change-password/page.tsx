@@ -110,15 +110,21 @@ const ChangePassword = () => {
                       error={errors.confirmPassword?.message}
                     />
                   </Form.Group>
-                  <Form.Group className="form-group py-3">
+                  <Form.Group className="form-group py-3 w-100">
                     <Row>
                       <Col>
                         <Button id="auth-change" type="submit" className="btn btn-primary">
                           Change
                         </Button>
                       </Col>
-                      <Col>
-                        <Button id="auth-reset" type="button" onClick={() => reset()} className="btn btn-warning float-right">
+                      <Col className="text-end">
+                        <Button  
+                        id="auth-reset"
+                        type="button"
+                        variant="warning" 
+                        className="btn btn-warning"
+                        onClick={() => reset()} 
+                        >
                           Reset
                         </Button>
                       </Col>
