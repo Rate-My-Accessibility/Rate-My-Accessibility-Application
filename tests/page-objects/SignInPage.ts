@@ -29,10 +29,13 @@ async signIn(email: string, password: string) {
     await expect(submitButton).toBeEnabled();
     await submitButton.click();
   }
-  async expectSuccessfulSignIn() {
-    await expect(this.page).toHaveURL(/\/list$/);
-    await expect(this.page.getByRole('heading', { name: 'Features', exact: true })).toBeVisible();
-  }
+async expectSuccessfulSignIn() {
+  await expect(this.page).toHaveURL(/\/list$/);
+  await expect(this.page.getByRole('heading', {
+    name: 'Access Features',
+    exact: true,
+  })).toBeVisible();
+}
 async expectFailedSignIn() {
   await expect(
     this.page.getByRole('alert').filter({

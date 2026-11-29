@@ -18,7 +18,8 @@ for (const [route, heading] of publicPages) {
   });
 }
 for (const [route, heading] of [
-  ['/list', 'Features'], ['/auth/change-password', 'Change Password'],
+  ['/list', 'Access Features'],
+  ['/auth/change-password', 'Change Password'],
   ['/auth/signout', 'Do you want to sign out?'],
 ] as const) {
   test(`User page ${route} loads`, async ({ page }) => {
