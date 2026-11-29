@@ -10,6 +10,175 @@ body {
   background-size: cover;
   background: fixed center url("/Test.png")
 }
+
+:root {
+  /* RMA design colors */
+  --rma-text: #1F2A24;
+  --rma-text-muted: #55645C;
+  --rma-card-bg: #FCFDFC; 
+  --rma-border: #E3E8E4;
+  --rma-brand: #004730;
+}
+
+.rma-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* 3-column grid */
+  gap: 1.25rem;
+}
+
+.rma-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--rma-card-bg);
+  border: 1px solid var(--rma-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(31 42 36 / 0.05);
+  transition: box-shadow 0.15s ease;
+}
+
+.rma-card:hover {
+  box-shadow: 0 2px 4px rgb(31 42 36 / 0.08), 0 14px 32px rgb(31 42 36 / 0.14);
+}
+
+.rma-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3; /* width-relative — crops any upload ratio without fixed 300px */
+  border-radius: 13px 13px 0 0;
+  overflow: hidden;    /* clips the img to the rounded top corners; popover lives below, unaffected */
+}
+
+.rma-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rma-card-body {
+  padding: 1rem 1.125rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Card media overlay */
+.rma-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(31 42 36 / 0.4), transparent 55%);
+
+}
+
+.rma-badge {
+  position: absolute; left: 12px; bottom: 10px; z-index: 1;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: #fff; background: rgb(31 42 36 / 0.55);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  padding: 3px 10px; border-radius: 999px;
+}
+
+.rma-campus-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase; /* "eyebrow-style" labels are typically in caps */
+  color: var(--rma-brand);
+}
+
+/* Pill for unreviewed features */
+.rma-empty {
+  font-size: 13px;
+  color: var(--rma-text-muted);
+  border: 1px dashed var(--rma-border);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+/* ── Score explainer: card-style window anchored below the "?" (its top-left corner at the icon) ── */
+.rma-score-q {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0;
+  font-size: 13px; /* the icon renders at 1.25em */
+  line-height: 1;
+  color: var(--rma-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.rma-score-q:hover { color: var(--rma-brand); }
+.rma-score-q:focus-visible { outline: 2px solid var(--rma-brand); outline-offset: 2px; }
+
+.rma-score-modal-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.rma-score-modal {
+  position: absolute;
+  top: calc(100% + 9px); /* window opens below the icon now */
+  left: 0;
+  z-index: 1060;
+  width: 240px;
+  padding: 10px 12px 9px;
+  background: var(--rma-card-bg);
+  border: 1px solid var(--rma-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(31 42 36 / 0.08), 0 16px 32px rgb(31 42 36 / 0.18);
+  animation: rma-pop-in 110ms ease-out;
+}
+.rma-score-modal::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 12px;
+  border: 6px solid transparent;
+  border-bottom-color: var(--rma-border);
+}
+
+.rma-score-modal::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 13px;
+  border: 6px solid transparent;
+  border-bottom-color: var(--rma-card-bg);
+}
+
+@keyframes rma-pop-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rma-score-modal-title { font-size: 12px; font-weight: 700; color: var(--rma-text); }
+.rma-score-modal-rows { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.rma-score-modal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12px;
+}
+.rma-score-modal-row .w { color: var(--rma-text-muted); font-size: 11px; }
+.rma-score-modal-row .val { font-weight: 600; color: var(--rma-text); white-space: nowrap; }
+.rma-score-modal-foot {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rma-border);
+  font-size: 11px;
+  color: var(--rma-text-muted);
+}
+
+.rma-feature-grid-container {
+  max-width: 1200px;
+}
+
 .wrapper {
   box-sizing: border-box;
   min-height: 100%;
@@ -32,6 +201,7 @@ body {
 
 .map-wrapper.sidebar-open .leaflet-top.leaflet-left {
   transform: translateX(330px); /* sidebar width 320 + gap 10 */
+}
 body.wrapper > main {
   flex: 1;
 }
@@ -246,4 +416,4 @@ text-decoration: underline;
 .give-button svg {
   color: #650018;
   font-size: 28px;
-}}
+}
