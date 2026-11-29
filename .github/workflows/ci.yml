@@ -2,7 +2,7 @@ name: Rate My Accessibility CI
 
 on:
   push:
-    branches: [main, issue-15-JWT]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
