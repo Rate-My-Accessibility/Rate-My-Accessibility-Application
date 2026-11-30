@@ -5,6 +5,9 @@ import "./globals.css";
 import Footer from '@/components/Footer';
 import NavBar from '@/components/Navbar';
 import Providers from './providers';
+import Subfooter from "@/components/Subfooter";
+import TopFooter from "@/components/TopFooter";
+import MiddleFooter from "@/components/MiddleFooter";
 
 
 const geistSans = Geist({
@@ -34,6 +37,9 @@ export default function RootLayout({
        <Providers>
           <NavBar />
           {children}
+ 
+          <Subfooter />
+          <MiddleFooter />
           <Footer />
         </Providers>
       </body>

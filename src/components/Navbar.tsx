@@ -1,6 +1,8 @@
+
 'use client';
 
-import { useSession } from 'next-auth/react'; // v5 compatible
+import { useState, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import {
   Container,
@@ -8,7 +10,6 @@ import {
   Navbar,
   NavDropdown,
   Image,
-  Button,
   NavLink,
 } from 'react-bootstrap';
 import {
@@ -16,17 +17,45 @@ import {
   Lock,
   PersonFill,
   PersonPlusFill,
-  HeartFill,
 } from 'react-bootstrap-icons';
 
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
   const pathName = usePathname();
+
+  // Track whether the user has scrolled
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   if (status === 'loading') return null;
+
   const currentUser = session?.user?.email;
   const role = session?.user?.role;
+
   return (
-    <Navbar bg="dark" expand="lg" variant="dark">
+    <Navbar
+      expand="lg"
+      variant="dark"
+      fixed="top"
+      className={`custom-navbar ${
+        scrolled ? 'navbar-scrolled' : 'navbar-transparent'
+      }`}
+    >
       <Container>
         <Navbar.Brand href={currentUser ? '/home' : '/'}>
           <Image
@@ -39,6 +68,7 @@ const NavBar: React.FC = () => {
         </Navbar.Brand>
 
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
+
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto justify-content-start">
             <NavLink
@@ -48,7 +78,26 @@ const NavBar: React.FC = () => {
             >
               About Us
             </NavLink>
+
             <NavLink>Contact Us</NavLink>
+
+            <Nav.Link
+              href="/list"
+              active={pathName === '/list'}
+            >
+              Browse All Reviews
+            </Nav.Link>
+
+            {currentUser && (
+              <>
+                <Nav.Link
+                  href="/add"
+                  active={pathName === '/add'}
+                >
+                  Add a Review
+                </Nav.Link>
+
+                <Nav.Link
                <Nav.Link
                   id="list-stuff-nav"
                   href="/list"
@@ -74,6 +123,7 @@ const NavBar: React.FC = () => {
                 </Nav.Link>
               </>
             )}
+
             {currentUser && role === 'ADMIN' && (
               <Nav.Link
                 id="admin-stuff-nav"
@@ -87,39 +137,42 @@ const NavBar: React.FC = () => {
 
           <Nav className="ms-auto align-items-lg-center">
             {currentUser && (
-              <Nav.Link href="/profile" active={pathName === '/profile'}>
+              <Nav.Link
+                href="/profile"
+                active={pathName === '/profile'}
+              >
                 User Profile
               </Nav.Link>
             )}
 
             {session ? (
-              <NavDropdown id="login-dropdown" title={currentUser}>
+              <NavDropdown
+                id="login-dropdown"
+                title={currentUser}
+              >
                 <NavDropdown.Item
-                  id="login-dropdown-sign-out"
                   href="/api/auth/signout"
                 >
-                  <BoxArrowRight />
-                  Sign Out
+                  <BoxArrowRight /> Sign Out
                 </NavDropdown.Item>
 
                 <NavDropdown.Item
-                  id="login-dropdown-change-password"
                   href="/auth/change-password"
                 >
-                  <Lock />
-                  Change Password
+                  <Lock /> Change Password
                 </NavDropdown.Item>
               </NavDropdown>
             ) : (
-              <NavDropdown id="login-dropdown" title="Login">
+              <NavDropdown
+                id="login-dropdown"
+                title="Login"
+              >
                 <NavDropdown.Item href="/auth/signin">
-                  <PersonFill />
-                  Sign in
+                  <PersonFill /> Sign in
                 </NavDropdown.Item>
 
                 <NavDropdown.Item href="/auth/signup">
-                  <PersonPlusFill />
-                  Sign up
+                  <PersonPlusFill /> Sign up
                 </NavDropdown.Item>
               </NavDropdown>
             )}
@@ -131,3 +184,4 @@ const NavBar: React.FC = () => {
 };
 
 export default NavBar;
+
