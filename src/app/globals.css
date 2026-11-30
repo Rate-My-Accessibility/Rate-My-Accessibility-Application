@@ -1149,9 +1149,9 @@ text-decoration: underline;
   }
 }
 
-/* ================================== */
+/* */
 /* STAY CONNECTED SECTION             */
-/* ================================== */
+/*  */
 
 .stay-connected-section {
   width: 100%;
@@ -1160,9 +1160,9 @@ text-decoration: underline;
   overflow: hidden;
 }
 
-/* ================================== */
+/**/
 /* SECTION HEADER                     */
-/* ================================== */
+/*  */
 
 .stay-connected-header {
   display: flex;
@@ -1194,9 +1194,9 @@ text-decoration: underline;
   background-color: #d5d5d5;
 }
 
-/* ================================== */
+/**/
 /* NAVIGATION CONTROLS                */
-/* ================================== */
+/* */
 
 .stay-connected-controls {
   display: none;
@@ -1227,9 +1227,9 @@ text-decoration: underline;
   transform: scale(1.05);
 }
 
-/* ================================== */
+/* */
 /* SCROLLING TRACK                    */
-/* ================================== */
+/* */
 
 .stay-connected-track {
   display: flex;
@@ -1246,9 +1246,9 @@ text-decoration: underline;
   display: none;
 }
 
-/* ================================== */
+/*  */
 /* INDIVIDUAL CARDS                   */
-/* ================================== */
+/*  */
 
 .stay-connected-card {
   flex: 0 0 calc((100% - 48px) / 3);
@@ -1288,18 +1288,18 @@ text-decoration: underline;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* ================================== */
+/* */
 /* CARD ICONS                         */
-/* ================================== */
+/*  */
 
 .stay-connected-icon {
   color: #dcebdc;
   margin-bottom: 25px;
 }
 
-/* ================================== */
+/*  */
 /* CARD TEXT                          */
-/* ================================== */
+/*  */
 
 .stay-connected-subtitle {
   font-size: 20px;
@@ -1324,9 +1324,9 @@ text-decoration: underline;
   margin-bottom: 25px;
 }
 
-/* ================================== */
+/* */
 /* CARD BUTTONS                       */
-/* ================================== */
+/* */
 
 .stay-connected-button {
   background: #004730;
@@ -1363,9 +1363,9 @@ text-decoration: underline;
   outline-offset: 4px;
 }
 
-/* ================================== */
+/* */
 /* TABLET RESPONSIVENESS              */
-/* ================================== */
+/**/
 
 @media (max-width: 992px) {
   .stay-connected-card {
@@ -1386,9 +1386,9 @@ text-decoration: underline;
   }
 }
 
-/* ================================== */
+/* */
 /* MOBILE RESPONSIVENESS              */
-/* ================================== */
+/*  */
 
 @media (max-width: 576px) {
   .stay-connected-section {
@@ -1429,9 +1429,9 @@ text-decoration: underline;
   }
 }
 
-/* ================================== */
+/*  */
 /* REDUCED MOTION                     */
-/* ================================== */
+/*  */
 
 @media (prefers-reduced-motion: reduce) {
   .stay-connected-card,
@@ -1467,8 +1467,8 @@ text-decoration: underline;
   --bs-btn-hover-color: #ffffff;
 
   /* Active state */
-  --bs-btn-active-bg: rgb(43, 141, 110);
-  --bs-btn-active-border-color: rgb(43, 141, 110);
+  --bs-btn-active-bg: rgb(25, 121, 91);
+  --bs-btn-active-border-color: rgb(25, 121, 91);
   --bs-btn-active-color: #ffffff;
   --bs-btn-active-shadow: none;
 
@@ -1477,37 +1477,33 @@ text-decoration: underline;
   --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(25, 121, 91, 0.4);
 
   /* Disabled / submitting state */
-  --bs-btn-disabled-bg: rgb(43, 141, 110);
-  --bs-btn-disabled-border-color: rgb(43, 141, 110);
+  --bs-btn-disabled-bg: rgb(25, 121, 91);
+  --bs-btn-disabled-border-color: rgb(25, 121, 91);
   --bs-btn-disabled-color: #ffffff;
 }
 
 #auth-reset {
   margin-left: auto;
-    /* Default state */
-  --bs-btn-bg: rgb(182, 152, 91);
-  --bs-btn-border-color: rgb(182, 152, 91);
+}
+
+#auth-verify {
+  /* Default state (optional - leave out to keep btn-primary's default color) */
+  --bs-btn-bg: rgb(0, 71, 48);
+  --bs-btn-border-color: rgb(0, 71, 48);
   --bs-btn-color: #ffffff;
 
-  /* Hover state */
-  --bs-btn-hover-bg: rgb(213, 182, 119);
-  --bs-btn-hover-border-color: rgb(213, 182, 119);
+  /* Hover highlight state */
+  --bs-btn-hover-bg: rgb(25, 121, 91);
+  --bs-btn-hover-border-color: rgb(25, 121, 91);
   --bs-btn-hover-color: #ffffff;
 
-  /* Active state */
-  --bs-btn-active-bg: rgb(231, 201, 141);
-  --bs-btn-active-border-color: rgb(231, 201, 141);
+  /* Active (click/pressed) highlight state */
+  --bs-btn-active-bg: rgb(25, 121, 91);
+  --bs-btn-active-border-color: rgb(25, 121, 91);
   --bs-btn-active-color: #ffffff;
-  --bs-btn-active-shadow: none;
 
-  /* Focus state */
+  /* Focus ring glow (uses RGB values without 'rgb()') */
   --bs-btn-focus-shadow-rgb: 25, 121, 91;
-  --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(25, 121, 91, 0.4);
-
-  /* Disabled / submitting state */
-  --bs-btn-disabled-bg: rgb(231, 201, 141);
-  --bs-btn-disabled-border-color: rgb(231, 201, 141);
-  --bs-btn-disabled-color: #ffffff;
 }
 
 .password-toggle {

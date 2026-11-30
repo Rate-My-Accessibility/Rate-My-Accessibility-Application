@@ -117,6 +117,7 @@ const ChangePassword = () => {
                           Change
                         </Button>
                       </Col>
+<<<<<<< Updated upstream
                       <Col className="text-end">
                         <Button  
                         id="auth-reset"
@@ -125,6 +126,10 @@ const ChangePassword = () => {
                         className="btn btn-warning"
                         onClick={() => reset()} 
                         >
+=======
+                      <Col>
+                        <Button id="auth-reset" type="button" onClick={() => reset()} className="btn btn-warning float-right">
+>>>>>>> Stashed changes
                           Reset
                         </Button>
                       </Col>
