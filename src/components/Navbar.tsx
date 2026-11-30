@@ -79,7 +79,12 @@ const NavBar: React.FC = () => {
               About Us
             </NavLink>
 
-            <NavLink>Contact Us</NavLink>
+            <NavLink
+              href="/contact"
+              active={pathName === '/contact'}
+            >
+              Contact Us
+            </NavLink>
 
             <Nav.Link
               href="/list"
