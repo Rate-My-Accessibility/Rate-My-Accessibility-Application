@@ -78,9 +78,10 @@ const ChangePassword = () => {
       <Container>
         <Row className="justify-content-center">
           <Col xs={5}>
-            <h1 className="text-center">Change Password</h1>
             <Card>
               <Card.Body>
+                <h1 className="text-center">Change Password</h1>
+
                 <Form onSubmit={handleSubmit(onSubmit)}>
                   <Form.Group className="form-group">
                     <Form.Label>Old Password</Form.Label>
@@ -117,19 +118,13 @@ const ChangePassword = () => {
                           Change
                         </Button>
                       </Col>
-<<<<<<< Updated upstream
                       <Col className="text-end">
                         <Button  
                         id="auth-reset"
                         type="button"
-                        variant="warning" 
                         className="btn btn-warning"
                         onClick={() => reset()} 
                         >
-=======
-                      <Col>
-                        <Button id="auth-reset" type="button" onClick={() => reset()} className="btn btn-warning float-right">
->>>>>>> Stashed changes
                           Reset
                         </Button>
                       </Col>

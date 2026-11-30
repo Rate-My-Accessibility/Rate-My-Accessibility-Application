@@ -37,9 +37,7 @@ export default function RootLayout({
        <Providers>
           <NavBar />
           {children}
- 
           <Subfooter />
-          <MiddleFooter />
           <Footer />
         </Providers>
       </body>
