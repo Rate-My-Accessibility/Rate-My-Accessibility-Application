@@ -59,6 +59,8 @@ model Elevator {
   scores          Float[]
   coordinates     Float[]
   elevatorRatings ElevatorRating[]
+}
+
 model PasswordResetToken {
   id                  String   @id @default(uuid())
   userId              Int      @unique
