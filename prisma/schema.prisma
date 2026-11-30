@@ -48,6 +48,17 @@ model EmailVerificationToken {
   @@index([expiresAt])
 }
 
+// NOTE: Prisma does not support composite types on Postgres.
+// CURRENT SOLUTION: Use an array instead and handle the structure in our TypeScript.
+
+model Elevator {
+  id              Int           @id @default(autoincrement())
+  name            String        @unique
+  photos          String[]      @default([])
+  // order: [speed, size, availability, crowding, reliability, cleanliness]
+  scores          Float[]
+  coordinates     Float[]
+  elevatorRatings ElevatorRating[]
 model PasswordResetToken {
   id                  String   @id @default(uuid())
   userId              Int      @unique
