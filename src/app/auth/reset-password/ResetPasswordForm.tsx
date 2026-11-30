@@ -63,8 +63,10 @@ export default function ResetPasswordForm() {
   const validToken = /^[a-f0-9]{64}$/.test(token);
   return (
     <main><Container className="py-4"><Row className="justify-content-center"><Col xs={12} md={8} lg={5}>
-      <h1 className="text-center">Reset password</h1>
-      <Card><Card.Body>
+      <Card>
+        <h1 className="text-center">Reset password</h1>
+
+        <Card.Body>
         {!ready ? <p>Loading reset form…</p> : complete ? (
           <Alert variant="success" role="status">
             Your password has been changed. Existing sessions will no longer authenticate.

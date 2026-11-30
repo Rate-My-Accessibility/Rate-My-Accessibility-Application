@@ -230,7 +230,9 @@ body {
 body.wrapper > main {
   flex: 1;
 }
-
+.navbar{
+  position: sticky;
+}
 body .navbar {
   --bs-navbar-active-color: var(--nat-navbar-highlight-text);
   --bs-navbar-brand-color: var(--nat-navbar-text-color);
@@ -1484,6 +1486,30 @@ text-decoration: underline;
 
 #auth-reset {
   margin-left: auto;
+    /* Default state */
+  --bs-btn-bg: rgb(182, 152, 91);
+  --bs-btn-border-color: rgb(182, 152, 91);
+  --bs-btn-color: #ffffff;
+
+  /* Hover state */
+  --bs-btn-hover-bg: rgb(213, 182, 119);
+  --bs-btn-hover-border-color: rgb(213, 182, 119);
+  --bs-btn-hover-color: #ffffff;
+
+  /* Active state */
+  --bs-btn-active-bg: rgb(231, 201, 141);
+  --bs-btn-active-border-color: rgb(231, 201, 141);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-shadow: none;
+
+  /* Focus state */
+  --bs-btn-focus-shadow-rgb: 25, 121, 91;
+  --bs-btn-focus-box-shadow: 0 0 0 0.25rem rgba(25, 121, 91, 0.4);
+
+  /* Disabled / submitting state */
+  --bs-btn-disabled-bg: rgb(231, 201, 141);
+  --bs-btn-disabled-border-color: rgb(231, 201, 141);
+  --bs-btn-disabled-color: #ffffff;
 }
 
 #auth-verify {

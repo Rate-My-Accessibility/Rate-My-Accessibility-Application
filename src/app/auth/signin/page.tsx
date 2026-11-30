@@ -40,8 +40,9 @@ export default function SignIn() {
 
   return (
     <main><Container className="py-4"><Row className="justify-content-center"><Col xs={12} md={8} lg={5}>
-      <h1 className="text-center">Sign In</h1>
-      <Card><Card.Body>
+      <Card>
+        <h1 className="text-center">Sign In</h1>
+        <Card.Body>
         {error && <Alert variant="danger" role="alert">{error}</Alert>}
         <Form method="post" onSubmit={handleSubmit}>
           <fieldset disabled={busy}>

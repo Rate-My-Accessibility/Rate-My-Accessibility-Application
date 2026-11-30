@@ -79,7 +79,12 @@ const NavBar: React.FC = () => {
               About Us
             </NavLink>
 
-            <NavLink>Contact Us</NavLink>
+            <NavLink
+              href="/contact"
+              active={pathName === '/contact'}
+            >
+              Contact Us
+            </NavLink>
 
             <Nav.Link
               href="/list"
@@ -98,22 +103,13 @@ const NavBar: React.FC = () => {
                 </Nav.Link>
 
                 <Nav.Link
-               <Nav.Link
                   id="list-stuff-nav"
                   href="/list"
                   active={pathName === '/list'}
                 >
                   Browse All Features
                 </Nav.Link>
-            {currentUser && (
-              <>
-                <Nav.Link
-                  id="list-stuff-nav"
-                  href="/list"
-                  active={pathName === '/list'}
-                >
-                  Browse All Features
-                </Nav.Link>
+
                 <Nav.Link
                   id="list-stuff-nav"
                   href="/map"
@@ -184,4 +180,3 @@ const NavBar: React.FC = () => {
 };
 
 export default NavBar;
-

@@ -94,8 +94,9 @@ const SignUp = () => {
       <Container>
         <Row className="justify-content-center">
           <Col xs={12} md={8} lg={5}>
-            <h1 className="text-center">Sign Up</h1>
             <Card>
+              <h1 className="text-center">Sign Up</h1>
+
               <Card.Body>
                 <p>Use your @hawaii.edu email. Your account is created after you verify the code.</p>
                 <p>Already registered but unverified? Use your existing password here to verify your email.</p>

@@ -33,21 +33,32 @@ export default function ForgotPassword() {
   }
 
   return (
-    <main><Container className="py-4"><Row className="justify-content-center"><Col xs={12} md={8} lg={5}>
-      <h1 className="text-center">Forgot password?</h1>
-      <Card><Card.Body>
-        <p>Enter your account email to request a password reset link.</p>
-        {message && <Alert variant="info" role="status">{message}</Alert>}
-        {error && <Alert variant="danger" role="alert">{error}</Alert>}
-        <Form onSubmit={onSubmit}>
-          <Form.Group className="mb-3" controlId="reset-email">
-            <Form.Label>UH email</Form.Label>
-            <Form.Control type="email" autoComplete="email" maxLength={254} value={email} onChange={event => setEmail(event.target.value)} disabled={busy} required />
-          </Form.Group>
-          <Button type="submit" disabled={busy}>{busy ? 'Requesting…' : 'Send reset link'}</Button>
-        </Form>
-        <p className="mt-3 mb-0">Wait at least 60 seconds between requests. Links expire in 30 minutes.</p>
-      </Card.Body><Card.Footer><Link href="/auth/signin">Back to sign in</Link></Card.Footer></Card>
-    </Col></Row></Container></main>
+    <main>
+      <Container className="py-4">
+        <Row className="justify-content-center">
+          <Col xs={12} md={8} lg={5}>
+            <Card>
+              <h1 className="text-center">Forgot password?</h1>
+              <Card.Body>
+                <p>Enter your account email to request a password reset link.</p>
+              {message && <Alert variant="info" role="status">{message}</Alert>}
+              {error && <Alert variant="danger" role="alert">{error}</Alert>}
+              <Form onSubmit={onSubmit}>
+                <Form.Group className="mb-3" controlId="reset-email">
+                  <Form.Label>UH email</Form.Label>
+                  <Form.Control type="email" autoComplete="email" maxLength={254} value={email} onChange={event => setEmail(event.target.value)} disabled={busy} required />
+                </Form.Group>
+                <Button type="submit" disabled={busy}>{busy ? 'Requesting…' : 'Send reset link'}</Button>
+              </Form>
+              <p className="mt-3 mb-0">Wait at least 60 seconds between requests. Links expire in 30 minutes.</p>
+              </Card.Body>
+              <Card.Footer>
+                <Link href="/auth/signin">Back to sign in</Link>
+              </Card.Footer>
+            </Card>
+          </Col>
+        </Row>
+      </Container>
+    </main>
   );
 }
