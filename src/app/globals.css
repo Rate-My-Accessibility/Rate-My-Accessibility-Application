@@ -776,13 +776,14 @@ text-decoration: underline;
   padding: 40px 28px 70px;
   overflow: hidden;
 
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 55%,
-    white 55%,
-    white 100%
+background: linear-gradient(
+  to left, 
+  rgb(231, 189, 147) 0%, 
+  rgb(230, 186, 143) 15%, 
+  rgb(180, 149, 147) 50%, 
+  rgb(143, 111, 128) 100%
   );
+
 }
 
 /* HEADER */
