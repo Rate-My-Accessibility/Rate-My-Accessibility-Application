@@ -89,40 +89,40 @@ const AddReviewForm = ({ elevator, onCancel } : AddReviewFormProps) => {
   return (
 
       <Card>
-        <Card.Header className="text-center">
-          <h2>Add Review</h2>
-        </Card.Header>
+
         <Card.Body>
+          <Card.Text className="text-center">
+            <h5>{elevator?.location}</h5>
+          </Card.Text>
           <Form onSubmit={handleSubmit(onSubmit)}>
             <Form.Group>
-              <Form.Label>Title</Form.Label>
-              <input
-                type="text"
-                {...register('placeName')}
-                className={`form-control ${errors.placeName ? 'is-invalid' : ''}`}
-              />
-              <div className="invalid-feedback">{errors.placeName?.message}</div>
-            </Form.Group>
-            <Form.Group>
-              <Form.Label>Review</Form.Label>
               <textarea
                 {...register('content')}
                 className={`form-control ${errors.content ? 'is-invalid' : ''}`}
+                placeholder='Please share your experience'
+                rows={4}
               />
               <div className="invalid-feedback">{errors.content?.message}</div>
             </Form.Group>
             <Form.Group>
-              <Form.Label>Add Photos</Form.Label>
+              <Form.Label 
+                htmlFor='fileButton'
+                className='btn btn-primary'
+              >
+                Add Photos
+              </Form.Label>
               <input
-                id="photos"
+                id="fileButton"
                 type="file"
                 accept='image/*'
                 multiple
+                hidden
                 {...register('source')}
                 className={`form-control ${errors.source ? 'is-invalid' : ''}`}
               />
               <div className="invalid-feedback">{errors.source?.message}</div>
             </Form.Group>
+            <input type="hidden" {...register('placeName')} value={elevator?.location} />
             <input type="hidden" {...register('owner')} value={currentUser} />
             <input type="hidden" {...register('elevatorId')} value={elevator?.id} />
             <Form.Group className="form-group">
