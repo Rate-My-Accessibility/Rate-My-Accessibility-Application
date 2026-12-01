@@ -1,10 +1,87 @@
 'use server';
 
 import { compare, hash } from 'bcrypt';
-import { redirect } from 'next/navigation';
 import { auth } from './auth';
 import { prisma } from './prisma';
 import { HawaiiEmailSchema, PasswordSchema } from './validationSchemas';
+import type { Prisma } from '@prisma/client';
+import updateFeatureScore from './updateScore';
+
+export async function addImage(image : { source: string; reviewId: number; featureId: number;}) { 
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to upload images.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  const result = await prisma.review.updateMany({
+    where: {
+      id: image.reviewId,
+      featureId: image.featureId,
+      userId: user.id,
+    },
+    data: {
+      photos: {
+        push: image.source,
+      },
+    },
+  });
+
+  if (result.count === 0) {
+    throw new Error('Review not found or you are not authorized to add images');
+  }
+}
+
+export async function addReview(review : { featureId: number; scores: Prisma.InputJsonValue; text: string;}) { 
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to submit a review.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  const existingReview = await prisma.review.findUnique({
+    where: {
+      featureId_userId: {
+        featureId: review.featureId,
+        userId: user.id,
+      },
+    },
+  });
+
+  if (existingReview) {
+    throw new Error('You have already submitted a review for this location.');
+  }
+
+  const newReview = await prisma.review.create({
+    data: {
+      featureId: review.featureId,
+      userId: user.id,
+      scores: review.scores,
+      text: review.text,
+    },
+  });
+
+  await updateFeatureScore(review.featureId);
+  return newReview
+}
 
 /** Authenticated password change, not a forgot-password/reset endpoint. */
 export async function changePassword(credentials: {

@@ -1,17 +1,38 @@
 import * as Yup from 'yup';
 
-export const AddPhotoSchema = Yup.object({
+export const AddImageSchema = Yup.object({
   source: Yup.mixed<FileList>().optional(),
   reviewId: Yup.number().required(),
-  elevatorId: Yup.number().nullable(),
+  featureId: Yup.number().required(),
 });
 
 
 export const AddReviewSchema = Yup.object({
-  placeName: Yup.string().required(),
-  content: Yup.string().required(),
-  owner: Yup.string().required(),
-  elevatorId: Yup.number().nullable(),
+  featureId: Yup.number().required(),
+
+  scores: Yup.object()
+    .required('Please provide accessibility ratings.')
+    .test(
+      'has-ratings',
+      'Please provide at least one rating.',
+      (scores) =>
+        scores !== undefined &&
+        Object.keys(scores).length > 0,
+    )
+    .test(
+      'valid-ratings',
+      'Ratings must be whole numbers between 1 and 10.',
+      (scores) =>
+        scores !== undefined &&
+        Object.values(scores).every(
+          (score) =>
+            typeof score === 'number' &&
+            Number.isInteger(score) &&
+            score >= 1 &&
+            score <= 10,
+        ),
+    ),
+  text: Yup.string().required(),
 });
 
 export const AddStuffSchema = Yup.object({
