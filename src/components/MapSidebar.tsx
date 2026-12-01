@@ -6,22 +6,29 @@ import ReviewButton from '@/components/ReviewButton';
 import SidebarReview from './SidebarReview';
 import ScorePill from '@/components/ScorePill';
 import type { MapFeature, MapReview } from '@/lib/types';
+import { FeatureType } from '@prisma/client';
 
 type MapSideBarProps = {
     feature: MapFeature;
     reviews: MapReview[];
+    aspects: {
+        aspectKey: string;
+        label: string;
+        weight: number;
+        type: FeatureType;
+    }[];
     onClose: () => void;
 }
 
-const MapSidebar = ({feature, reviews, onClose} : MapSideBarProps) => {
+const MapSidebar = ({feature, reviews, aspects, onClose} : MapSideBarProps) => {
 
-    const featureReviews = reviews.filter(review => (review.featureId === feature?.id))
+    const featureReviews = reviews.filter(review => (review.featureId === feature.id))
 
     return (
         <>
         <Row className='p-2'>
             <Col>
-                <h3>{feature?.name}</h3>
+                <h3>{feature.name}</h3>
             </Col>
             <Col xs="auto">
                 <Button onClick={onClose} className="align-self-end">
@@ -67,7 +74,10 @@ const MapSidebar = ({feature, reviews, onClose} : MapSideBarProps) => {
 
             <Tab eventKey="reviews" title="Reviews">
                 <Container className='py-2 d-flex justify-content-center'>
-                    {/* <ReviewButton elevator={elevator}/> */}
+                    <ReviewButton 
+                        feature={feature} 
+                        aspects={aspects.filter((aspect) => aspect.type === feature.type
+                    )}/>
                 </Container>
                 <hr className='mt-0'/>
                 <ListGroup variant='flush'>

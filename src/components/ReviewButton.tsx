@@ -3,21 +3,33 @@
 import AddReviewForm from '@/components/AddReviewForm';
 import { Button, Modal } from 'react-bootstrap';
 import { useState } from 'react';
-import { Elevator } from '@prisma/client';
+import { MapFeature } from '@/lib/types';
 
+type ReviewButtonProps = {
+  feature: MapFeature;
+  aspects: {
+    aspectKey: string;
+    label: string;
+    weight: number;
+  }[];
+};
 
-const ReviewButton = ({ elevator } : { elevator : Elevator | null}) => {
+const ReviewButton = ({ feature, aspects } : ReviewButtonProps ) => {
   const [show, setShow] = useState(false);
+
   return (
     <main>
         <Button onClick={() => setShow(true)}>
             Add Review
         </Button>
 
-        <Modal show={show} onHide={() => setShow(false)} centered>
-
-            <AddReviewForm elevator={elevator} onCancel={() => setShow(false)} />
-
+        <Modal 
+          show={show} 
+          onHide={() => setShow(false)} 
+          centered
+          dialogClassName="fixed-modal"
+        >
+          <AddReviewForm feature={feature} aspects={aspects} onCancel={() => setShow(false)} />
         </Modal>
     </main>
   );

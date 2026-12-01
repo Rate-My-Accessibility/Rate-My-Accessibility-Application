@@ -1544,3 +1544,11 @@ text-decoration: underline;
 .password-toggle:focus-visible {
   color: #adb5bd;
 }
+
+.fixed-modal .modal-content {
+  height: 600px;
+}
+
+.fixed-modal .modal-body {
+  overflow-y: auto;
+}

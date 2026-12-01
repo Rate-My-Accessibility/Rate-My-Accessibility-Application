@@ -52,9 +52,18 @@ const MapPage = async () => {
         author: user.email,
     }));
     
+    const aspects = await prisma.featureAspect.findMany({
+        select: {
+            aspectKey: true,
+            label: true,
+            weight: true,
+            type: true,
+        },
+    });
+
     return (
         <div style={{ height: 'calc(80vh)' }}>
-            <CampusMap features={features} reviews={reviews}/>  
+            <CampusMap features={features} reviews={reviews} aspects={aspects}/>  
         </div>
     );
 }
