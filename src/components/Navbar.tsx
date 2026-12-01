@@ -57,7 +57,7 @@ const NavBar: React.FC = () => {
       }`}
     >
       <Container>
-        <Navbar.Brand href={currentUser ? '/home' : '/'}>
+        <Navbar.Brand href={currentUser ? '/' : '/'}>
           <Image
             src="/website_logo.png"
             alt="Logo"
@@ -90,24 +90,17 @@ const NavBar: React.FC = () => {
               href="/list"
               active={pathName === '/list'}
             >
-              Browse All Reviews
+              Browse Features
             </Nav.Link>
 
             {currentUser && (
               <>
                 <Nav.Link
-                  href="/add"
-                  active={pathName === '/add'}
-                >
-                  Add a Review
-                </Nav.Link>
-
-                <Nav.Link
                   id="list-stuff-nav"
-                  href="/list"
-                  active={pathName === '/list'}
+                  href="/listUserReview"
+                  active={pathName === '/listUserReview'}
                 >
-                  Browse All Features
+                  Your Reviews
                 </Nav.Link>
 
                 <Nav.Link

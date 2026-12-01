@@ -2,9 +2,12 @@ import { Container } from "react-bootstrap";
 import { prisma } from "@/lib/prisma";
 import FeatureCard from "@/components/FeatureCard";
 import Link from "next/link";
+import { connection } from 'next/server';
 
 /* Render the list of features for the logged in user. */
 const ListPage = async () => {
+  await connection();
+
   const features = await prisma.feature.findMany({
     orderBy: { name: "asc" },
     select: {
