@@ -39,10 +39,11 @@ body {
   --nat-navbar-bg: rgb(0, 71, 48);
   --nat-navbar-bg-color: #004730;
   --nat-navbar-text-highlight: khaki;
-  --nat-navbar-highlight-text: var(--bs-gray-500);
+  --nat-navbar-highlight-text: rgb(244, 226, 186);
   --nat-navbar-highlight-bsg: lightblue;
   --nat-navbar-bg-rgb: 0, 71, 48;
   --nat-navbar-text-color: white;
+  --nat-navbar-text-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
 }
 
 .rma-card-grid {
