@@ -211,13 +211,15 @@ body {
   flex-direction: column;
 }
 
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
-  filter: invert(1) grayscale(100);
+.rma-card-media .carousel,
+.rma-card-media .carousel-inner,
+.rma-card-media .carousel-item {
+  height: 100%;
 }
-.carousel-control-prev,
-.carousel-control-next {
-  opacity: 1;
+
+.rma-card-media .carousel-control-prev-icon,
+.rma-card-media .carousel-control-next-icon {
+  filter: none;
 }
 
 .map-wrapper .leaflet-top.leaflet-left {

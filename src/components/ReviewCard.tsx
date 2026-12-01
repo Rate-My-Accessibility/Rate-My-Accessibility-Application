@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Image } from "react-bootstrap";
+import { Carousel, Image } from "react-bootstrap";
 import { Map, PersonWheelchair } from "react-bootstrap-icons";
 
 type ReviewCardArgs = {
@@ -9,25 +9,33 @@ type ReviewCardArgs = {
     name: string;
     type: string;
     building: string;
-    image: { file: string; altText: string } | null;
     ratings: { label: string; value: number }[];
     text: string | null;
     photos: string[];
     createdAt: Date;
 }
 
-const ReviewCard = ({ featureId, name, type, building, image, ratings, text, photos, createdAt }: ReviewCardArgs) => {
+const ReviewCard = ({ featureId, name, type, building, ratings, text, photos, createdAt }: ReviewCardArgs) => {
 
     const href = `/feature/${featureId}`;
+    const multiple = photos.length > 1;
 
     return (
         <div className="rma-card">
-            <Link href={href} className="rma-card-media" aria-label={`${name} details`}>
-                {image
-                    ? <Image src={image.file} alt={image.altText} />
-                    : <PersonWheelchair className="w-100 h-auto p-2" color="gray" />}
+            <div className="rma-card-media">
+                {photos.length > 0 ? (
+                    <Carousel interval={null} slide={false} controls={multiple} indicators={multiple}>
+                        {photos.map((src, i) => (
+                            <Carousel.Item key={`${src}-${i}`}>
+                                <Image src={src} alt={`Photo ${i + 1} of ${photos.length} from your review of ${name}`} />
+                            </Carousel.Item>
+                        ))}
+                    </Carousel>
+                ) : (
+                    <PersonWheelchair className="w-100 h-auto p-2" color="gray" aria-hidden />
+                )}
                 <span className="rma-badge">{type.replaceAll("_", " ")}</span>
-            </Link>
+            </div>
 
             <div className="rma-card-body">
                 <h5 className="mb-2" style={{ fontSize: "1.05rem" }}>
@@ -54,17 +62,6 @@ const ReviewCard = ({ featureId, name, type, building, image, ratings, text, pho
                 {text
                     ? <p className="mb-3">{text}</p>
                     : <p className="mb-3 text-secondary fst-italic">No written comment</p>}
-
-                {photos.length > 0 && (
-                    <div className="d-flex flex-wrap gap-2 mb-3">
-                        {photos.map((src, i) => (
-                            <a key={`${src}-${i}`} href={src} target="_blank" rel="noreferrer">
-                                <Image src={src} alt={`Your photo ${i + 1} of ${name}`}
-                                       style={{ width: 56, height: 56, objectFit: "cover", borderRadius: 8 }} />
-                            </a>
-                        ))}
-                    </div>
-                )}
 
                 <div className="mt-auto small" style={{ color: "var(--rma-text-muted)" }}>
                     Reviewed {createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}

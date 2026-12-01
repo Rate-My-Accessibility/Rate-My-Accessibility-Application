@@ -32,7 +32,6 @@ const ListPage = async () => {
           name: true,
           type: true,
           building: true,
-          featuredPhotos: { where: { priority: 1 }, take: 1 },
         },
       },
     },
@@ -76,7 +75,6 @@ const ListPage = async () => {
               <ReviewCard key={review.id}
                 featureId={review.feature.id} name={review.feature.name}
                 type={review.feature.type} building={review.feature.building}
-                image={review.feature.featuredPhotos[0] ?? null}
                 ratings={ratings} text={review.text}
                 photos={review.photos} createdAt={review.createdAt} 
               />
