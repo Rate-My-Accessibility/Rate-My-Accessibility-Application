@@ -90,24 +90,17 @@ const NavBar: React.FC = () => {
               href="/list"
               active={pathName === '/list'}
             >
-              Browse All Reviews
+              Browse Features
             </Nav.Link>
 
             {currentUser && (
               <>
                 <Nav.Link
-                  href="/add"
-                  active={pathName === '/add'}
-                >
-                  Add a Review
-                </Nav.Link>
-
-                <Nav.Link
                   id="list-stuff-nav"
-                  href="/list"
-                  active={pathName === '/list'}
+                  href="/listUserReview"
+                  active={pathName === '/listUserReview'}
                 >
-                  Browse All Features
+                  Your Reviews
                 </Nav.Link>
 
                 <Nav.Link
