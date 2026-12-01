@@ -34,10 +34,6 @@ const LandingPage = () => (
           <h2>Make Your Voice Heard!</h2>
         </Col>
       </Row>
-      <Row style={{ marginTop: '300px' }}>
-        <Col />
-      </Row>
-      <Row style={{ marginTop: '200px' }} />
     </Container>
     <StayConnected />
     <QuickLinks />
