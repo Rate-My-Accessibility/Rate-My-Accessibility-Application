@@ -57,7 +57,7 @@ const NavBar: React.FC = () => {
       }`}
     >
       <Container>
-        <Navbar.Brand href={currentUser ? '/home' : '/'}>
+        <Navbar.Brand href={currentUser ? '/' : '/'}>
           <Image
             src="/website_logo.png"
             alt="Logo"
