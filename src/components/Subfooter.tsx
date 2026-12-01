@@ -15,7 +15,7 @@ const Subfooter = () => (
 
         <Col xs={4} className="text-center">
           <h1 className="text-white">
-            <strong>UH-RMP.COM</strong>
+            <strong>UHM-RMA.COM</strong>
           </h1>
           <p className="text-white mb-0">
             Accessibility 
