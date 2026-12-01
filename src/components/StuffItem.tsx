@@ -1,3 +1,4 @@
+import { deleteStuff } from '@/lib/dbActions';
 import { Stuff } from '@prisma/client';
 import Link from 'next/link';
 
@@ -10,6 +11,11 @@ const StuffItem = ({ name, location, quantity, feature, id }: Stuff) => (
     <td>{quantity}</td>
     <td>
       <Link href={`/edit/${id}`}>Edit</Link>
+      <form action={deleteStuff.bind(null, id)} style={{ display: 'inline' }}>
+        <button type="submit" className="btn btn-danger btn-sm ms-2">
+          Delete
+        </button>
+      </form>
     </td>
   </tr>
 );
