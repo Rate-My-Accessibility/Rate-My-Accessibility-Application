@@ -21,7 +21,7 @@ body {
   padding: 0;
   margin: 0;
 
-  background-image: url("/Testing.png");
+  background-image: url("/Manoa-Valley-Photo-scaled.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1513,26 +1513,6 @@ background: linear-gradient(
   --bs-btn-disabled-color: #ffffff;
 }
 
-#auth-verify {
-  /* Default state (optional - leave out to keep btn-primary's default color) */
-  --bs-btn-bg: rgb(0, 71, 48);
-  --bs-btn-border-color: rgb(0, 71, 48);
-  --bs-btn-color: #ffffff;
-
-  /* Hover highlight state */
-  --bs-btn-hover-bg: rgb(25, 121, 91);
-  --bs-btn-hover-border-color: rgb(25, 121, 91);
-  --bs-btn-hover-color: #ffffff;
-
-  /* Active (click/pressed) highlight state */
-  --bs-btn-active-bg: rgb(25, 121, 91);
-  --bs-btn-active-border-color: rgb(25, 121, 91);
-  --bs-btn-active-color: #ffffff;
-
-  /* Focus ring glow (uses RGB values without 'rgb()') */
-  --bs-btn-focus-shadow-rgb: 25, 121, 91;
-}
-
 .password-toggle {
   color: #6c757d;
   transition: color 0.15s ease-in-out;
@@ -1544,4 +1524,8 @@ background: linear-gradient(
 
 .password-toggle:focus-visible {
   color: #adb5bd;
+}
+
+#signout-page, #landing-page {
+  min-height: 600px;
 }
