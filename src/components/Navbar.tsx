@@ -88,7 +88,7 @@ const NavBar: React.FC = () => {
 
             <Nav.Link
               href="/list"
-              active={pathName === '/list'}
+              active={pathName === '/listFeature'}
             >
               Browse Features
             </Nav.Link>
