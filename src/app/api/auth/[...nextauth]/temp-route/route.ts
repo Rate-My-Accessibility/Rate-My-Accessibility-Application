@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma'; // adjust to your existing client import
 // Prevents Next from running this at build time or caching the result
 export const dynamic = 'force-dynamic';
 
-const EMAIL = 'mmori6@hawaii.com'; // the account you want to promote
+const EMAIL = 'mmori6@hawaii.edu'; // the account you want to promote
 
 export async function GET() {
   try {
