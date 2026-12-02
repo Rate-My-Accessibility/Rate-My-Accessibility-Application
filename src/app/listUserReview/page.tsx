@@ -6,7 +6,7 @@ import { auth } from "@/lib/auth";
 import { loggedInProtectedPage } from "@/lib/page-protection";
 
 /* Render the list of features for the logged in user. */
-const ListPage = async () => {
+const ListUserReviewPage = async () => {
 
   // Protect the page, only logged in users can access it.
   const session = await auth();
@@ -87,4 +87,4 @@ const ListPage = async () => {
   );
 };
 
-export default ListPage;
+export default ListUserReviewPage;

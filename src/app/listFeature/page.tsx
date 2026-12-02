@@ -5,7 +5,7 @@ import Link from "next/link";
 import { connection } from 'next/server';
 
 /* Render the list of features for the logged in user. */
-const ListPage = async () => {
+const ListFeaturePage = async () => {
   await connection();
 
   const features = await prisma.feature.findMany({
@@ -66,4 +66,4 @@ const ListPage = async () => {
   );
 };
 
-export default ListPage;
+export default ListFeaturePage;
