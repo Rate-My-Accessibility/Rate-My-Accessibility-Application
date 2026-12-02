@@ -200,6 +200,11 @@ body {
   color: var(--rma-text-muted);
 }
 
+.rma-score-modal-aspect {
+  font-size: 11px;
+  color: var(--rma-text-muted);
+}
+
 .rma-feature-grid-container {
   max-width: 1200px;
 }
@@ -219,7 +224,7 @@ body {
 
 .rma-card-media .carousel-control-prev-icon,
 .rma-card-media .carousel-control-next-icon {
-  filter: none;
+  filter: invert(1) grayscale(100);
 }
 
 .map-wrapper .leaflet-top.leaflet-left {

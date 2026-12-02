@@ -7,7 +7,7 @@ import { HawaiiEmailSchema, PasswordSchema } from './validationSchemas';
 import type { Prisma } from '@prisma/client';
 import updateFeatureScore from './updateScore';
 
-export async function addImage(image : { source: string; reviewId: number; featureId: number;}) { 
+export async function addReviewPhoto(reviewPhoto : { source: string; reviewId: number; featureId: number;}) { 
   const session = await auth();
 
   if (!session?.user?.email) {
@@ -25,13 +25,13 @@ export async function addImage(image : { source: string; reviewId: number; featu
 
   const result = await prisma.review.updateMany({
     where: {
-      id: image.reviewId,
-      featureId: image.featureId,
+      id: reviewPhoto.reviewId,
+      featureId: reviewPhoto.featureId,
       userId: user.id,
     },
     data: {
       photos: {
-        push: image.source,
+        push: reviewPhoto.source,
       },
     },
   });
