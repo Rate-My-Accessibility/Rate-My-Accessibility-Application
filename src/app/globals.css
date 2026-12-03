@@ -395,26 +395,47 @@ body .navbar {
   font-size: 11px;
 }
 
-#sign-in-button {
-
-  background-color: rgb(0, 71, 48);
-  color: white;
-}
-
+#sign-in-button,
 #sign-up-button {
-
-  background-color: rgb(0, 71, 48);
+  background: #004730;
   color: white;
+
+  border: 2px solid white;
+  border-radius: 0;
+
+  padding: 15px 50px;
+  font-weight: 800;
+
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              transform 0.3s ease;
 }
 
-#sign-in-button:hover {
-
-text-decoration: underline;
-}
-
+#sign-in-button:hover,
 #sign-up-button:hover {
+  background: #dcebdc;
+  color: #004730;
+  border-color: #dcebdc;
+  transform: translateY(-3px);
+}
 
-text-decoration: underline;
+#sign-in-button:focus-visible,
+#sign-up-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sign-in-button,
+  #sign-up-button {
+    transition: none;
+  }
+
+  #sign-in-button:hover,
+  #sign-up-button:hover {
+    transform: none;
+  }
 }
 
 .give-button {
@@ -1538,4 +1559,375 @@ background: linear-gradient(
 
 .fixed-modal .modal-body {
   overflow-y: auto;
+}
+
+/* ================================== */
+/* MEET THE TEAM SECTION              */
+/* ================================== */
+
+.meet-team-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 55px;
+  overflow: hidden;
+
+  background: rgba(0, 0, 0, 0.78);
+  color: white;
+}
+
+/* TOP ACCENT */
+
+.meet-team-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 12px;
+
+  background: linear-gradient(
+    145deg,
+    green 0%,
+    darkgreen 48%,
+    rgb(0, 71, 48) 100%
+  );
+}
+
+/* ================================== */
+/* SECTION HEADER                     */
+/* ================================== */
+
+.meet-team-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  margin-bottom: 45px;
+}
+
+.meet-team-heading p {
+  font-size: 18px;
+  font-weight: 700;
+  color: #dcebdc;
+  margin: 0 0 5px;
+}
+
+.meet-team-heading h2 {
+  font-size: clamp(40px, 5vw, 80px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1;
+
+  color: white;
+  margin: 0;
+}
+
+.meet-team-divider {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ================================== */
+/* CAROUSEL CONTROLS                  */
+/* ================================== */
+
+.meet-team-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.meet-team-controls button {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: #dcebdc;
+  color: #004730;
+
+  font-size: 18px;
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.meet-team-controls button:hover {
+  background-color: #004730;
+  color: white;
+  transform: scale(1.08);
+}
+
+.meet-team-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ================================== */
+/* CAROUSEL TRACK                     */
+/* ================================== */
+
+.meet-team-track {
+  display: flex;
+  gap: 24px;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  padding-bottom: 15px;
+}
+
+.meet-team-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ================================== */
+/* TEAM MEMBER CARDS                  */
+/* ================================== */
+
+.meet-team-card {
+  position: relative;
+
+  flex: 0 0 calc((100% - 96px) / 4.1);
+
+  min-width: 0;
+  height: clamp(380px, 32vw, 550px);
+
+  overflow: hidden;
+  scroll-snap-align: start;
+
+  background-color: #004730;
+
+  border-bottom: 5px solid transparent;
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.meet-team-card:hover {
+  border-bottom-color: #dcebdc;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================== */
+/* TEAM MEMBER IMAGES                 */
+/* ================================== */
+
+.meet-team-image {
+  position: absolute;
+  inset: 0;
+
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+
+  transition: transform 0.7s ease;
+}
+
+.meet-team-card:hover .meet-team-image {
+  transform: scale(1.08);
+}
+
+/* ================================== */
+/* DARK IMAGE OVERLAY                 */
+/* ================================== */
+
+.meet-team-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+
+  transition: opacity 0.5s ease;
+}
+
+.meet-team-card:hover .meet-team-overlay {
+  opacity: 0.85;
+}
+
+/* ================================== */
+/* TEAM MEMBER INFORMATION            */
+/* ================================== */
+
+.meet-team-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+
+  color: white;
+  text-align: center;
+
+  transition: transform 0.4s ease;
+}
+
+.meet-team-card:hover .meet-team-content {
+  transform: translateY(-12px);
+}
+
+.meet-team-role {
+  font-size: 18px;
+  font-weight: 600;
+
+  margin: 0 0 8px;
+  color: #ffffff;
+}
+
+.meet-team-content h3 {
+  font-size: clamp(26px, 2.5vw, 42px);
+  font-weight: 900;
+  line-height: 1.1;
+
+  text-transform: uppercase;
+
+  color: white;
+  margin: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* LINE UNDER NAME */
+
+.meet-team-line {
+  width: 75%;
+  height: 2px;
+
+  margin: 15px 0;
+
+  background-color: #dcebdc;
+
+  transition: width 0.4s ease;
+}
+
+.meet-team-card:hover .meet-team-line {
+  width: 95%;
+}
+
+.meet-team-description {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: #dcebdc;
+  margin: 0;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.meet-team-controls button:focus-visible,
+.meet-team-track:focus-visible {
+  outline: 3px solid #dcebdc;
+  outline-offset: 4px;
+}
+
+/* ================================== */
+/* TABLET                             */
+/* ================================== */
+
+@media (max-width: 1200px) {
+  .meet-team-card {
+    flex-basis: calc((100% - 48px) / 3);
+    height: 450px;
+  }
+}
+
+@media (max-width: 992px) {
+  .meet-team-section {
+    padding: 60px 25px;
+  }
+
+  .meet-team-card {
+    flex-basis: calc((100% - 24px) / 2);
+    height: 420px;
+  }
+
+  .meet-team-heading h2 {
+    font-size: 48px;
+  }
+}
+
+/* ================================== */
+/* MOBILE                             */
+/* ================================== */
+
+@media (max-width: 576px) {
+  .meet-team-section {
+    padding: 50px 15px;
+  }
+
+  .meet-team-header {
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-bottom: 25px;
+  }
+
+  .meet-team-heading h2 {
+    font-size: 38px;
+  }
+
+  .meet-team-heading p {
+    font-size: 15px;
+  }
+
+  .meet-team-divider {
+    display: none;
+  }
+
+  .meet-team-card {
+    flex-basis: 85%;
+    height: 400px;
+  }
+
+  .meet-team-controls button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .meet-team-content h3 {
+    font-size: 32px;
+  }
+}
+
+/* ================================== */
+/* REDUCED MOTION                     */
+/* ================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .meet-team-card,
+  .meet-team-image,
+  .meet-team-overlay,
+  .meet-team-content,
+  .meet-team-line,
+  .meet-team-controls button {
+    transition: none;
+  }
+
+  .meet-team-card:hover .meet-team-image,
+  .meet-team-card:hover .meet-team-content,
+  .meet-team-controls button:hover {
+    transform: none;
+  }
 }
