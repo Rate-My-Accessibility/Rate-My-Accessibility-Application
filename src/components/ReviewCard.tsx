@@ -32,7 +32,7 @@ const ReviewCard = ({ review, feature, aspects, featureId, name, type, building,
 
     const href = `/feature/${featureId}`;
     const multiple = photos.length > 1;
-    const edited = review.updatedAt.getTime() - createdAt.getTime() > 1000;
+    const edited = review.updatedAt.getTime() - createdAt.getTime() > 30000;
     const router = useRouter();
 
     const deleteUserReview = async (id: number) => {
