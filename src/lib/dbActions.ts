@@ -93,23 +93,29 @@ export async function editReview(review: { id: number; featureId: number;scores:
 
   const user = await prisma.user.findUnique({
     where: { email: session.user.email },
-    select: { id: true },
+    select: { id: true, role: true },
   });
 
   if (!user) {
     throw new Error('User not found.');
   }
 
+  const isAdmin = user.role === 'ADMIN';
+
   // console.log(`editStuff data: ${JSON.stringify(stuff, null, 2)}`);
-  await prisma.review.update({
-    where: { id: review.id, userId: user.id },
+  const updated = await prisma.review.update({
+    where: { 
+      id: review.id, 
+      ...(isAdmin ? {} : { userId: user.id }),
+    },
     data: { 
       scores: review.scores,
       text: review.text,
     },
+    select: { featureId: true },
   });
 
-  await updateFeatureScore(review.featureId);
+  await updateFeatureScore(updated.featureId);
 }
 
 export async function editReviewPhoto(reviewPhoto : { source: string[]; reviewId: number; featureId: number;}) { 
@@ -121,18 +127,21 @@ export async function editReviewPhoto(reviewPhoto : { source: string[]; reviewId
 
   const user = await prisma.user.findUnique({
     where: { email: session.user.email },
-    select: { id: true },
+    select: { id: true, role: true },
   });
 
   if (!user) {
     throw new Error('User not found.');
   }
+
+  const isAdmin = user.role === 'ADMIN';
+
   // Get the current photos (this also checks ownership)
   const current = await prisma.review.findFirst({
     where: {
       id: reviewPhoto.reviewId,
       featureId: reviewPhoto.featureId,
-      userId: user.id,
+      ...(isAdmin ? {} : { userId: user.id}),
     },
     select: { photos: true },
   });
