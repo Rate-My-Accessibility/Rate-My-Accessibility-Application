@@ -1,5 +1,33 @@
 import * as Yup from 'yup';
 
+export const EditReviewSchema = Yup.object({
+  featureId: Yup.number().required(),
+
+  scores: Yup.object()
+    .required('Please provide accessibility ratings.')
+    .test(
+      'has-ratings',
+      'Please provide at least one rating.',
+      (scores) =>
+        scores !== undefined &&
+        Object.keys(scores).length > 0,
+    )
+    .test(
+      'valid-ratings',
+      'Ratings must be whole numbers between 1 and 10.',
+      (scores) =>
+        scores !== undefined &&
+        Object.values(scores).every(
+          (score) =>
+            typeof score === 'number' &&
+            Number.isInteger(score) &&
+            score >= 1 &&
+            score <= 10,
+        ),
+    ),
+  text: Yup.string().required(),
+});
+
 export const AddImageSchema = Yup.object({
   source: Yup.mixed<FileList>().optional(),
   reviewId: Yup.number().required(),

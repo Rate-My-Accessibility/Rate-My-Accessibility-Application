@@ -3,7 +3,6 @@
 import { useId, useState } from "react";
 import { QuestionCircle } from "react-bootstrap-icons";
 import accessScoreColor from "@/components/accessScoreColor";
-
 import ScoreInfoModal, { AspectInfo } from "@/components/ScoreInfoModal";
 
 type PillArgs = {
