@@ -21,7 +21,7 @@ const EditReviewButton = ({ review, feature, aspects } : ReviewButtonProps ) => 
 
   return (
     <>
-        <Button variant='link' onClick={() => setShow(true)}>
+        <Button className='p-0' size='sm' variant='link' onClick={() => setShow(true)}>
           Edit Review
         </Button>
 
