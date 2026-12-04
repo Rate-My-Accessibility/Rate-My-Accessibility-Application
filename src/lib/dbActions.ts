@@ -185,16 +185,18 @@ export async function deleteReview(id: number) {
 
   const user = await prisma.user.findUnique({
     where: { email: session.user.email },
-    select: { id: true },
+    select: { id: true, role: true },
   });
 
   if (!user) {
     throw new Error('User not found.');
   }
 
+  const isAdmin = user.role === 'ADMIN';
+
   // Look up review to get its feature and photos
   const review = await prisma.review.findFirst({
-    where: { id, userId: user.id },
+    where: { id, ...(isAdmin ? {} : { userId: user.id }) },
     select: { featureId: true, photos: true },
   });
 
