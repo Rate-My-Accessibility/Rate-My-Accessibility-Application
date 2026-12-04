@@ -151,7 +151,8 @@ export async function editReviewPhoto(reviewPhoto : { source: string[]; reviewId
   }
 
   // Every URL must already be on the review or come from your bucket
-  const bucketPrefix = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/review-images/`;
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/+$/, '');
+  const bucketPrefix = `${base}/storage/v1/object/public/review-images/`;
   const valid = reviewPhoto.source.every(
     (url) => current.photos.includes(url) || url.startsWith(bucketPrefix),
   );
