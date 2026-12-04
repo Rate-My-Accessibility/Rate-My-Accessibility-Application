@@ -12,7 +12,7 @@ export async function uploadImage(formData: FormData) {
   }
 
   // Validate the image
-  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/heif', 'image/gif'];
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/heif','image/heic', 'image/gif'];
   if (!allowedTypes.includes(file.type)) {
     return { error: 'Invalid image format.' };
   }
@@ -20,9 +20,15 @@ export async function uploadImage(formData: FormData) {
     return { error: 'Image must be smaller than 5 MB.' };
   }
 
-  // Generate a unique filename
-  const filename = `${crypto.randomUUID()}.${file.type.split('/')[1]}`;
+  // Store orignal filename
+  const ext = file.type.split('/')[1];
+  const baseName = file.name
+    .replace(/\.[^/.]+$/, '')            // drop extension
+    .replace(/[^a-zA-Z0-9_-]/g, '_')     // storage-safe characters only
+    .slice(0, 50);
 
+  // Generate a unique filename
+  const filename = `${crypto.randomUUID()}-${baseName}.${ext}`;
   // Upload the image to Supabase
   const { data, error } = await supabase.storage
     .from('review-images')

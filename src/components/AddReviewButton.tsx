@@ -14,11 +14,11 @@ type ReviewButtonProps = {
   }[];
 };
 
-const ReviewButton = ({ feature, aspects } : ReviewButtonProps ) => {
+const AddReviewButton = ({ feature, aspects } : ReviewButtonProps ) => {
   const [show, setShow] = useState(false);
 
   return (
-    <main>
+    <>
         <Button onClick={() => setShow(true)}>
             Add Review
         </Button>
@@ -31,10 +31,10 @@ const ReviewButton = ({ feature, aspects } : ReviewButtonProps ) => {
         >
           <AddReviewForm feature={feature} aspects={aspects} onCancel={() => setShow(false)} />
         </Modal>
-    </main>
+    </>
   );
 };
 
-export default ReviewButton;
+export default AddReviewButton;
 
 

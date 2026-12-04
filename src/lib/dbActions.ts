@@ -7,7 +7,7 @@ import { HawaiiEmailSchema, PasswordSchema } from './validationSchemas';
 import type { Prisma } from '@prisma/client';
 import updateFeatureScore from './updateScore';
 
-export async function addReviewPhoto(reviewPhoto : { source: string; reviewId: number; featureId: number;}) { 
+export async function addReviewPhoto(reviewPhoto : { source: string[]; reviewId: number; featureId: number;}) { 
   const session = await auth();
 
   if (!session?.user?.email) {
@@ -31,7 +31,7 @@ export async function addReviewPhoto(reviewPhoto : { source: string; reviewId: n
     },
     data: {
       photos: {
-        push: reviewPhoto.source,
+        set: reviewPhoto.source,
       },
     },
   });
@@ -81,6 +81,68 @@ export async function addReview(review : { featureId: number; scores: Prisma.Inp
 
   await updateFeatureScore(review.featureId);
   return newReview
+}
+
+export async function editReview(review: { id: number; featureId: number;scores: Prisma.InputJsonValue; text: string;}) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to submit a review.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  // console.log(`editStuff data: ${JSON.stringify(stuff, null, 2)}`);
+  await prisma.review.update({
+    where: { id: review.id, userId: user.id },
+    data: { 
+      scores: review.scores,
+      text: review.text,
+    },
+  });
+
+  await updateFeatureScore(review.featureId);
+}
+
+export async function editReviewPhoto(reviewPhoto : { source: string[]; reviewId: number; featureId: number;}) { 
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to upload images.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  const result = await prisma.review.updateMany({
+    where: {
+      id: reviewPhoto.reviewId,
+      featureId: reviewPhoto.featureId,
+      userId: user.id,
+    },
+    data: {
+      photos: {
+        set: reviewPhoto.source,
+      },
+    },
+  });
+
+  if (result.count === 0) {
+    throw new Error('Review not found or you are not authorized to add images');
+  }
 }
 
 /** Authenticated password change, not a forgot-password/reset endpoint. */

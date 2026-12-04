@@ -84,15 +84,12 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
         })
       );
 
-      await Promise.all(
-        uploadedImages.map((url) => 
-          addReviewPhoto({
-            source: url,
-            reviewId: review.id,
-            featureId: feature.id,
-          }),
-        ),
-      );
+      await addReviewPhoto({
+        source: uploadedImages,
+        reviewId: review.id,
+        featureId: feature.id,
+      });
+
 
       swal('Success', 'Your item has been added', 'success', {
         timer: 1000,

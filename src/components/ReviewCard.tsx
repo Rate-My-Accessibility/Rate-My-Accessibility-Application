@@ -3,8 +3,14 @@
 import Link from "next/link";
 import { Carousel, Image } from "react-bootstrap";
 import { Map, PersonWheelchair } from "react-bootstrap-icons";
+import EditReviewButton from '@/components/EditReviewButton'
+import { Review } from "@prisma/client";
+import { MapFeature } from "@/lib/types";
 
 type ReviewCardArgs = {
+    review: Review,
+    feature?: MapFeature,
+    aspects: { aspectKey: string; label: string; weight: number }[];
     featureId: number;
     name: string;
     type: string;
@@ -15,10 +21,11 @@ type ReviewCardArgs = {
     createdAt: Date;
 }
 
-const ReviewCard = ({ featureId, name, type, building, ratings, text, photos, createdAt }: ReviewCardArgs) => {
+const ReviewCard = ({ review, feature, aspects, featureId, name, type, building, ratings, text, photos, createdAt }: ReviewCardArgs) => {
 
     const href = `/feature/${featureId}`;
     const multiple = photos.length > 1;
+    const edited = review.updatedAt.getTime() - createdAt.getTime() > 1000;
 
     return (
         <div className="rma-card">
@@ -63,8 +70,20 @@ const ReviewCard = ({ featureId, name, type, building, ratings, text, photos, cr
                     ? <p className="mb-3">{text}</p>
                     : <p className="mb-3 text-secondary fst-italic">No written comment</p>}
 
-                <div className="mt-auto small" style={{ color: "var(--rma-text-muted)" }}>
-                    Reviewed {createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                <div 
+                    className="mt-auto small d-flex justify-content-between align-items-center" 
+                    style={{ color: "var(--rma-text-muted)" }}
+                >
+                    <div>
+                        <div>
+                            Reviewed {createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}       
+                        </div>
+                        {edited && <div>(Edited)</div>}
+                    </div>
+                    {feature && (
+                        <EditReviewButton review={review} feature={feature} aspects={aspects}/>    
+                    )}
+                    
                 </div>
             </div>
         </div>

@@ -4,6 +4,7 @@ import ReviewCard from "@/components/ReviewCard";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { loggedInProtectedPage } from "@/lib/page-protection";
+import { MapFeature } from "@/lib/types";
 
 /* Render the list of features for the logged in user. */
 const ListUserReviewPage = async () => {
@@ -20,12 +21,7 @@ const ListUserReviewPage = async () => {
   const reviews = await prisma.review.findMany({
     where: { user: { email } },
     orderBy: { createdAt: "desc" },
-    select: {
-      id: true,
-      scores: true,
-      text: true,
-      photos: true,
-      createdAt: true,
+    include: {
       feature: {
         select: {
           id: true,
@@ -46,11 +42,33 @@ const ListUserReviewPage = async () => {
   });
 
   // Group aspect labels by feature type
-  const aspectsByType: Record<string, { aspectKey: string; label: string }[]> = {};
+  const aspectsByType: Record<string, { aspectKey: string; label: string; weight: number }[]> = {};
   aspects.forEach(aspect => {
     if (!aspectsByType[aspect.type]) aspectsByType[aspect.type] = [];
-    aspectsByType[aspect.type].push({ aspectKey: aspect.aspectKey, label: aspect.label });
+    aspectsByType[aspect.type].push({ aspectKey: aspect.aspectKey, label: aspect.label, weight: aspect.weight });
   });
+
+  const rows = await prisma.feature.findMany({
+      where: { id: { in: reviews.map((r) => r.feature.id) } },
+      orderBy: { name: 'asc' },
+      select: {
+          id: true,
+          name: true,
+          type: true,
+          building: true,
+          latitude: true,
+          longitude: true,
+          accessScore: true,
+          featuredPhotos: { where: { priority: 1 }, select: { file: true, altText: true } },
+          _count: { select: { reviews: true } },
+      },
+  });
+
+  const features: MapFeature[] = rows.map(({ featuredPhotos, _count, ...f }) => ({
+      ...f,
+      photo: featuredPhotos[0] ?? null,
+      reviewCount: _count.reviews,
+  }));
 
   return (
         <main>
@@ -71,8 +89,13 @@ const ListUserReviewPage = async () => {
               .filter(({ aspectKey }) => given[aspectKey] != null)
               .map(({ aspectKey, label }) => ({ label, value: given[aspectKey] as number }));
 
+            const feature = features.find((f) => f.id === review.feature.id);
+
             return (
               <ReviewCard key={review.id}
+                review={review}
+                feature={feature}
+                aspects={aspectsByType[review.feature.type] ?? []}
                 featureId={review.feature.id} name={review.feature.name}
                 type={review.feature.type} building={review.feature.building}
                 ratings={ratings} text={review.text}
