@@ -10,7 +10,7 @@ const LandingPage = () => (
     <Container id="landing-page" fluid style={{ paddingTop: '150px' }}>
       <Row className="justify-content-center text-center">
         <Col xs={12}>
-          <h1 style={{ fontSize: '80px', color: 'white' }}>
+          <h1 style={{ fontSize: '80px', color: 'white', textShadow: '3px 6px 4px rgba(0, 0, 0, 0.85)' }}>
             <strong>Rate My Accessibility</strong>
           </h1>
           <h5 style={{ color: 'white' }}>Sign in to view and rate your campus&apos;s</h5>
