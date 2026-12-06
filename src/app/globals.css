@@ -1944,3 +1944,55 @@ background: linear-gradient(
     transform: none;
   }
 }
+
+
+/* Accessibility Feature Filters */
+
+.review-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px 0;
+  margin-bottom: 10px;
+}
+
+.review-filter-button {
+  background-color: rgb(0, 71, 48) !important;
+  border: 1px solid white !important;
+  border-radius: 0 !important;
+  color: white !important;
+  padding: 12px 20px;
+  transition: background-color 0.3s ease;
+}
+
+.review-filter-button:hover {
+  background-color: rgb(0, 100, 68) !important;
+}
+
+.review-filter-bar .dropdown-menu {
+  border-radius: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.review-filter-bar .dropdown-item.active {
+  background-color: rgb(0, 71, 48);
+  color: white;
+}
+
+.clear-filter-button {
+  border-radius: 0;
+  padding: 12px 20px;
+}
+
+@media (max-width: 576px) {
+  .review-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .review-filter-button {
+    width: 100%;
+  }
+}
