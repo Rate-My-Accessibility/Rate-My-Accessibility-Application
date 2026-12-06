@@ -1,5 +1,13 @@
 import * as Yup from 'yup';
 
+export const SuggestFeatureSchema = Yup.object({
+  name: Yup.string().required(),
+  building: Yup.string().required(),
+  longitude: Yup.number().required(),
+  latitude: Yup.number().required(),
+  type: Yup.string().oneOf(['ELEVATOR', 'RAMP', 'WHEELCHAIR_LIFT', 'PARKING']).required(),
+})
+
 export const EditReviewSchema = Yup.object({
   featureId: Yup.number().required(),
 

@@ -4,9 +4,43 @@ import { compare, hash } from 'bcrypt';
 import { auth } from './auth';
 import { prisma } from './prisma';
 import { HawaiiEmailSchema, PasswordSchema } from './validationSchemas';
-import type { Prisma } from '@prisma/client';
+import type { FeatureType, Prisma } from '@prisma/client';
 import updateFeatureScore from './updateScore';
 import { supabase } from '@/lib/supabase';
+import { redirect } from 'next/navigation';
+import { SuggestFeatureSchema } from './validationSchemas';
+
+export async function suggestFeature(feature : { name: string; building: string; longitude: number; latitude: number; type: string; }) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to suggest a feature.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  const valid = await SuggestFeatureSchema.validate(feature);
+
+  await prisma.featureSuggestion.create({
+    data: {
+      name: valid.name,
+      building: valid.building,
+      longitude: valid.longitude,
+      latitude: valid.latitude,
+      userId: user.id,
+      type: valid.type as FeatureType,
+    },
+  });
+  // After adding, redirect to the list page
+  redirect('/listFeature');
+}
 
 export async function addReviewPhoto(reviewPhoto : { source: string[]; reviewId: number; featureId: number;}) { 
   const session = await auth();

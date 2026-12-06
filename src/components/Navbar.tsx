@@ -114,13 +114,23 @@ const NavBar: React.FC = () => {
             )}
 
             {currentUser && role === 'ADMIN' && (
-              <Nav.Link
-                id="admin-stuff-nav"
-                href="/admin"
-                active={pathName === '/admin'}
-              >
-                Admin
-              </Nav.Link>
+              <>
+                <Nav.Link
+                  id="admin-stuff-nav"
+                  href="/admin"
+                  active={pathName === '/admin'}
+                >
+                  Admin
+                </Nav.Link>
+                <Nav.Link
+                  id="admin-stuff-nav"
+                  href="/viewSuggest"
+                  active={pathName === '/viewSuggest'}
+                >
+                  View Suggestions
+                </Nav.Link>              
+              </>
+
             )}
           </Nav>
 
