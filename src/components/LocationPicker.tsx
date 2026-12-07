@@ -39,7 +39,7 @@ const LocationPicker = ({ value, onChange } : LocationPickerProps) => {
   return (
     <MapContainer
       center={[21.2969, -157.8183]}
-      zoom={16}
+      zoom={17}
       scrollWheelZoom
       style={{ height: 300, width: '100%' }}
     >

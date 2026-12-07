@@ -1,8 +1,13 @@
 'use client';
 
-import ViewSuggestMap from '@/components/ViewSuggestMap';
 import { Button, Modal } from 'react-bootstrap';
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
+
+const ViewSuggestMap = dynamic(() => import('@/components/ViewSuggestMap'), {
+  ssr: false,
+  loading: () => <p>Loading map...</p>,
+});
 
 type ButtonProps = {
   latitude: number;
