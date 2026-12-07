@@ -96,7 +96,7 @@ const Testimonies = () => {
 
           <p>Hear From Our Community</p>
 
-          <h1>TESTIMONIES</h1>
+          <h1 style={{ textShadow: '3px 6px 4px rgba(0, 0, 0, 0.85)' }}>TESTIMONIES</h1>
         </div>
 
         {/* Animated testimony */}
