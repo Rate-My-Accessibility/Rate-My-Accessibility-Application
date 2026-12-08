@@ -2125,18 +2125,25 @@ background: linear-gradient(
 .campus-map-stage {
   position: relative;
   flex: 1;
+  order: 1;
+
   min-width: 0;
+  min-height: 0;
   height: 100%;
+
   isolation: isolate;
+  overflow: hidden;
 }
 
 /* ========================================
    FILTER SIDEBAR
 ======================================== */
 
-.campus-filter-sidebar {
+
+  .campus-filter-sidebar {
   display: flex;
   flex-direction: column;
+  order: 2;
 
   width: 310px;
   flex-shrink: 0;
@@ -2145,11 +2152,13 @@ background: linear-gradient(
   background: var(--map-dark);
   color: white;
 
-  border-right: 1px solid var(--map-border);
-  box-shadow: 3px 0 12px rgba(0, 0, 0, 0.2);
+  border-right: none;
+  border-left: 1px solid var(--map-border);
+  box-shadow: -3px 0 12px rgba(0, 0, 0, 0.2);
 
   z-index: 1200;
 }
+
 
 .campus-filter-sidebar[hidden] {
   display: none;
@@ -2384,6 +2393,9 @@ background: linear-gradient(
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  top: 12px;
+right: 12px;
+left: auto;
 }
 
 .map-filter-toggle span {
