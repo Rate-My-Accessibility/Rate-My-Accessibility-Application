@@ -2092,3 +2092,397 @@ background: linear-gradient(
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
   pointer-events: none;
 }
+
+/* ========================================
+   CAMPUS MAP LAYOUT
+======================================== */
+
+.campus-map-shell {
+
+  --map-green: #004730;
+  --map-dark: #102820;
+  --map-surface: #203a31;
+  --map-border: #365048;
+  --map-muted: #b1c9be;
+  --navbar-height: 80px;
+
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  isolation: isolate;
+  z-index: 0;
+}
+
+
+.campus-map-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  isolation: isolate;
+}
+
+/* ========================================
+   FILTER SIDEBAR
+======================================== */
+
+.campus-filter-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  width: 310px;
+  flex-shrink: 0;
+  height: 100%;
+
+  background: var(--map-dark);
+  color: white;
+
+  border-right: 1px solid var(--map-border);
+  box-shadow: 3px 0 12px rgba(0, 0, 0, 0.2);
+
+  z-index: 1200;
+}
+
+.campus-filter-sidebar[hidden] {
+  display: none;
+}
+
+.map-filter-header {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--map-border);
+  background: var(--map-green);
+}
+
+.map-filter-brand {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #c1dfd0;
+}
+
+.map-filter-header h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+  color: white;
+}
+
+.map-filter-header p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d1e5db;
+}
+
+.map-filter-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #527363 var(--map-dark);
+}
+
+/* ========================================
+   SEARCH AND INPUTS
+======================================== */
+
+.map-filter-label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.map-filter-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+
+  background: var(--map-surface);
+  border: 1px solid var(--map-border);
+  border-radius: 6px;
+
+  color: white;
+  font-size: 14px;
+  color-scheme: dark;
+}
+
+.map-filter-input::placeholder {
+  color: var(--map-muted);
+}
+
+.map-filter-input option {
+  background: var(--map-dark);
+  color: white;
+}
+
+/* ========================================
+   SHOW ALL / HIDE ALL
+======================================== */
+
+.map-filter-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0 24px;
+}
+
+.map-filter-actions button,
+.map-filter-reset {
+  min-height: 44px;
+  padding: 10px;
+
+  background: var(--map-surface);
+  color: white;
+
+  border: 1px solid var(--map-border);
+  border-radius: 5px;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.map-filter-actions button:hover,
+.map-filter-reset:hover {
+  background: #315b48;
+}
+
+/* ========================================
+   MARKER FILTERS
+======================================== */
+
+.map-filter-section {
+  margin-bottom: 24px;
+}
+
+.map-filter-section h3 {
+  margin: 0 0 8px;
+  color: white;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.map-filter-count {
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--map-muted);
+}
+
+.map-filter-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-filter-category {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 44px;
+  padding: 12px;
+
+  background: var(--map-surface);
+  border: 1px solid transparent;
+  border-radius: 5px;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.map-filter-category:hover {
+  background: #315044;
+}
+
+.map-filter-category.active {
+  border-color: #527363;
+}
+
+.map-filter-category input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+
+  accent-color: #8cd2a7;
+  cursor: pointer;
+}
+
+.map-filter-category-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+}
+
+.map-filter-category-count {
+  font-size: 12px;
+  color: var(--map-muted);
+  font-weight: 600;
+}
+
+/* ========================================
+   RESET AND EMPTY STATE
+======================================== */
+
+.map-filter-reset {
+  width: 100%;
+  border: 1px solid #779d89;
+}
+
+.map-filter-empty {
+  padding: 12px;
+  border: 1px solid var(--map-border);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--map-muted);
+}
+
+/* ========================================
+   SIDEBAR TOGGLE
+======================================== */
+
+.map-filter-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 10px 16px;
+
+  background: var(--map-dark);
+  color: white;
+
+  border: 1px solid #779d89;
+  border-radius: 6px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-filter-toggle span {
+  background: white;
+  color: var(--map-green);
+
+  padding: 3px 8px;
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ========================================
+   FEATURE DETAILS SIDEBAR
+======================================== */
+
+.campus-feature-details {
+  position: absolute;
+  top: 65px;
+  bottom: 12px;
+  left: 12px;
+
+  width: 320px;
+  max-width: calc(100% - 24px);
+
+  z-index: 1000;
+  background: white;
+  color: #212529;
+
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.campus-map-shell button:focus-visible,
+.map-filter-input:focus-visible,
+.map-filter-category input:focus-visible {
+  outline: 3px solid #f4d35e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-filter-sidebar *,
+  .map-filter-toggle {
+    transition: none;
+  }
+}
+
+/* ========================================
+   MOBILE MAP LAYOUT
+======================================== */
+
+@media (max-width: 767px) {
+  .campus-filter-sidebar {
+    position: absolute;
+    top: 65px;
+    left: 10px;
+    right: 10px;
+
+    width: auto;
+    height: auto;
+    max-height: calc(100% - 80px);
+
+    border: 1px solid var(--map-border);
+    border-radius: 10px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+  }
+
+  .map-filter-header {
+    padding: 16px;
+  }
+
+  .map-filter-header h2 {
+    font-size: 22px;
+  }
+
+  .map-filter-content {
+    padding: 14px;
+  }
+
+  .map-filter-toggle {
+    top: 10px;
+    right: 10px;
+  }
+
+  .campus-feature-details {
+    top: 65px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+
+    width: auto;
+    max-width: none;
+  }
+}

@@ -1,6 +1,7 @@
 'use client';
 
-import { MapContainer, TileLayer } from 'react-leaflet';
+import { useEffect } from 'react';
+import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import MarkerItem from '@/components/MarkerItem';
 import MarkerClusterGroup from 'react-leaflet-cluster';
@@ -12,12 +13,18 @@ import type { MapFeature } from '@/lib/types';
 const CLUSTER_SIZE = 44;
 const ICON_SIZE = 24;
 
-const createClusterIcon = (cluster: { getChildCount: () => number }) => {
+/* Custom grouped marker */
+const createClusterIcon = (
+  cluster: { getChildCount: () => number }
+) => {
   const count = cluster.getChildCount();
 
   const html = renderToStaticMarkup(
     <div className="elevator-marker feature-cluster">
-      <FaElevator size={ICON_SIZE} color="#ffffff" />
+      <FaElevator
+        size={ICON_SIZE}
+        color="#ffffff"
+      />
 
       <span className="cluster-count">
         {count}
@@ -33,19 +40,48 @@ const createClusterIcon = (cluster: { getChildCount: () => number }) => {
   });
 };
 
+/* Resize Leaflet when the sidebar opens or closes */
+const ResizeMap = () => {
+  const map = useMap();
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize({
+        animate: false,
+        debounceMoveend: true,
+      });
+    });
+
+    observer.observe(map.getContainer());
+
+    return () => observer.disconnect();
+  }, [map]);
+
+  return null;
+};
+
 type MapItemProps = {
   features: MapFeature[];
   onSelect: (feature: MapFeature) => void;
 };
 
-const MapItem = ({ features, onSelect }: MapItemProps) => {
+const MapItem = ({
+  features,
+  onSelect,
+}: MapItemProps) => {
   return (
     <MapContainer
       center={[21.2969, -157.8183]}
       zoom={16}
+      maxZoom={20}
       scrollWheelZoom
-      style={{ height: '100%', width: '100%' }}
+      style={{
+        height: '100%',
+        width: '100%',
+      }}
     >
+      <ResizeMap />
+
       <TileLayer
         attribution="&copy; OpenStreetMap contributors"
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -70,6 +106,7 @@ const MapItem = ({ features, onSelect }: MapItemProps) => {
           />
         ))}
       </MarkerClusterGroup>
+
     </MapContainer>
   );
 };
