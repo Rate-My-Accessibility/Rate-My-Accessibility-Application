@@ -6,7 +6,8 @@ import Testimonies from '@/components/Testimonies';
 
 /** Public landing page. */
 const LandingPage = () => (
-  <main className="d-flex flex-column flex-grow-1 w-100">
+  
+  <main className="d-flex flex-column flex-grow-1 w-100 home-page">
     <Container id="landing-page" fluid style={{ paddingTop: '150px' }}>
       <Row className="justify-content-center text-center">
         <Col xs={12}>

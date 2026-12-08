@@ -8,20 +8,44 @@ body {
   padding: 0;
   width: 100%;
 }
-
+.review-list-header {
+  background-color: white;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  background: var(--rma-card-bg);
+  border: 1px solid var(--rma-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(31 42 36 / 0.05);
+  transition: box-shadow 0.15s ease;
+}
+.home-page {
+  background-image: url("/Manoa-Valley-Photo-scaled.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 
 html,
 body {
   --bs-dark: var(--nat-navbar-bg);
   --bs-light-rgb: 236, 236, 236;
   --bs-dark-rgb: var(--nat-navbar-bg-rgb);
-
+  background-color: #bcd1b5;
   box-sizing: border-box;
   min-height: 100%;
   padding: 0;
   margin: 0;
 
-  background-image: url("/Manoa-Valley-Photo-scaled.png");
+background: linear-gradient(
+  25deg, 
+    rgb(231, 189, 147) 0%, 
+    rgb(230, 186, 143) 15%, 
+    rgb(180, 149, 147) 80%, 
+    rgb(143, 111, 128) 100%
+  );
+
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -91,7 +115,11 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(31 42 36 / 0.4), transparent 55%);
+  background: linear-gradient
+    (to top, 
+      rgb(31 42 36 / 0.4), 
+      transparent 55%
+    );
 
 }
 
@@ -735,6 +763,7 @@ text-decoration: underline;
   padding: 12px 0;
   isolation: isolate;
   transition: box-shadow 0.6s ease;
+  font-size: 16px;
 }
 
 .custom-navbar::before {
@@ -1538,4 +1567,9 @@ background: linear-gradient(
 
 .fixed-modal .modal-body {
   overflow-y: auto;
+}
+
+.nav-link {
+  font-size: 18px;
+  font-weight: 500
 }
