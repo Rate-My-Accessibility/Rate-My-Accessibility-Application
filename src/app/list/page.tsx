@@ -38,7 +38,7 @@ const ListPage = async () => {
   return (
     <main>
       <Container fluid className="py-4 rma-feature-grid-container">
-        <div className="mb-4">
+        <div className="mb-4 review-list-header">
           <span className="rma-campus-label">University of Hawai&#699;i at Mānoa Campus</span>
           <h1 className="mb-0">Access Features</h1>
           <p className="text-secondary mb-0">{features.length} features · missing a feature? <Link href="/suggest" className="text-decoration-none">make a suggestion</Link></p>
