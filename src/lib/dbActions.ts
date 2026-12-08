@@ -6,8 +6,9 @@ import { prisma } from './prisma';
 import { HawaiiEmailSchema, PasswordSchema } from './validationSchemas';
 import type { Prisma } from '@prisma/client';
 import updateFeatureScore from './updateScore';
+import { supabase } from '@/lib/supabase';
 
-export async function addImage(image : { source: string; reviewId: number; featureId: number;}) { 
+export async function addReviewPhoto(reviewPhoto : { source: string[]; reviewId: number; featureId: number;}) { 
   const session = await auth();
 
   if (!session?.user?.email) {
@@ -25,13 +26,13 @@ export async function addImage(image : { source: string; reviewId: number; featu
 
   const result = await prisma.review.updateMany({
     where: {
-      id: image.reviewId,
-      featureId: image.featureId,
+      id: reviewPhoto.reviewId,
+      featureId: reviewPhoto.featureId,
       userId: user.id,
     },
     data: {
       photos: {
-        push: image.source,
+        set: reviewPhoto.source,
       },
     },
   });
@@ -81,6 +82,140 @@ export async function addReview(review : { featureId: number; scores: Prisma.Inp
 
   await updateFeatureScore(review.featureId);
   return newReview
+}
+
+export async function editReview(review: { id: number; featureId: number;scores: Prisma.InputJsonValue; text: string;}) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to edit a review.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true, role: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  const isAdmin = user.role === 'ADMIN';
+
+  // console.log(`editStuff data: ${JSON.stringify(stuff, null, 2)}`);
+  const updated = await prisma.review.update({
+    where: { 
+      id: review.id, 
+      ...(isAdmin ? {} : { userId: user.id }),
+    },
+    data: { 
+      scores: review.scores,
+      text: review.text,
+    },
+    select: { featureId: true },
+  });
+
+  await updateFeatureScore(updated.featureId);
+}
+
+export async function editReviewPhoto(reviewPhoto : { source: string[]; reviewId: number; featureId: number;}) { 
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to edit images.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true, role: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  const isAdmin = user.role === 'ADMIN';
+
+  // Get the current photos (this also checks ownership)
+  const current = await prisma.review.findFirst({
+    where: {
+      id: reviewPhoto.reviewId,
+      featureId: reviewPhoto.featureId,
+      ...(isAdmin ? {} : { userId: user.id}),
+    },
+    select: { photos: true },
+  });
+
+  if (!current) {
+    throw new Error('Review not found or you are not authorized to edit images');
+  }
+
+  // Every URL must already be on the review or come from your bucket
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/+$/, '');
+  const bucketPrefix = `${base}/storage/v1/object/public/review-images/`;
+  const valid = reviewPhoto.source.every(
+    (url) => current.photos.includes(url) || url.startsWith(bucketPrefix),
+  );
+  if (!valid) {
+    throw new Error('Invalid photo URL.');
+  }
+
+  // Photos that were on the review but aren't in the new list
+  const removed = current.photos.filter((url) => !reviewPhoto.source.includes(url));
+
+  await prisma.review.update({
+    where: { id: reviewPhoto.reviewId },
+    data: { photos: { set: reviewPhoto.source } },
+  });
+
+  // Delete dropped files from storage after the DB update succeeds
+  if (removed.length > 0) {
+    const filenames = removed.map((url) => url.split('/').pop()!);
+    const { error } = await supabase.storage.from('review-images').remove(filenames);
+    if (error) console.error('Storage cleanup failed:', error.message);
+  }
+}
+
+export async function deleteReview(id: number) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to delete a review.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true, role: true },
+  });
+
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  const isAdmin = user.role === 'ADMIN';
+
+  // Look up review to get its feature and photos
+  const review = await prisma.review.findFirst({
+    where: { id, ...(isAdmin ? {} : { userId: user.id }) },
+    select: { featureId: true, photos: true },
+  });
+
+  if (!review) {
+    throw new Error('Review not found or you are not authorized to delete it.');
+  }
+
+  await prisma.review.delete({
+    where: { id },
+  });
+
+  // update feature scores
+  await updateFeatureScore(review.featureId);
+
+  // remove the photos from supabase
+  if (review.photos.length > 0) {
+    const filenames = review.photos.map((url) => url.split('/').pop()!);
+    await supabase.storage.from('review-images').remove(filenames);
+  }
 }
 
 /** Authenticated password change, not a forgot-password/reset endpoint. */
