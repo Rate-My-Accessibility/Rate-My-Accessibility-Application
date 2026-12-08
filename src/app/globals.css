@@ -28,6 +28,10 @@ body {
   background-attachment: fixed;
 }
 
+.content-area {
+  min-height: 80vh;
+}
+
 :root {
   /* RMA design colors */
   --rma-text: #1F2A24;
@@ -218,8 +222,8 @@ body {
 }
 
 .wrapper {
-  box-sizing: border-box;
-  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -242,9 +246,7 @@ body {
 .map-wrapper.sidebar-open .leaflet-top.leaflet-left {
   transform: translateX(330px); /* sidebar width 320 + gap 10 */
 }
-body.wrapper > main {
-  flex: 1;
-}
+
 .navbar{
   position: sticky;
 }
