@@ -70,13 +70,9 @@ const NavBar: React.FC = () => {
       expand="lg"
       variant="dark"
       fixed="top"
-<<<<<<< Updated upstream
       className={`custom-navbar ${
         scrolled ? 'navbar-scrolled' : 'navbar-transparent'
       }`}
-=======
-      className={`custom-navbar ${scrolled ? 'navbar-scrolled' : 'navbar-transparent'}`}
->>>>>>> Stashed changes
     >
       <Container>
         <Navbar.Brand href={currentUser ? '/' : '/'}>
@@ -94,7 +90,6 @@ const NavBar: React.FC = () => {
           <Nav className="me-auto justify-content-start">
             <Nav.Link id="about-nav" href="/about" active={pathName === '/about'}>
               About Us
-<<<<<<< Updated upstream
             </NavLink>
 
             <NavLink
@@ -126,21 +121,6 @@ const NavBar: React.FC = () => {
                   href="/map"
                   active={pathName === '/map'}
                 >
-=======
-            </Nav.Link>
-            <Nav.Link id="contact-nav" href="/contact">
-              Contact Us
-            </Nav.Link>
-            <Nav.Link id="list-stuff-nav" href="/list" active={pathName === '/list'}>
-              Browse All Features
-            </Nav.Link>
-            {currentUser && (
-              <>
-                <Nav.Link id="add-review-nav" href="/add" active={pathName === '/add'}>
-                  Add a Review
-                </Nav.Link>
-                <Nav.Link id="map-nav" href="/map" active={pathName === '/map'}>
->>>>>>> Stashed changes
                   Campus Map
                 </Nav.Link>
               </>
@@ -162,7 +142,6 @@ const NavBar: React.FC = () => {
               </Nav.Link>
             )}
             {session ? (
-<<<<<<< Updated upstream
               <NavDropdown
                 id="login-dropdown"
                 title={currentUser}
@@ -176,13 +155,6 @@ const NavBar: React.FC = () => {
                 <NavDropdown.Item
                   href="/auth/change-password"
                 >
-=======
-              <NavDropdown id="login-dropdown" title={currentUser}>
-                <NavDropdown.Item id="login-dropdown-sign-out" href="/api/auth/signout">
-                  <BoxArrowRight /> Sign Out
-                </NavDropdown.Item>
-                <NavDropdown.Item id="login-dropdown-change-password" href="/auth/change-password">
->>>>>>> Stashed changes
                   <Lock /> Change Password
                 </NavDropdown.Item>
               </NavDropdown>
