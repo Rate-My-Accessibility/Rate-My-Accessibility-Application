@@ -1998,3 +1998,97 @@ background: linear-gradient(
     width: 100%;
   }
 }
+
+/* Custom Leaflet map markers */
+.custom-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.elevator-marker {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgb(0, 71, 48);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+
+  cursor: pointer;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+/* Desktop hover effect */
+@media (hover: hover) {
+  .elevator-marker:hover {
+    transform: scale(1.15);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Keyboard accessibility */
+.custom-map-marker:focus-visible .elevator-marker {
+  outline: 3px solid #ffd700;
+  outline-offset: 3px;
+}
+
+/* Dark mode visibility */
+@media (prefers-color-scheme: dark) {
+  .elevator-marker {
+    border-color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .elevator-marker {
+    transition: none;
+  }
+
+  .elevator-marker:hover {
+    transform: none;
+  }
+}
+
+/* Grouped map markers */
+.feature-cluster {
+  position: relative;
+}
+
+/* Number of features grouped together */
+.cluster-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #ffffff;
+  color: rgb(0, 71, 48);
+
+  border: 2px solid rgb(0, 71, 48);
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
