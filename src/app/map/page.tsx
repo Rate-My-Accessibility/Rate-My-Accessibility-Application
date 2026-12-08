@@ -11,6 +11,7 @@ const MapPage = async () => {
         session as {
         user: { email: string; id: string; name: string };
         } | null,
+        '/map'
     );
 
     const rows = await prisma.feature.findMany({

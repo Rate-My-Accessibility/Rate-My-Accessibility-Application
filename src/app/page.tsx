@@ -50,5 +50,4 @@ const LandingPage = async () => {
   );
 
 };
-
 export default LandingPage;
