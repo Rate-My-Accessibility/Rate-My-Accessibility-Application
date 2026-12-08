@@ -95,14 +95,15 @@ const SuggestFeatureForm: React.FC = () => {
                   <div className="invalid-feedback">{errors.type?.message}</div>
                 </Form.Group>
                 <Form.Group>
-                  <Form.Label>Location</Form.Label>
-                <LocationPicker
-                value={{ lat, lng }}
-                onChange={({ lat: newLat, lng: newLng }) => {
-                    setValue("latitude", newLat);
-                    setValue("longitude", newLng);
-                }}
-                />
+                  <Form.Label className='d-block mb-0'>Location</Form.Label>
+                  <Form.Text>Drag the marker to correct location</Form.Text>
+                  <LocationPicker
+                  value={{ lat, lng }}
+                  onChange={({ lat: newLat, lng: newLng }) => {
+                      setValue("latitude", newLat);
+                      setValue("longitude", newLng);
+                  }}
+                  />
                 </Form.Group>
 
                 <Form.Group className="form-group">
