@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Tab, Tabs, Row, Col, Button, Container, ListGroup, Image } from 'react-bootstrap';
-import ReviewButton from '@/components/ReviewButton';
+import AddReviewButton from '@/components/AddReviewButton';
 import SidebarReview from './SidebarReview';
 import ScorePill from '@/components/ScorePill';
 import type { MapFeature, MapReview } from '@/lib/types';
@@ -74,7 +74,7 @@ const MapSidebar = ({feature, reviews, aspects, onClose} : MapSideBarProps) => {
 
             <Tab eventKey="reviews" title="Reviews">
                 <Container className='py-2 d-flex justify-content-center'>
-                    <ReviewButton 
+                    <AddReviewButton 
                         feature={feature} 
                         aspects={aspects.filter((aspect) => aspect.type === feature.type
                     )}/>

@@ -39,6 +39,15 @@ const AnimatedHome = () => {
         <motion.div
           style={{
             position: 'absolute',
+            inset: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 0,
+          }}
+        />
+        
+        <motion.div
+          style={{
+            position: 'absolute',
             inset: '-100px 0',
             backgroundImage: "url('/Honolulu.jpg')",
             backgroundSize: 'cover',
@@ -57,6 +66,7 @@ const AnimatedHome = () => {
             initial={reduceMotion ? false : { opacity: 0, y: 70 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
+            style={{ textShadow: '3px 6px 4px rgba(0, 0, 0, 0.85)'}}
           >
             Welcome to Our Campus
           </motion.h1>

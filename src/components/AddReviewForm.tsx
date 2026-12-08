@@ -1,19 +1,18 @@
 'use client';
 
 import { useSession } from 'next-auth/react'; // v5 compatible
-import { Button, Card, Col, Form, Row, Modal} from 'react-bootstrap';
-import { useForm } from 'react-hook-form';
+import { Button, Card, Col, Form, Row, Modal, ListGroup } from 'react-bootstrap';
+import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import swal from 'sweetalert';
 import { redirect, useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { addReview, addImage } from '@/lib/dbActions';
+import { addReview, addReviewPhoto } from '@/lib/dbActions';
 import LoadingSpinner from '@/components/LoadingSpinner';
-import { AddReviewSchema, AddImageSchema } from '@/lib/validationSchemas';
+import { AddReviewSchema } from '@/lib/validationSchemas';
 import { uploadImage } from '@/actions/uploadImage';
 import { MapFeature } from '@/lib/types';
-
-
+import AspectInfoTrigger from '@/components/AspectInfoTrigger';
 
 type AddReviewFormProps = {
   feature: MapFeature;
@@ -25,15 +24,10 @@ type AddReviewFormProps = {
   onCancel: () => void;
 };
 
-const CombinedSchema = AddReviewSchema.concat(
-  AddImageSchema.omit(['reviewId']),
-);
-
 type ReviewFormData = {
   featureId: number;
   scores: Record<string, number>;
   text: string;
-  source?: FileList;
 };
 
 
@@ -41,19 +35,23 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
   const router = useRouter();
   const { status } = useSession();
   const [ submitting, setSubmitting ] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
 
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<ReviewFormData>({
-    resolver: yupResolver(CombinedSchema),
+    resolver: yupResolver(AddReviewSchema),
     defaultValues: {
       featureId: feature.id,
-      scores: {},
+      scores: Object.fromEntries(aspects.map((a) => [a.aspectKey, 5])),
       text: '',
     },
   });
+
+  const scores = useWatch({ control, name: 'scores' });
 
   if (status === 'loading') {
     return <LoadingSpinner />;
@@ -62,7 +60,7 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
     redirect('/auth/signin');
   }
   
-  const onSubmit = async (data: { featureId: number; scores: Record<string, number>; text: string; source?: FileList;}) => {
+  const onSubmit = async ( data: ReviewFormData ) => {
     try {
       setSubmitting(true);
 
@@ -72,7 +70,6 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
         text: data.text,
       });
 
-      const files = Array.from(data.source ?? []);
       const uploadedImages = await Promise.all(
         files.map(async (file) => {
           const formData = new FormData();
@@ -87,15 +84,12 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
         })
       );
 
-      await Promise.all(
-        uploadedImages.map((url) => 
-          addImage({
-            source: url,
-            reviewId: review.id,
-            featureId: feature.id,
-          }),
-        ),
-      );
+      await addReviewPhoto({
+        source: uploadedImages,
+        reviewId: review.id,
+        featureId: feature.id,
+      });
+
 
       swal('Success', 'Your item has been added', 'success', {
         timer: 1000,
@@ -140,27 +134,31 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
 
             {aspects.map((aspect) => (
               <Form.Group className="mb-3" key={aspect.aspectKey}>
-                <Form.Label>
-                  {aspect.label} ({aspect.weight}%)
+
+                <Form.Label className="d-flex">
+                  <span>{aspect.label} ({aspect.weight}%)</span>
+                  <AspectInfoTrigger key={aspect.aspectKey} aspectKey={aspect.aspectKey} />
+                  <strong>{scores?.[aspect.aspectKey]}</strong>
                 </Form.Label>
 
-                <Form.Select
+                <Form.Range
+                  min={1}
+                  max={10}
+                  step={1}
                   {...register(`scores.${aspect.aspectKey}`, {
                     valueAsNumber: true,
                   })}
-                  isInvalid={!!errors.scores?.[aspect.aspectKey]}
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    Select a rating (1–10)
-                  </option>
+                />
+                <div className="d-flex justify-content-between small text-muted">
+                  <span>1</span>
+                  <span>10</span>
+                </div>
 
-                  {Array.from({ length: 10 }, (_, index) => (
-                    <option key={index + 1} value={index + 1}>
-                      {index + 1}
-                    </option>
-                  ))}
-                </Form.Select>
+                {errors.scores?.[aspect.aspectKey] && (
+                  <div className="text-danger small">
+                    {errors.scores[aspect.aspectKey]?.message}
+                  </div>
+                )}
               </Form.Group>
             ))}
           
@@ -192,8 +190,30 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
                 accept='image/*'
                 multiple
                 hidden
-                {...register('source')}
+                onChange={(e) => {
+                  const selected = Array.from(e.target.files ?? []);
+                  setFiles((prev) => [...prev, ...selected]);
+                  e.target.value = '';
+                }}
               />
+              <ListGroup className="mt-2">
+                {files.map((file, i) => (
+                  <ListGroup.Item
+                    key={`${file.name}-${i}`}
+                    className="d-flex justify-content-between align-items-center"
+                  >
+                    {file.name}
+                    <Button
+                      type="button"
+                      variant="outline-danger"
+                      size="sm"
+                      onClick={() => setFiles((prev) => prev.filter((_, idx) => idx !== i))}
+                    >
+                      Remove
+                    </Button>
+                  </ListGroup.Item>
+                ))}
+              </ListGroup>
             </Form.Group>
             <Form.Group className="form-group">
               <Row className="pt-3">
