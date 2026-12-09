@@ -14,6 +14,7 @@ const ListAdminReviewPage = async () => {
     session as {
       user: { email: string; id: string; name: string };
     } | null,
+    '/admin'
   );
 
   const users = await prisma.user.findMany({});

@@ -8,20 +8,44 @@ body {
   padding: 0;
   width: 100%;
 }
-
+.review-list-header {
+  background-color: white;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  background: var(--rma-card-bg);
+  border: 1px solid var(--rma-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(31 42 36 / 0.05);
+  transition: box-shadow 0.15s ease;
+}
+.home-page {
+  background-image: url("/Manoa-Valley-Photo-scaled.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 
 html,
 body {
   --bs-dark: var(--nat-navbar-bg);
   --bs-light-rgb: 236, 236, 236;
   --bs-dark-rgb: var(--nat-navbar-bg-rgb);
-
+  background-color: #bcd1b5;
   box-sizing: border-box;
   min-height: 100%;
   padding: 0;
   margin: 0;
 
-  background-image: url("/Manoa-Valley-Photo-scaled.png");
+background: linear-gradient(
+  25deg, 
+    rgb(231, 189, 147) 0%, 
+    rgb(230, 186, 143) 15%, 
+    rgb(180, 149, 147) 80%, 
+    rgb(143, 111, 128) 100%
+  );
+
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -95,7 +119,11 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(31 42 36 / 0.4), transparent 55%);
+  background: linear-gradient
+    (to top, 
+      rgb(31 42 36 / 0.4), 
+      transparent 55%
+    );
 
 }
 
@@ -771,6 +799,7 @@ body .navbar {
   padding: 12px 0;
   isolation: isolate;
   transition: box-shadow 0.6s ease;
+  font-size: 16px;
 }
 
 .custom-navbar::before {
@@ -1569,12 +1598,18 @@ background: linear-gradient(
 }
 
 .fixed-modal .modal-content {
-  height: 600px;
+  height: min(600px, 90vh);
 }
 
 .fixed-modal .modal-body {
   overflow-y: auto;
 }
+
+.nav-link {
+  font-size: 18px;
+  font-weight: 500
+}
+
 
 /* ================================== */
 /* MEET THE TEAM SECTION              */
@@ -1944,5 +1979,57 @@ background: linear-gradient(
   .meet-team-card:hover .meet-team-content,
   .meet-team-controls button:hover {
     transform: none;
+  }
+}
+
+
+/* Accessibility Feature Filters */
+
+.review-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px 0;
+  margin-bottom: 10px;
+}
+
+.review-filter-button {
+  background-color: rgb(0, 71, 48) !important;
+  border: 1px solid white !important;
+  border-radius: 0 !important;
+  color: white !important;
+  padding: 12px 20px;
+  transition: background-color 0.3s ease;
+}
+
+.review-filter-button:hover {
+  background-color: rgb(0, 100, 68) !important;
+}
+
+.review-filter-bar .dropdown-menu {
+  border-radius: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.review-filter-bar .dropdown-item.active {
+  background-color: rgb(0, 71, 48);
+  color: white;
+}
+
+.clear-filter-button {
+  border-radius: 0;
+  padding: 12px 20px;
+}
+
+@media (max-width: 576px) {
+  .review-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .review-filter-button {
+    width: 100%;
   }
 }
