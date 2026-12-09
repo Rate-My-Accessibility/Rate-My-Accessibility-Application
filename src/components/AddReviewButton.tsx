@@ -2,7 +2,7 @@
 
 import AddReviewForm from '@/components/AddReviewForm';
 import { Button, Modal } from 'react-bootstrap';
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { MapFeature } from '@/lib/types';
 import SignInForm from '@/components/SignInForm';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -62,7 +62,11 @@ const AddReviewButton = ({ feature, aspects } : ReviewButtonProps ) => {
           {status === 'loading' && (
             <Modal.Body><LoadingSpinner /></Modal.Body>
           )}
-          {status === 'unauthenticated' && <SignInPrompt />}
+          {status === 'unauthenticated' && (
+            <Suspense fallback={<Modal.Body><LoadingSpinner /></Modal.Body>}>
+              <SignInPrompt />
+            </Suspense> 
+          )}
           {status === 'authenticated' && (
             <AddReviewForm
               feature={feature}
