@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import AspectInfoModal from "./AspectInfoModal";
+import AspectInfoModal from "@/components/AspectInfoModal";
 import { QuestionCircle } from "react-bootstrap-icons";
 
 const AspectInfoTrigger = ({ aspectKey }: { aspectKey: string }) => {

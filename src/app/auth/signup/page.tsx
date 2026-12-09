@@ -2,8 +2,8 @@
 
 import PasswordInput from '@/components/PasswordInput';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -11,16 +11,20 @@ import * as Yup from 'yup';
 import { Alert, Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
 import { SignUpSchema } from '@/lib/validationSchemas';
 import { requestSignupCode, verifySignupCode } from '@/lib/signupActions';
+import Link from 'next/link';
 
 type SignUpForm = Yup.InferType<typeof SignUpSchema>;
 
-const SignUp = () => {
+const SignUpContent = () => {
   const router = useRouter();
   const [verificationId, setVerificationId] = useState<string | null>(null);
   const [verificationEmail, setVerificationEmail] = useState('');
   const [code, setCode] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+
   const {
     register,
     handleSubmit,
@@ -74,7 +78,10 @@ const SignUp = () => {
         setError('Your email is verified. Please use the sign-in page to sign in.');
         return;
       }
-      router.push('/list');
+      const callbackUrl = new URLSearchParams(window.location.search).get('callbackUrl');
+      const target = new URL(callbackUrl ?? '/', window.location.origin);
+
+      router.push(target.origin === window.location.origin ? target.href : '/');
       router.refresh();
     } catch {
       setError('The request could not finish. Try again, or sign in if verification already succeeded.');
@@ -184,7 +191,7 @@ const SignUp = () => {
                   </fieldset>
                 </Form>
               </Card.Body>
-              <Card.Footer>Already verified? <a href="/auth/signin">Sign in</a></Card.Footer>
+              <Card.Footer>Already verified? <Link href={`/auth/signin?${query}`}>Sign in</Link></Card.Footer>
             </Card>
           </Col>
         </Row>
@@ -193,4 +200,10 @@ const SignUp = () => {
   );
 };
 
-export default SignUp;
+export default function SignUp() {
+  return (
+    <Suspense fallback={<main className="text-center py-4">Loading…</main>}>
+      <SignUpContent />
+    </Suspense>
+  );
+}

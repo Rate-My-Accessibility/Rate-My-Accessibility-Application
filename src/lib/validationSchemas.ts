@@ -1,5 +1,13 @@
 import * as Yup from 'yup';
 
+export const SuggestFeatureSchema = Yup.object({
+  name: Yup.string().required(),
+  building: Yup.string().required(),
+  longitude: Yup.number().required(),
+  latitude: Yup.number().required(),
+  type: Yup.string().oneOf(['ELEVATOR', 'RAMP', 'WHEELCHAIR_LIFT', 'PARKING']).required(),
+})
+
 export const EditReviewSchema = Yup.object({
   featureId: Yup.number().required(),
 
@@ -61,21 +69,6 @@ export const AddReviewSchema = Yup.object({
         ),
     ),
   text: Yup.string().required(),
-});
-
-export const AddStuffSchema = Yup.object({
-  name: Yup.string().required(),
-  quantity: Yup.number().positive().required(),
-  condition: Yup.string().oneOf(['excellent', 'good', 'fair', 'poor']).required(),
-  owner: Yup.string().required(),
-});
-
-export const EditStuffSchema = Yup.object({
-  id: Yup.number().required(),
-  name: Yup.string().required(),
-  quantity: Yup.number().positive().required(),
-  condition: Yup.string().oneOf(['excellent', 'good', 'fair', 'poor']).required(),
-  owner: Yup.string().required(),
 });
 
 export const HawaiiEmailSchema = Yup.string()

@@ -78,7 +78,17 @@ model Feature {
   accessScore     Float?
   reviews         Review[]
   featuredPhotos  Image[]
-  sourceObjectId String?  @unique // from map server
+  sourceObjectId  String?  @unique // from map server
+}
+
+model FeatureSuggestion {
+  id              Int       @id @default(autoincrement())
+  type            FeatureType
+  name            String    @unique
+  building        String
+  longitude       Float
+  latitude        Float
+  userId          Int
 }
 
 model Image {

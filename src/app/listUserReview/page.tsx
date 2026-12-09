@@ -15,6 +15,7 @@ const ListUserReviewPage = async () => {
     session as {
       user: { email: string; id: string; name: string };
     } | null,
+    '/listUserReview'
   );
   const email = session?.user?.email ?? "";
 

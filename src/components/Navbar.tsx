@@ -93,34 +93,42 @@ const NavBar: React.FC = () => {
               Browse Features
             </Nav.Link>
 
-            {currentUser && (
-              <>
-                <Nav.Link
-                  id="list-stuff-nav"
-                  href="/listUserReview"
-                  active={pathName === '/listUserReview'}
-                >
-                  Your Reviews
-                </Nav.Link>
+            <Nav.Link
+              id="list-stuff-nav"
+              href="/map"
+              active={pathName === '/map'}
+            >
+              Campus Map
+            </Nav.Link>
 
-                <Nav.Link
-                  id="list-stuff-nav"
-                  href="/map"
-                  active={pathName === '/map'}
-                >
-                  Campus Map
-                </Nav.Link>
-              </>
+            {currentUser && (
+              <Nav.Link
+                id="list-stuff-nav"
+                href="/listUserReview"
+                active={pathName === '/listUserReview'}
+              >
+                Your Reviews
+              </Nav.Link>
             )}
 
             {currentUser && role === 'ADMIN' && (
-              <Nav.Link
-                id="admin-stuff-nav"
-                href="/admin"
-                active={pathName === '/admin'}
-              >
-                Admin
-              </Nav.Link>
+              <>
+                <Nav.Link
+                  id="admin-stuff-nav"
+                  href="/admin"
+                  active={pathName === '/admin'}
+                >
+                  Admin
+                </Nav.Link>
+                <Nav.Link
+                  id="admin-stuff-nav"
+                  href="/viewSuggest"
+                  active={pathName === '/viewSuggest'}
+                >
+                  View Suggestions
+                </Nav.Link>              
+              </>
+
             )}
           </Nav>
 

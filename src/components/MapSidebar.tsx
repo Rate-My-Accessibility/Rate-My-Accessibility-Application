@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Tab, Tabs, Row, Col, Button, Container, ListGroup, Image } from 'react-bootstrap';
 import AddReviewButton from '@/components/AddReviewButton';
-import SidebarReview from './SidebarReview';
+import SidebarReview from '@/components/SidebarReview';
 import ScorePill from '@/components/ScorePill';
 import type { MapFeature, MapReview } from '@/lib/types';
 import { FeatureType } from '@prisma/client';
