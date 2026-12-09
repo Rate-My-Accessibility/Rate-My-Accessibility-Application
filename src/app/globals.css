@@ -1598,7 +1598,7 @@ background: linear-gradient(
 }
 
 .fixed-modal .modal-content {
-  height: 600px;
+  height: min(600px, 90vh);
 }
 
 .fixed-modal .modal-body {

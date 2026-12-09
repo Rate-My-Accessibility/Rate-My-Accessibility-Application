@@ -1,18 +1,9 @@
-import { loggedInProtectedPage } from '@/lib/page-protection';
-import { auth } from '@/lib/auth';
+
 import CampusMap from '@/components/CampusMap';
 import { prisma } from '@/lib/prisma';
 import type { MapFeature, MapReview } from '@/lib/types';
 
 const MapPage = async () => {
-    // Protect the page, only logged in users can access it.
-    const session = await auth();
-    loggedInProtectedPage(
-        session as {
-        user: { email: string; id: string; name: string };
-        } | null,
-        '/map'
-    );
 
     const rows = await prisma.feature.findMany({
         orderBy: { name: 'asc' },

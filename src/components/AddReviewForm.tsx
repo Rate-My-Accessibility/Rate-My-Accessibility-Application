@@ -1,14 +1,12 @@
 'use client';
 
-import { useSession } from 'next-auth/react'; // v5 compatible
 import { Button, Card, Col, Form, Row, Modal, ListGroup } from 'react-bootstrap';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import swal from 'sweetalert';
-import { redirect, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { addReview, addReviewPhoto } from '@/lib/dbActions';
-import LoadingSpinner from '@/components/LoadingSpinner';
 import { AddReviewSchema } from '@/lib/validationSchemas';
 import { uploadImage } from '@/actions/uploadImage';
 import { MapFeature } from '@/lib/types';
@@ -33,7 +31,6 @@ type ReviewFormData = {
 
 const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
   const router = useRouter();
-  const { status } = useSession();
   const [ submitting, setSubmitting ] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
 
@@ -52,13 +49,6 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
   });
 
   const scores = useWatch({ control, name: 'scores' });
-
-  if (status === 'loading') {
-    return <LoadingSpinner />;
-  }
-  if (status === 'unauthenticated') {
-    redirect('/auth/signin');
-  }
   
   const onSubmit = async ( data: ReviewFormData ) => {
     try {
