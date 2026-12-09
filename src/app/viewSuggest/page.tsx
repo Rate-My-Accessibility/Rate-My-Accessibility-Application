@@ -13,6 +13,7 @@ const viewSuggestPage = async () => {
     session as {
       user: { email: string; id: string; name: string };
     } | null,
+    '/viewSuggest'
   );
 
   const suggestions = await prisma.featureSuggestion.findMany({});
