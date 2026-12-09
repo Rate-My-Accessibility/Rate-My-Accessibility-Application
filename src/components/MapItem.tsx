@@ -1,29 +1,63 @@
 'use client';
 
-import { MapContainer, TileLayer } from 'react-leaflet';
+import { useEffect } from 'react';
+import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import MarkerItem from '@/components/MarkerItem'; 
-import MarkerClusterGroup from "react-leaflet-cluster";
-import { FaElevator } from "react-icons/fa6";
+import MarkerItem from '@/components/MarkerItem';
+import MarkerClusterGroup from 'react-leaflet-cluster';
+import { FaElevator } from 'react-icons/fa6';
 import L from 'leaflet';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { MapFeature } from '@/lib/types';
 
-const CLUSTER_SIZE = 36;
+const CLUSTER_SIZE = 44;
+const ICON_SIZE = 24;
 
-const createClusterIcon = () => {
+/* Custom grouped marker */
+const createClusterIcon = (
+  cluster: { getChildCount: () => number }
+) => {
+  const count = cluster.getChildCount();
+
   const html = renderToStaticMarkup(
-    <div className="feature-cluster">
-      <FaElevator size={18} />
+    <div className="elevator-marker feature-cluster">
+      <FaElevator
+        size={ICON_SIZE}
+        color="#ffffff"
+      />
+
+      <span className="cluster-count">
+        {count}
+      </span>
     </div>
   );
 
   return L.divIcon({
     html,
-    className: '',
+    className: 'custom-map-marker',
     iconSize: [CLUSTER_SIZE, CLUSTER_SIZE],
     iconAnchor: [CLUSTER_SIZE / 2, CLUSTER_SIZE / 2],
   });
+};
+
+/* Resize Leaflet when the sidebar opens or closes */
+const ResizeMap = () => {
+  const map = useMap();
+
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize({
+        animate: false,
+        debounceMoveend: true,
+      });
+    });
+
+    observer.observe(map.getContainer());
+
+    return () => observer.disconnect();
+  }, [map]);
+
+  return null;
 };
 
 type MapItemProps = {
@@ -31,16 +65,23 @@ type MapItemProps = {
   onSelect: (feature: MapFeature) => void;
 };
 
-const MapItem = ({ features, onSelect } : MapItemProps) => {
-
+const MapItem = ({
+  features,
+  onSelect,
+}: MapItemProps) => {
   return (
     <MapContainer
       center={[21.2969, -157.8183]}
       zoom={16}
+      maxZoom={20}
       scrollWheelZoom
-      style={{ height: '100%', width: '100%' }}
+      style={{
+        height: '100%',
+        width: '100%',
+      }}
     >
-      
+      <ResizeMap />
+
       <TileLayer
         attribution="&copy; OpenStreetMap contributors"
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -50,16 +91,24 @@ const MapItem = ({ features, onSelect } : MapItemProps) => {
 
       <MarkerClusterGroup
         chunkedLoading
-        disableClusteringAtZoom={19}
         iconCreateFunction={createClusterIcon}
+        spiderfyOnMaxZoom={true}
+        spiderfyDistanceMultiplier={2}
+        showCoverageOnHover={false}
+        zoomToBoundsOnClick={true}
+        maxClusterRadius={50}
       >
-        {features.map((feature) =>
-          <MarkerItem key={feature.id} feature={feature} onSelect={onSelect}/>
-        )}        
+        {features.map((feature) => (
+          <MarkerItem
+            key={feature.id}
+            feature={feature}
+            onSelect={onSelect}
+          />
+        ))}
       </MarkerClusterGroup>
 
     </MapContainer>
   );
-}
+};
 
-export default MapItem
+export default MapItem;
