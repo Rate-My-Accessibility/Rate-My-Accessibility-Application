@@ -9,6 +9,7 @@ const suggestPage = async () => {
     session as {
       user: { email: string; id: string; name: string };
     } | null,
+    'suggest'
   );
 
   return (
