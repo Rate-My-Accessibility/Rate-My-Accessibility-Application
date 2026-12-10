@@ -9,9 +9,9 @@ export class ChangePasswordPage {
     await this.page.locator('input[name="oldpassword"]').fill(oldPassword);
     await this.page.locator('input[name="password"]').fill(newPassword);
     await this.page.locator('input[name="confirmPassword"]').fill(newPassword);
-    await this.page.getByRole('button', { name: 'Change', exact: true }).click();
+    await this.page.getByRole('button', { name: 'Change Password', exact: true }).click();
   }
   async expectSuccessfulChange() {
-    await expect(this.page.getByText('Password Changed', { exact: true })).toBeVisible();
+    await expect(this.page.getByText('Password Changed', { exact: true }), '[change password] Success dialog missing; check old password, validation and database update.').toBeVisible();
   }
 }
