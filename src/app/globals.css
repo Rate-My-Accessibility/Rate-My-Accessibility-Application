@@ -63,6 +63,8 @@ body {
 
 .content-area {
   min-height: 80vh;
+  display: flex;
+  flex-direction: column;
 }
 
 :root {
