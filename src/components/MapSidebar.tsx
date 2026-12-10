@@ -11,6 +11,7 @@ import { FeatureType } from '@prisma/client';
 type MapSideBarProps = {
     feature: MapFeature;
     reviews: MapReview[];
+    open: boolean;
     aspects: {
         aspectKey: string;
         label: string;
@@ -20,14 +21,17 @@ type MapSideBarProps = {
     onBackToFilters: () => void;
 }
 
-const MapSidebar = ({feature, reviews, aspects, onBackToFilters} : MapSideBarProps) => {
+const MapSidebar = ({feature, reviews, open, aspects, onBackToFilters} : MapSideBarProps) => {
 
     const featureReviews = reviews.filter(
         review => review.featureId === feature.id && review.text?.trim(),
     );
 
     return (
-        <div className="map-feature-view">
+        <div
+            className={`map-feature-view ${open ? 'open' : ''}`}
+            aria-hidden={!open}
+        >
         <Row className='map-feature-heading p-2 align-items-center'>
             <Col>
                 <h3 className="mb-0">{feature.name}</h3>

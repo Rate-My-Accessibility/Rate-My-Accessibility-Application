@@ -2614,9 +2614,9 @@ body .navbar {
 
 .campus-map-sidebar {
   position: absolute;
-  top: 68px;              /* sits below the toggle button */
+  top: 12px;
   right: 12px;
-  bottom: 22px;
+  bottom: 10px;
   width: 310px;
   max-width: calc(100% - 24px);
 
@@ -2644,11 +2644,24 @@ body .navbar {
 }
 
 .map-feature-view {
-  flex: 1;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--map-dark);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: #527363 var(--map-dark);
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.map-feature-view.open {
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.25s ease, visibility 0s;
 }
 
 .map-feature-heading h3 {
@@ -2946,6 +2959,11 @@ legend.map-filter-label {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition: right 0.25s ease;
+}
+
+.map-sidebar-toggle.panel-open {
+  right: 330px;
 }
 
 .map-sidebar-toggle span {
@@ -2985,13 +3003,13 @@ legend.map-filter-label {
 
 @media (max-width: 767px) {
   .campus-map-sidebar {
-    top: 65px;
+    top: 58px;
     left: 10px;
     right: 10px;
     bottom: auto;
     width: auto;
     max-width: none;
-    max-height: calc(100% - 90px);
+    max-height: calc(100% - 75px);
     transform: translateX(calc(100% + 10px));
   }
 
@@ -3010,6 +3028,10 @@ legend.map-filter-label {
 
   .map-sidebar-toggle {
     top: 10px;
+    right: 10px;
+  }
+
+  .map-sidebar-toggle.panel-open {
     right: 10px;
   }
 
