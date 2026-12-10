@@ -2039,6 +2039,15 @@ body .navbar {
   border-color: #4b685e;
 }
 
+.view-suggest-map-modal .modal-title {
+  color: #fff;
+}
+
+.view-suggest-map-modal .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
 .fixed-modal .modal-body {
   min-height: 0;
   overflow-y: auto;
@@ -2499,6 +2508,10 @@ body .navbar {
   cursor: pointer;
   transition: transform 0.2s ease,
               box-shadow 0.2s ease;
+}
+
+.elevator-marker.selected {
+  background-color: #dc3545;
 }
 
 /* Desktop hover effect */

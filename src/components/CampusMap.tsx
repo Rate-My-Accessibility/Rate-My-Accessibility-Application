@@ -174,6 +174,7 @@ const CampusMap = ({
 
         <MapItem
           features={filteredFeatures}
+          selectedFeatureId={selected?.id ?? null}
           onSelect={select}
         />
 

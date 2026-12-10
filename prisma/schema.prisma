@@ -85,7 +85,7 @@ model FeatureSuggestion {
   id              Int       @id @default(autoincrement())
   type            FeatureType
   name            String    @unique
-  building        String
+  comments        String?
   longitude       Float
   latitude        Float
   userId          Int
