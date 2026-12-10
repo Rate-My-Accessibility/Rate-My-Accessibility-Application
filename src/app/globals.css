@@ -70,7 +70,7 @@ body {
   --rma-text: #1F2A24;
   --rma-text-muted: #55645C;
   --rma-card-bg: #FCFDFC;
-  --rma-border: #E3E8E4;
+  --rma-border: #000000;
   --rma-brand: #004730;
   --rma-page-bg: #f7fbf2;
   /* was #dcebdc */
@@ -194,6 +194,7 @@ body {
   display: block;
   aspect-ratio: 4 / 3;
   /* width-relative — crops any upload ratio without fixed 300px */
+  border-bottom: 1px solid var(--rma-border);
   border-radius: 13px 13px 0 0;
   overflow: hidden;
   /* clips the img to the rounded top corners; popover lives below, unaffected */
