@@ -40,7 +40,7 @@ export default function RootLayout({
             {children}
           </div>
           <Subfooter />
-          <Footer />
+   
         </Providers>
       </body>
     </html>
