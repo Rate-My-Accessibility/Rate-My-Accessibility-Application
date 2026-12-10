@@ -428,6 +428,27 @@ body {
   margin-top: 16px;
 }
 
+.rma-detail-actions {
+  margin: 20px 0 8px;
+}
+
+.rma-detail-add-review {
+  min-height: 44px;
+  padding: 0 28px;
+  color: #fff;
+  background: var(--rma-brand);
+  border: none;
+  font-weight: 600;
+}
+
+.rma-detail-add-review:hover,
+.rma-detail-add-review:focus {
+  color: #fff;
+  background: #00301f;
+  border: none;
+  box-shadow: none;
+}
+
 .rma-type-badge {
   font-size: 12px;
   font-weight: 600;

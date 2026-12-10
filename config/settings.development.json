@@ -1,8 +1,4 @@
 {
-  "defaultAccounts": [
-    { "email": "admin@hawaii.edu", "password": "changeme", "role": "ADMIN", "emailVerified": "2026-11-17T00:00:00.000Z" },
-    { "email": "student@hawaii.edu", "password": "changeme", "emailVerified": "2026-11-17T00:00:00.000Z" }
-  ],
   "defaultFeatureAspects": [
     { "type": "ELEVATOR", "aspectKey": "speed", "label": "Speed", "weight": 25 },
     { "type": "ELEVATOR", "aspectKey": "size", "label": "Size", "weight": 10 },
@@ -120,13 +116,5 @@
     { "sourceObjectId": "RAMP:SPALDING-CONNECTOR", "file": "Spalding-Ramp-Narrow.jpg", "altText": "Narrow connector ramp at Spalding Hall", "priority": 1 },
     { "sourceObjectId": "RAMP:SPALDING-PARKING", "file": "Spalding-Ramp-Parking.jpg", "altText": "Ramp leading to the Spalding Hall parking structure", "priority": 1 },
     { "sourceObjectId": "RAMP:SPALDING-ZIGZAG", "file": "Spalding-Ramp-Zigzag.jpg", "altText": "Switchback (zigzag) ramp at Spalding Hall", "priority": 1 }
-  ],
-  "defaultFeatureReviews": [
-    { "sourceObjectId": "ELEVATOR:38", "user": "admin@hawaii.edu", "scores": { "speed": 8, "size": 10, "availability": 7, "crowding": 6, "reliability": 9, "cleanliness": 7 }, "text": "Useful elevator, but a little bit out of sight. Large groups can occasionally get in the way during peak hours." },
-    { "sourceObjectId": "ELEVATOR:39", "user": "admin@hawaii.edu", "scores": { "speed": 7, "size": 5, "availability": 7, "crowding": 4, "reliability": 7, "cleanliness": 7 }, "text": "Small and often crowded. Feels slower than the freight elevator, but still convenient. The adjacent elevator can help distribute the load." },
-    { "sourceObjectId": "ELEVATOR:40", "user": "admin@hawaii.edu", "scores": { "speed": 7, "size": 5, "availability": 7, "crowding": 4, "reliability": 7, "cleanliness": 7 }, "text": "Same as the left elevator - a bit slow, often crowded, but convenient.." },
-    { "sourceObjectId": "ELEVATOR:38", "user": "student@hawaii.edu", "scores": { "speed": 8, "size": 10, "availability": 7, "crowding": 6, "reliability": 9, "cleanliness": 7 }, "text": "Great elevator, fast and clean. Plenty of space. Separate rear and front door controls can be confusing and prevent users from holding the door open." },
-    { "sourceObjectId": "ELEVATOR:39", "user": "student@hawaii.edu", "scores": { "speed": 6, "size": 6, "availability": 7, "crowding": 4, "reliability": 7, "cleanliness": 7 }, "text": "Average elevator, could be more spacious and move faster." },
-    { "sourceObjectId": "ELEVATOR:40", "user": "student@hawaii.edu", "scores": { "speed": 6, "size": 6, "availability": 7, "crowding": 4, "reliability": 7, "cleanliness": 7 }, "text": "Average elevator, could be cleaner." }
   ]
 }
