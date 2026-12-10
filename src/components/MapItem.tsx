@@ -62,11 +62,13 @@ const ResizeMap = () => {
 
 type MapItemProps = {
   features: MapFeature[];
+  selectedFeatureId: number | null;
   onSelect: (feature: MapFeature) => void;
 };
 
 const MapItem = ({
   features,
+  selectedFeatureId,
   onSelect,
 }: MapItemProps) => {
   return (
@@ -102,6 +104,7 @@ const MapItem = ({
           <MarkerItem
             key={feature.id}
             feature={feature}
+            selected={feature.id === selectedFeatureId}
             onSelect={onSelect}
           />
         ))}

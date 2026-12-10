@@ -2510,6 +2510,10 @@ body .navbar {
               box-shadow 0.2s ease;
 }
 
+.elevator-marker.selected {
+  background-color: #dc3545;
+}
+
 /* Desktop hover effect */
 @media (hover: hover) {
   .elevator-marker:hover {
