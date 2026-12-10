@@ -3094,3 +3094,10 @@ left: auto;
   outline: 2px solid #91cfae;
   outline-offset: 3px;
 }
+
+.rma-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+}
