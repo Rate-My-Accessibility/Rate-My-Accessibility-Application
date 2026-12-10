@@ -4,7 +4,7 @@ export class ForgotPasswordPage {
   async goto() { await this.page.goto('/auth/forgot-password'); }
   async requestReset(email: string) {
     await this.page.locator('#reset-email').fill(email);
-    await this.page.getByRole('button', { name: 'Send reset link' }).click();
-    await expect(this.page.locator('main').getByRole('status')).toBeVisible({ timeout: 15000 });
+    await this.page.getByRole('button', { name: 'Send Reset Link', exact: true }).click();
+    await expect(this.page.locator('main').getByRole('status'), '[forgot password] No confirmation after reset request; check validation and mock email delivery.').toBeVisible({ timeout: 15000 });
   }
 }

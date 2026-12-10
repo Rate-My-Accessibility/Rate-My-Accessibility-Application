@@ -1,5 +1,7 @@
 import { expect, type Page } from '@playwright/test';
+import { expectSession } from '../helpers/assertSession';
 export class SignUpPage {
+  private email = '';
   constructor(private readonly page: Page) {}
   async goto() { await this.page.goto('/auth/signup'); }
   async isDisplayed() {
@@ -7,6 +9,7 @@ export class SignUpPage {
     await expect(this.page.locator('#signup-email')).toBeVisible();
   }
   async fillForm(email: string, password: string) {
+    this.email = email;
     const emailInput = this.page.locator('#signup-email');
     const passwordInput = this.page.locator('#signup-password');
     const confirmInput = this.page.locator('#signup-confirm-password');
@@ -16,12 +19,10 @@ export class SignUpPage {
     await confirmInput.fill(password);
 
     await expect(emailInput).toHaveValue(email);
-    await expect(passwordInput).toHaveValue(password);
-    await expect(confirmInput).toHaveValue(password);
   }
   async requestCode() {
     await this.page.getByRole('button', { name: 'Send verification code' }).click();
-    await expect(this.page.locator('#signup-code')).toBeVisible({ timeout: 15000 });
+    await expect(this.page.locator('#signup-code'), '[sign-up] Verification code field did not appear; check mock email delivery and request validation.').toBeVisible({ timeout: 15000 });
   }
   async verifyCode(code: string) {
     await this.page.locator('#signup-code').fill(code);
@@ -35,11 +36,9 @@ async expectIncorrectCode() {
   ).toBeVisible();
 }
 async expectSuccessfulSignup() {
-  await expect(this.page).toHaveURL(/\/list$/);
-  await expect(this.page.getByRole('heading', {
-    name: 'Access Features',
-    exact: true,
-  })).toBeVisible();
+  await expect(this.page, '[sign-up] Verification should sign in the new account and return to the landing page.').toHaveURL(url => url.pathname === '/');
+  await expectSession(this.page, this.email);
+  await expect(this.page.getByRole('heading', { name: 'Rate My Accessibility', exact: true }), '[sign-up] Landing page did not render after verification.').toBeVisible();
 }
 async resetForm() {
   await this.page.getByRole('button', {

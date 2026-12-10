@@ -6,6 +6,7 @@ const baseURL = process.env.PLAYWRIGHT_TEST_BASE_URL ?? 'http://localhost:3000';
 if (baseURL !== 'http://localhost:3000' || process.env.APP_URL !== baseURL || process.env.AUTH_URL !== baseURL) {
   throw new Error('E2E must use the local test application at http://localhost:3000.');
 }
+
 export default defineConfig({
   testDir: './tests/playwright',
   fullyParallel: false,

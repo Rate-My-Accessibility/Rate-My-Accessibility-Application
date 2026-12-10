@@ -116,15 +116,13 @@ body {
 
 .rma-detail-media {
   position: relative;
-  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 12px;
 }
 
 .rma-detail-hero-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 
