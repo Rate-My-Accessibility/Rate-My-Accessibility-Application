@@ -2,8 +2,10 @@
 import CampusMap from '@/components/CampusMap';
 import { prisma } from '@/lib/prisma';
 import type { MapFeature, MapReview } from '@/lib/types';
+import { connection } from 'next/server';
 
 const MapPage = async () => {
+    await connection();
 
     const rows = await prisma.feature.findMany({
         orderBy: { name: 'asc' },
