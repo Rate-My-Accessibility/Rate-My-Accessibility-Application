@@ -14,13 +14,14 @@ const AboutPage = () => (
         color: 'white',
       }}
     >
+    <div className="border rounded bg-dark p-3">
       <Row>
         <Col xs={12}>
           <h1 className="mb-5" style={{ textShadow: '2px 3px 3px rgba(0, 0, 0, 0.85)' }}>
             About Us
           </h1>
 
-          <div className="border rounded bg-dark p-3">
+          
             <p>
               Accessibility is an important part of creating an inclusive
               and welcoming environment for everyone at the University
@@ -47,9 +48,10 @@ const AboutPage = () => (
               improvements that make UH campuses more accessible
               and inclusive for everyone.
             </p>
-          </div>
+          
         </Col>
       </Row>
+    </div>
     </Container>
 
     <MeetTheTeam />
