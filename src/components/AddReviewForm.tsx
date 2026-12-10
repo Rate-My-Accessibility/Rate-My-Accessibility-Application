@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Card, Col, Form, Row, Modal, ListGroup } from 'react-bootstrap';
+import { Button, Card, Col, Form, Row, Modal, ListGroup, Image } from 'react-bootstrap';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import swal from 'sweetalert';
@@ -192,7 +192,10 @@ const AddReviewForm = ({ feature, aspects, onCancel } : AddReviewFormProps) => {
                     key={`${file.name}-${i}`}
                     className="d-flex justify-content-between align-items-center"
                   >
-                    {file.name}
+                    <span className="d-flex align-items-center gap-2">
+                      <Image src={URL.createObjectURL(file)} alt="" width={40} height={40} style={{ objectFit: 'cover' }} />
+                      {file.name}
+                    </span>
                     <Button
                       type="button"
                       variant="outline-danger"

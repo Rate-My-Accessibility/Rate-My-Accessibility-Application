@@ -162,147 +162,6 @@ const CampusMap = ({
   return (
     <div className="campus-map-shell">
 
-      {/* FILTER SIDEBAR */}
-      <aside
-        id="campus-map-filters"
-        className="campus-filter-sidebar"
-        aria-label="Map filters"
-        hidden={!filtersOpen}
-      >
-        <div className="map-filter-header">
-          <span className="map-filter-brand">
-            RATE MY ACCESSIBILITY
-          </span>
-
-          <h2>Campus Map</h2>
-
-          <p>
-            Explore accessibility features across campus.
-          </p>
-        </div>
-
-        <div className="map-filter-content">
-
-          {/* SEARCH */}
-          <label
-            htmlFor="map-search"
-            className="map-filter-label"
-          >
-            Search campus
-          </label>
-
-          <input
-            id="map-search"
-            type="search"
-            className="map-filter-input"
-            placeholder="Search features or buildings..."
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-
-          {/* SHOW / HIDE ALL */}
-          <div className="map-filter-actions">
-            <button
-              type="button"
-              onClick={showAll}
-            >
-              Show all
-            </button>
-
-            <button
-              type="button"
-              onClick={hideAll}
-            >
-              Hide all
-            </button>
-          </div>
-
-          {/* MARKER FILTERS */}
-          <div className="map-filter-section">
-            <h3>Marker Filters</h3>
-
-            <p
-              className="map-filter-count"
-              aria-live="polite"
-            >
-              {filteredFeatures.length} of {features.length}
-              {' '}features visible
-            </p>
-
-            <div className="map-filter-categories">
-              {categories.map(([type, count]) => (
-                <label
-                  key={type}
-                  className={`map-filter-category ${
-                    !hiddenTypes.has(type) ? 'active' : ''
-                  }`}
-                >
-                  <input
-                    type="checkbox"
-                    checked={!hiddenTypes.has(type)}
-                    onChange={() => toggleType(type)}
-                  />
-
-                  <span className="map-filter-category-name">
-                    {formatType(type)}
-                  </span>
-
-                  <span className="map-filter-category-count">
-                    {count}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {/* BUILDING FILTER */}
-          {buildings.length > 0 && (
-            <div className="map-filter-section">
-              <label
-                htmlFor="map-building"
-                className="map-filter-label"
-              >
-                Filter by building
-              </label>
-
-              <select
-                id="map-building"
-                className="map-filter-input"
-                value={building}
-                onChange={(event) =>
-                  setBuilding(event.target.value)
-                }
-              >
-                <option value="">All buildings</option>
-
-                {buildings.map((name) => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          {/* NO RESULTS */}
-          {filteredFeatures.length === 0 && (
-            <p className="map-filter-empty" role="status">
-              No accessibility features match your filters.
-            </p>
-          )}
-
-          {/* RESET */}
-          <button
-            type="button"
-            className="map-filter-reset"
-            onClick={resetFilters}
-          >
-            Reset filters
-          </button>
-
-        </div>
-      </aside>
-
       {/* MAP */}
       <div className="campus-map-stage">
 
@@ -323,6 +182,147 @@ const CampusMap = ({
           onSelect={select}
         />
 
+        {/* FILTER SIDEBAR */}
+        <aside
+          id="campus-map-filters"
+          className={`campus-filter-sidebar ${filtersOpen ? 'open' : ''}`}
+          aria-label="Map filters"
+          aria-hidden={!filtersOpen}
+        >
+          <div className="map-filter-header">
+
+            <h2>Campus Map</h2>
+
+            <p>
+              Explore accessibility features across campus.
+            </p>
+          </div>
+
+          <div className="map-filter-content">
+
+            {/* SEARCH */}
+            <label
+              htmlFor="map-search"
+              className="map-filter-label"
+            >
+              Search campus
+            </label>
+
+            <input
+              id="map-search"
+              type="search"
+              className="map-filter-input"
+              placeholder="Search features or buildings..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
+            {/* SHOW / HIDE ALL */}
+            <div className="map-filter-actions">
+              <button
+                type="button"
+                onClick={showAll}
+              >
+                Show all
+              </button>
+
+              <button
+                type="button"
+                onClick={hideAll}
+              >
+                Hide all
+              </button>
+            </div>
+
+            {/* MARKER FILTERS */}
+            <div className="map-filter-section">
+                <label
+                  className="map-filter-label"
+                >
+                  Filter by feature
+                </label>
+
+              <p
+                className="map-filter-count"
+                aria-live="polite"
+              >
+                {filteredFeatures.length} of {features.length}
+                {' '}features visible
+              </p>
+
+              <div className="map-filter-categories">
+                {categories.map(([type, count]) => (
+                  <label
+                    key={type}
+                    className={`map-filter-category ${
+                      !hiddenTypes.has(type) ? 'active' : ''
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={!hiddenTypes.has(type)}
+                      onChange={() => toggleType(type)}
+                    />
+
+                    <span className="map-filter-category-name">
+                      {formatType(type)}
+                    </span>
+
+                    <span className="map-filter-category-count">
+                      {count}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* BUILDING FILTER */}
+            {buildings.length > 0 && (
+              <div className="map-filter-section">
+                <label
+                  htmlFor="map-building"
+                  className="map-filter-label"
+                >
+                  Filter by building
+                </label>
+
+                <select
+                  id="map-building"
+                  className="map-filter-input"
+                  value={building}
+                  onChange={(event) =>
+                    setBuilding(event.target.value)
+                  }
+                >
+                  <option value="">All buildings</option>
+
+                  {buildings.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* NO RESULTS */}
+            {filteredFeatures.length === 0 && (
+              <p className="map-filter-empty" role="status">
+                No accessibility features match your filters.
+              </p>
+            )}
+
+            {/* RESET */}
+            <button
+              type="button"
+              className="map-filter-reset"
+              onClick={resetFilters}
+            >
+              Reset filters
+            </button>
+
+          </div>
+        </aside>
         {/* EXISTING FEATURE DETAILS SIDEBAR */}
         {selected && (
           <aside

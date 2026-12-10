@@ -59,7 +59,7 @@ const ReviewCard = ({ review, feature, email, aspects, featureId, name, type, bu
         <div className="rma-card">
             <div className="rma-card-media">
                 {photos.length > 0 ? (
-                    <Carousel interval={null} slide={false} controls={multiple} indicators={multiple}>
+                    <Carousel interval={null} slide={false} controls={multiple} indicators={false}>
                         {photos.map((src, i) => (
                             <Carousel.Item key={`${src}-${i}`}>
                                 <Image src={src} alt={`Photo ${i + 1} of ${photos.length} from your review of ${name}`} />
