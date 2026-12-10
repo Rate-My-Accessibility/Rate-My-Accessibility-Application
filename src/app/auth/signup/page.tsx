@@ -96,15 +96,27 @@ const SignUpContent = () => {
     setMessage('Enter your details to request a new code. Wait at least 60 seconds between requests.');
   };
 
-  return (
-    <main>
-      <Container>
-        <Row className="justify-content-center">
-          <Col xs={12} md={8} lg={5}>
-            <Card>
-              <h1 className="text-center">Sign Up</h1>
+return (
+  <main className="rma-auth-page">
+    <Container className="py-4">
+      <Row className="justify-content-center">
+        <Col xs={12} md={8} lg={5}>
 
-              <Card.Body>
+          <Card className="rma-auth-card">
+
+            <div className="rma-auth-header">
+              <span className="rma-auth-label">
+                Rate My Accessibility
+              </span>
+
+              <h1>Sign Up</h1>
+
+              <p className="mt-2 mb-0">
+                Help us build a more accessible campus.
+              </p>
+            </div>
+
+            <Card.Body>
                 <p>Use your @hawaii.edu email. Your account is created after you verify the code.</p>
                 <p>Already registered but unverified? Use your existing password here to verify your email.</p>
                 {error && <Alert variant="danger" role="alert">{error}</Alert>}
