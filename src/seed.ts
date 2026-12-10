@@ -37,7 +37,7 @@ async function main() {
     where: {
       type_aspectKey: { type, aspectKey: aspect.aspectKey }
      },
-    update: {},
+    update: { label: aspect.label, weight: aspect.weight },
     create: {
       type,
       aspectKey: aspect.aspectKey,
@@ -52,7 +52,7 @@ for (const feature of config.defaultFeatures) {
       where: { sourceObjectId: feature.sourceObjectId },
       update: {},
       create: {
-        type: FeatureType.ELEVATOR,
+        type: feature.type as FeatureType,
         name: feature.name,
         building: feature.building,
         longitude: feature.longitude,
