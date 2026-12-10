@@ -40,7 +40,7 @@ const quickLinks = [
   {
     title: 'ADD A REVIEW',
     description: 'Make your voice heard',
-    href: '/add',
+    href: '/map',
     icon: PlusCircle,
   },
   {
@@ -49,12 +49,7 @@ const quickLinks = [
     href: '/about',
     icon: InfoCircle,
   },
-  {
-    title: 'MY PROFILE',
-    description: 'Manage your account',
-    href: '/profile',
-    icon: PersonCircle,
-  },
+ 
   {
     title: 'JOIN US',
     description: 'Create an account',
