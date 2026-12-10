@@ -21,6 +21,7 @@ type ReviewButtonProps = {
     label: string;
     weight: number;
   }[];
+  buttonClassName?: string;
 };
 
 const SignInPrompt = () => {
@@ -93,7 +94,7 @@ const ExistingReviewPrompt = ({
   </Modal.Body>
 );
 
-const AddReviewButton = ({ feature, aspects } : ReviewButtonProps ) => {
+const AddReviewButton = ({ feature, aspects, buttonClassName = "map-feature-add-review" } : ReviewButtonProps ) => {
   const [show, setShow] = useState(false);
   const [existingReview, setExistingReview] = useState<Review | null>();
   const [lookupError, setLookupError] = useState('');
@@ -170,7 +171,7 @@ const AddReviewButton = ({ feature, aspects } : ReviewButtonProps ) => {
 
   return (
     <>
-        <Button className="map-feature-add-review" onClick={openModal}>
+        <Button className={buttonClassName} onClick={openModal}>
             Add Review
         </Button>
 
