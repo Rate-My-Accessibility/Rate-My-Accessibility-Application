@@ -121,10 +121,6 @@ const CampusMap = ({
     });
   };
 
-  const showAll = () => {
-    setHiddenTypes(new Set());
-  };
-
   const hideAll = () => {
     setHiddenTypes(
       new Set(categories.map(([type]) => type))
@@ -199,56 +195,58 @@ const CampusMap = ({
           </div>
 
           <div className="map-filter-content">
-
-            {/* SEARCH */}
-            <label
-              htmlFor="map-search"
-              className="map-filter-label"
-            >
-              Search campus
-            </label>
-
-            <input
-              id="map-search"
-              type="search"
-              className="map-filter-input"
-              placeholder="Search features or buildings..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
+            <p className="map-filter-empty" role="status" aria-live="polite">
+              {filteredFeatures.length === 0
+                ? 'No features match your filters'
+                : `${filteredFeatures.length} of ${features.length} ${
+                    filteredFeatures.length === 1 ? 'feature matches your filters' : 'features match your filters'
+                  }`}
+            </p>
 
             {/* SHOW / HIDE ALL */}
             <div className="map-filter-actions">
               <button
                 type="button"
-                onClick={showAll}
+                onClick={resetFilters}
               >
-                Show all
+                Reset filters
               </button>
 
               <button
                 type="button"
                 onClick={hideAll}
               >
-                Hide all
+                Hide all features
               </button>
             </div>
 
-            {/* MARKER FILTERS */}
-            <div className="map-filter-section">
-                <label
-                  className="map-filter-label"
-                >
-                  Filter by feature
-                </label>
-
-              <p
-                className="map-filter-count"
-                aria-live="polite"
+            {/* SEARCH */}
+            <div className='map-filter-section'>
+              <label
+                htmlFor="map-search"
+                className="map-filter-label"
               >
-                {filteredFeatures.length} of {features.length}
-                {' '}features visible
-              </p>
+                Search campus
+              </label>
+
+              <input
+                id="map-search"
+                type="search"
+                className="map-filter-input"
+                placeholder="Search features or buildings..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />              
+            </div>
+
+
+            {/* MARKER FILTERS */}
+            <fieldset className="map-filter-section">
+              <legend
+                className="map-filter-label"
+              >
+                Filter by feature
+              </legend>
 
               <div className="map-filter-categories">
                 {categories.map(([type, count]) => (
@@ -274,7 +272,7 @@ const CampusMap = ({
                   </label>
                 ))}
               </div>
-            </div>
+            </fieldset>
 
             {/* BUILDING FILTER */}
             {buildings.length > 0 && (
@@ -304,22 +302,6 @@ const CampusMap = ({
                 </select>
               </div>
             )}
-
-            {/* NO RESULTS */}
-            {filteredFeatures.length === 0 && (
-              <p className="map-filter-empty" role="status">
-                No accessibility features match your filters.
-              </p>
-            )}
-
-            {/* RESET */}
-            <button
-              type="button"
-              className="map-filter-reset"
-              onClick={resetFilters}
-            >
-              Reset filters
-            </button>
 
           </div>
         </aside>

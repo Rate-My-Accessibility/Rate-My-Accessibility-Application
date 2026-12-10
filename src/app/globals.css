@@ -2591,7 +2591,6 @@ body .navbar {
 
 .campus-map-stage {
   position: relative;
-  flex: 1;
 
   min-width: 0;
   min-height: 0;
@@ -2643,16 +2642,6 @@ body .navbar {
   background: var(--map-green);
 }
 
-.map-filter-brand {
-  display: block;
-  margin-bottom: 8px;
-
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: #c1dfd0;
-}
-
 .map-filter-header h2 {
   margin: 0 0 8px;
   font-size: 26px;
@@ -2675,6 +2664,19 @@ body .navbar {
 
   scrollbar-width: thin;
   scrollbar-color: #527363 var(--map-dark);
+}
+
+fieldset.map-filter-section {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin-inline: 0;
+}
+
+legend.map-filter-label {
+  float: none;
+  width: auto;
+  padding: 0;
 }
 
 /* ========================================
@@ -2721,11 +2723,10 @@ body .navbar {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin: 14px 0 24px;
+  margin: 0 0 18px;
 }
 
-.map-filter-actions button,
-.map-filter-reset {
+.map-filter-actions button {
   min-height: 44px;
   padding: 10px;
 
@@ -2742,8 +2743,7 @@ body .navbar {
   transition: background-color 0.2s ease;
 }
 
-.map-filter-actions button:hover,
-.map-filter-reset:hover {
+.map-filter-actions button:hover {
   background: #315b48;
 }
 
@@ -2755,16 +2755,8 @@ body .navbar {
   margin-bottom: 24px;
 }
 
-.map-filter-section h3 {
-  margin: 0 0 8px;
-  color: white;
-  font-size: 19px;
-  font-weight: 600;
-}
-
 .map-filter-count {
-  margin-bottom: 8px;
-  margin-top: -8px;
+  margin: 0 0 8px;
   font-size: 12px;
   color: var(--map-muted);
 }
@@ -2825,12 +2817,6 @@ body .navbar {
 /* ========================================
    RESET AND EMPTY STATE
 ======================================== */
-
-.map-filter-reset {
-  width: 100%;
-  border: 1px solid #779d89;
-}
-
 .map-filter-empty {
   padding: 12px;
   border: 1px solid var(--map-border);
@@ -2941,7 +2927,7 @@ body .navbar {
 
 
   .map-filter-header {
-    padding: 16px;
+    padding: 12px 16px;
   }
 
   .map-filter-header h2 {
