@@ -55,7 +55,11 @@ const MapPage = async () => {
 
     return (
         <div style={{ height: 'calc(80vh)' }}>
-            <CampusMap features={features} reviews={reviews} aspects={aspects}/>  
+            <CampusMap 
+            features={features} 
+            reviews={reviews} 
+            aspects={aspects}
+            />  
         </div>
     );
 }
