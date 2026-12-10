@@ -9,7 +9,7 @@ import updateFeatureScore from './updateScore';
 import { supabase } from '@/lib/supabase';
 import { redirect } from 'next/navigation';
 
-export async function suggestFeature(feature : { name: string; building: string; longitude: number; latitude: number; type: string; }) {
+export async function suggestFeature(feature : { name: string; comments?: string; longitude: number; latitude: number; type: string; }) {
   const session = await auth();
 
   if (!session?.user?.email) {
@@ -30,7 +30,7 @@ export async function suggestFeature(feature : { name: string; building: string;
   await prisma.featureSuggestion.create({
     data: {
       name: valid.name,
-      building: valid.building,
+      comments: valid.comments,
       longitude: valid.longitude,
       latitude: valid.latitude,
       userId: user.id,
