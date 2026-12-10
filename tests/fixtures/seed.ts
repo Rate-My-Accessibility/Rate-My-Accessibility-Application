@@ -3,6 +3,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { hash } from 'bcrypt';
 import { requireIsolatedTestEnvironment } from '../../src/lib/testEnvironment';
 import { adminEmail, userEmail, testPassword } from './accounts';
+import { featureName, featureBuilding, seededReviewText, seededSuggestionName } from './content';
 
 async function seed() {
   requireIsolatedTestEnvironment();
@@ -13,13 +14,21 @@ async function seed() {
       const data = { password, role, emailVerified: new Date() };
       await prisma.user.upsert({ where: { email }, update: data, create: { email, ...data } });
     }
-    await prisma.feature.upsert({
-      where: { name: "Playwright Test Elevator" },
-      update: {},
-      create: { name: "Playwright Test Elevator", building: "Test Building", type: FeatureType.ELEVATOR, latitude: 21.3, longitude: -157.8 },
+    const user = await prisma.user.findUniqueOrThrow({ where: { email: userEmail } });
+    const location = { building: featureBuilding, type: FeatureType.ELEVATOR, latitude: 21.2969, longitude: -157.8183 };
+    const feature = await prisma.feature.upsert({ where: { name: featureName }, update: location, create: { name: featureName, ...location } });
+    const review = { text: seededReviewText, scores: {}, photos: [] as string[] };
+    await prisma.review.upsert({
+      where: { featureId_userId: { featureId: feature.id, userId: user.id } },
+      update: review,
+      create: { featureId: feature.id, userId: user.id, ...review },
+    });
+    const suggestion = { ...location, userId: user.id };
+    await prisma.featureSuggestion.upsert({
+      where: { name: seededSuggestionName }, update: suggestion, create: { name: seededSuggestionName, ...suggestion },
     });
   } finally {
     await prisma.$disconnect();
   }
 }
-seed().catch((error: unknown) => { console.error(error); process.exitCode = 1; });
+seed().catch((error: unknown) => { console.error('[Playwright fixture seed] Could not create test users, feature, review or suggestion:', error); process.exitCode = 1; });

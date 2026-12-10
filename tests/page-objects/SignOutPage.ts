@@ -4,11 +4,11 @@ export class SignOutPage {
   async goto() { await this.page.goto('/auth/signout'); }
   async signOut() { await this.page.getByRole('button', { name: 'Sign Out', exact: true }).click(); }
   async expectSignedOut() {
-    await expect(this.page).toHaveURL(url => url.pathname === '/');
+    await expect(this.page, '[sign-out] Expected return to the public landing page.').toHaveURL(url => url.pathname === '/');
     await expect.poll(async () => {
       const response = await this.page.request.get('/api/auth/session');
       const session = await response.json();
       return Boolean(session?.user);
-    }).toBe(false);
+    }, { message: '[sign-out] Auth.js session still contains a user after confirmation.' }).toBe(false);
   }
 }

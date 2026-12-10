@@ -46,6 +46,9 @@ jobs:
       PLAYWRIGHT_E2E: '1'
       EMAIL_DELIVERY_MODE: mock
       EMAIL_TEST_OUTBOX: .test-emails
+      # Photo-free tests initialize the storage client but never contact a real bucket.
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:1
+      SUPABASE_SECRET_KEY: playwright-placeholder-not-a-real-key
 
     steps:
       - name: Check out repository
