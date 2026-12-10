@@ -54,7 +54,7 @@ const FeatureCard = ({ id, name, type, building, accessScore, reviewCount, image
                 <div className="mt-auto">
                     {accessScore !== null
                         ? <ScorePill score={accessScore} count={reviewCount} aspects={aspectMeans} />
-                        : <span className="rma-empty">No reviews yet</span>}
+                        : <span className="rma-empty">No ratings yet</span>}
                 </div>
             </div>
         </div>

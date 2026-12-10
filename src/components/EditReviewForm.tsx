@@ -6,10 +6,10 @@ import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import swal from 'sweetalert';
 import { redirect, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { editReview, editReviewPhoto } from '@/lib/dbActions';
 import LoadingSpinner from '@/components/LoadingSpinner';
-import { EditReviewSchema } from '@/lib/validationSchemas';
+import { createReviewSchema } from '@/lib/validationSchemas';
 import { uploadImage } from '@/actions/uploadImage';
 import AspectInfoTrigger from '@/components/AspectInfoTrigger';
 import { Review } from '@prisma/client';
@@ -28,7 +28,7 @@ type EditReviewFormProps = {
 
 type EditReviewFormData = {
   featureId: number;
-  scores: Record<string, number>;
+  scores: Record<string, number | null>;
   text: string;
 };
 
@@ -44,23 +44,34 @@ const EditReviewForm = ({ review, feature, aspects, onCancel } : EditReviewFormP
   const [ submitting, setSubmitting ] = useState(false);
   const [files, setFiles] = useState<File[]>([]);
   const [existingFiles, setExistingFiles] = useState<string[]>(review.photos);
+  const reviewSchema = useMemo(
+    () => createReviewSchema(aspects.map((aspect) => aspect.aspectKey)),
+    [aspects],
+  );
 
 
   const {
     register,
     handleSubmit,
     control,
+    setValue,
     formState: { errors },
   } = useForm<EditReviewFormData>({
-    resolver: yupResolver(EditReviewSchema),
+    resolver: yupResolver(reviewSchema),
     defaultValues: {
       featureId: feature.id,
-      scores: review.scores as Record<string, number>,
+      scores: Object.fromEntries(
+        aspects.map((aspect) => [
+          aspect.aspectKey,
+          (review.scores as Record<string, number | null>)[aspect.aspectKey] ?? null,
+        ]),
+      ),
       text: review.text ?? '',
     },
   });
 
   const scores = useWatch({ control, name: 'scores' });
+  const hasRatings = aspects.some((aspect) => scores?.[aspect.aspectKey] != null);
 
   if (status === 'loading') {
     return <LoadingSpinner />;
@@ -84,6 +95,8 @@ const EditReviewForm = ({ review, feature, aspects, onCancel } : EditReviewFormP
         files.map(async (file) => {
           const formData = new FormData();
           formData.append('image', file);
+          formData.append('reviewId', String(review.id));
+          formData.append('featureId', String(feature.id));
 
           const result = await uploadImage(formData);
           if ('error' in result) {
@@ -126,53 +139,95 @@ const EditReviewForm = ({ review, feature, aspects, onCancel } : EditReviewFormP
 
   return (
     <Modal.Body className='p-0'>
-      <Card>
+      <Card className="rma-auth-card">
+        <div className="rma-auth-header">
+          <h1>Edit Review</h1>
+          <h2 className="mt-3 mb-1 fs-5 fw-semibold">{feature.name}</h2>
+          <p className="rma-auth-muted mb-0">{feature.building}</p>
+        </div>
         <Card.Body>
-          <Card.Title className="text-center">
-            {feature.name}
-          </Card.Title>
-          <Card.Subtitle className="text-center text-muted mb-3">
-            {feature.building}
-          </Card.Subtitle>
-
           <Form onSubmit={handleSubmit(onSubmit)}>
-            <h5>Accessibility Ratings</h5>
+            <div className="d-flex justify-content-between align-items-center mb-2">
+              <h5 className="mb-0">Accessibility Ratings</h5>
+              {hasRatings && (
+                <Button
+                  type="button"
+                  variant="link"
+                  size="sm"
+                  className="p-0 rma-auth-muted"
+                  onClick={() =>
+                    setValue(
+                      'scores',
+                      Object.fromEntries(aspects.map((aspect) => [aspect.aspectKey, null])),
+                      { shouldDirty: true, shouldValidate: true },
+                    )
+                  }
+                >
+                  Clear ratings
+                </Button>
+              )}
+            </div>
+            <p className="rma-auth-muted">
+              Either rate every aspect or write a review. Ratings are optional when you provide written feedback.
+            </p>
             <input
               type="hidden"
               {...register('featureId', { valueAsNumber: true })}
             />
 
-            {aspects.map((aspect) => (
-              <Form.Group className="mb-3" key={aspect.aspectKey}>
+            {aspects.map((aspect) => {
+              const score = scores?.[aspect.aspectKey] ?? null;
 
-                <Form.Label className="d-flex">
-                  <span>{aspect.label} ({aspect.weight}%)</span>
-                  <AspectInfoTrigger key={aspect.aspectKey} aspectKey={aspect.aspectKey} />
-                  <strong>{scores?.[aspect.aspectKey]}</strong>
-                </Form.Label>
+              return (
+                <Form.Group className="mb-3" key={aspect.aspectKey}>
+                  <Form.Label className="d-flex align-items-center">
+                    <span className="d-inline-flex align-items-center">
+                      {aspect.label} ({aspect.weight}%)
+                      <AspectInfoTrigger aspectKey={aspect.aspectKey} />
+                    </span>
+                    <strong className="ms-auto">{score ?? 'Not rated'}</strong>
+                  </Form.Label>
 
-                <Form.Range
-                  min={1}
-                  max={10}
-                  step={1}
-                  {...register(`scores.${aspect.aspectKey}`, {
-                    valueAsNumber: true,
-                  })}
-                />
-                <div className="d-flex justify-content-between small text-muted">
-                  <span>1</span>
-                  <span>10</span>
-                </div>
-
-                {errors.scores?.[aspect.aspectKey] && (
-                  <div className="text-danger small">
-                    {errors.scores[aspect.aspectKey]?.message}
+                  <Form.Range
+                    min={1}
+                    max={10}
+                    step={1}
+                    value={score ?? 5}
+                    className={score === null ? 'rma-score-unrated' : ''}
+                    aria-label={`Rate ${aspect.label}`}
+                    aria-valuetext={score === null ? 'Not rated; slider positioned at 5' : `Rated ${score} out of 10`}
+                    onPointerDown={(event) => {
+                      if (score === null) {
+                        setValue(
+                          `scores.${aspect.aspectKey}`,
+                          Number(event.currentTarget.value),
+                          { shouldDirty: true, shouldValidate: true },
+                        );
+                      }
+                    }}
+                    onChange={(event) => {
+                      setValue(
+                        `scores.${aspect.aspectKey}`,
+                        Number(event.currentTarget.value),
+                        { shouldDirty: true, shouldValidate: true },
+                      );
+                    }}
+                  />
+                  <div className="d-flex justify-content-between small text-muted">
+                    <span>1</span>
+                    <span>10</span>
                   </div>
-                )}
-              </Form.Group>
-            ))}
+
+                  {errors.scores?.[aspect.aspectKey] && (
+                    <div className="text-danger small">
+                      {errors.scores[aspect.aspectKey]?.message}
+                    </div>
+                  )}
+                </Form.Group>
+              );
+            })}
           
-            <h5 className="mt-4">Written Review</h5>
+            <h5 className="mt-4">Written Review (optional if all aspects are rated)</h5>
 
 
             <Form.Group className='mb-3'>
@@ -190,7 +245,7 @@ const EditReviewForm = ({ review, feature, aspects, onCancel } : EditReviewFormP
             <Form.Group>
               <Form.Label 
                 htmlFor='fileButton'
-                className='btn btn-primary'
+                className='btn btn-primary auth-button'
               >
                 Add Photos
               </Form.Label>
@@ -251,7 +306,7 @@ const EditReviewForm = ({ review, feature, aspects, onCancel } : EditReviewFormP
             <Form.Group className="form-group">
               <Row className="pt-3">
                 <Col>
-                  <Button type="submit" variant="primary" disabled={submitting}>
+                  <Button type="submit" variant="primary" className="auth-button" disabled={submitting}>
                     {submitting ? 'Saving...' : 'Save Changes'}
                   </Button>
                 </Col>
@@ -260,6 +315,7 @@ const EditReviewForm = ({ review, feature, aspects, onCancel } : EditReviewFormP
                     onClick={onCancel}
                     type="button"
                     variant='secondary'
+                    className="auth-button"
                     disabled={submitting}
                   >
                     Cancel

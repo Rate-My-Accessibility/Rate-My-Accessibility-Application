@@ -41,7 +41,7 @@ const MapPage = async () => {
 
     const reviews: MapReview[] = reviewRows.map(({ user, ...r }) => ({
         ...r,
-        author: user.email,
+        authorName: user.email.split('@')[0],
     }));
     
     const aspects = await prisma.featureAspect.findMany({

@@ -3,11 +3,13 @@ export type AspectMean = {
 }
 
 // Calculates the average aspect scores for a feature based on an array of ratings and a list of keys relevant to the feature type.
-export function aspectMeans(ratings: Record<string, number>[], aspectKeys: string[]) {
+export function aspectMeans(ratings: Record<string, number | null>[], aspectKeys: string[]) {
   const meanScores: AspectMean = {};
   
   aspectKeys.forEach(key => {
-    const ratingScores = ratings.map(rating => rating[key]).filter(val => !isNaN(val));
+    const ratingScores = ratings
+      .map(rating => rating[key])
+      .filter((value): value is number => typeof value === 'number' && Number.isFinite(value));
     meanScores[key] = ratingScores.length > 0 ? ratingScores.reduce((acc, value) => acc + value, 0) / ratingScores.length : null;
   })
 
@@ -21,7 +23,7 @@ export function accessScore(meanScores: AspectMean, aspects: {aspectKey: string,
   
   for (const {aspectKey, weight} of aspects) {
     const mean = meanScores[aspectKey];
-    if (mean !== null && mean !== undefined && !isNaN(mean)) {
+    if (typeof mean === 'number' && Number.isFinite(mean)) {
       sum += weight * mean;
       currentWeight += weight;
     }

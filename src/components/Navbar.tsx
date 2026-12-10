@@ -133,15 +133,7 @@ const NavBar: React.FC = () => {
           </Nav>
 
           <Nav className="ms-auto align-items-lg-center">
-            {currentUser && (
-              <Nav.Link
-                href="/profile"
-                active={pathName === '/profile'}
-              >
-                User Profile
-              </Nav.Link>
-            )}
-
+        
             {session ? (
               <NavDropdown
                 id="login-dropdown"

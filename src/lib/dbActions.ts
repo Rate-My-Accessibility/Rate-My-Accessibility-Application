@@ -3,12 +3,11 @@
 import { compare, hash } from 'bcrypt';
 import { auth } from './auth';
 import { prisma } from './prisma';
-import { HawaiiEmailSchema, PasswordSchema } from './validationSchemas';
+import { createReviewSchema, HawaiiEmailSchema, PasswordSchema, SuggestFeatureSchema } from './validationSchemas';
 import type { FeatureType, Prisma } from '@prisma/client';
 import updateFeatureScore from './updateScore';
 import { supabase } from '@/lib/supabase';
 import { redirect } from 'next/navigation';
-import { SuggestFeatureSchema } from './validationSchemas';
 
 export async function suggestFeature(feature : { name: string; building: string; longitude: number; latitude: number; type: string; }) {
   const session = await auth();
@@ -40,6 +39,34 @@ export async function suggestFeature(feature : { name: string; building: string;
   });
   // After adding, redirect to the list page
   redirect('/listFeature');
+}
+
+export async function getCurrentUserReview(featureId: number) {
+  if (!Number.isSafeInteger(featureId) || featureId <= 0) {
+    throw new Error('Invalid feature.');
+  }
+
+  const session = await auth();
+  if (!session?.user?.email) {
+    throw new Error('You must be signed in to check for a review.');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { id: true },
+  });
+  if (!user) {
+    throw new Error('User not found.');
+  }
+
+  return prisma.review.findUnique({
+    where: {
+      featureId_userId: {
+        featureId,
+        userId: user.id,
+      },
+    },
+  });
 }
 
 export async function addReviewPhoto(reviewPhoto : { source: string[]; reviewId: number; featureId: number;}) { 
@@ -92,6 +119,21 @@ export async function addReview(review : { featureId: number; scores: Prisma.Inp
     throw new Error('User not found.');
   }
 
+  const feature = await prisma.feature.findUnique({
+    where: { id: review.featureId },
+    select: { type: true },
+  });
+  if (!feature) {
+    throw new Error('Feature not found.');
+  }
+  const aspects = await prisma.featureAspect.findMany({
+    where: { type: feature.type },
+    select: { aspectKey: true },
+  });
+  const validReview = await createReviewSchema(aspects.map((aspect) => aspect.aspectKey)).validate(review, {
+    abortEarly: false,
+  });
+
   const existingReview = await prisma.review.findUnique({
     where: {
       featureId_userId: {
@@ -110,7 +152,7 @@ export async function addReview(review : { featureId: number; scores: Prisma.Inp
       featureId: review.featureId,
       userId: user.id,
       scores: review.scores,
-      text: review.text,
+      text: validReview.text || null,
     },
   });
 
@@ -136,7 +178,27 @@ export async function editReview(review: { id: number; featureId: number;scores:
 
   const isAdmin = user.role === 'ADMIN';
 
-  // console.log(`editStuff data: ${JSON.stringify(stuff, null, 2)}`);
+  const current = await prisma.review.findFirst({
+    where: {
+      id: review.id,
+      ...(isAdmin ? {} : { userId: user.id }),
+    },
+    select: {
+      featureId: true,
+      feature: { select: { type: true } },
+    },
+  });
+  if (!current || current.featureId !== review.featureId) {
+    throw new Error('Review not found or you are not authorized to edit it.');
+  }
+  const aspects = await prisma.featureAspect.findMany({
+    where: { type: current.feature.type },
+    select: { aspectKey: true },
+  });
+  const validReview = await createReviewSchema(aspects.map((aspect) => aspect.aspectKey)).validate(review, {
+    abortEarly: false,
+  });
+
   const updated = await prisma.review.update({
     where: { 
       id: review.id, 
@@ -144,7 +206,7 @@ export async function editReview(review: { id: number; featureId: number;scores:
     },
     data: { 
       scores: review.scores,
-      text: review.text,
+      text: validReview.text || null,
     },
     select: { featureId: true },
   });

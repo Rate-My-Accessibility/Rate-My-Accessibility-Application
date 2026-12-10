@@ -24,8 +24,8 @@ const ReviewListItem = ({ review, aspects, isOwn, mapFeature }: ReviewListItemPr
                 <span className="fw-semibold">{poster}</span>
                 <span className="rma-text-muted small">
                     {review.createdAt.toLocaleDateString("en-US", { month: "short", 
-                                                                    day: "numeric", 
-                                                                    year: "numeric" })}
+                    day: "numeric", 
+                    year: "numeric" })}
                     {edited && " · (Edited)"}
                 </span>
             </header>

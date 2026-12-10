@@ -11,7 +11,7 @@ const updateFeatureScore = async (featureId: number) => {
 
   const reviews = await prisma.review.findMany({ where: { featureId }})
   const aspects = await prisma.featureAspect.findMany({ where: { type: feature.type } })
-  const means = aspectMeans(reviews.map(review => review.scores as Record<string, number>), aspects.map(aspect => aspect.aspectKey));
+  const means = aspectMeans(reviews.map(review => review.scores as Record<string, number | null>), aspects.map(aspect => aspect.aspectKey));
 
   await prisma.feature.update({
     where: { id: featureId },
