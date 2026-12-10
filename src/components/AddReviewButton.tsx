@@ -1,7 +1,7 @@
 'use client';
 
 import AddReviewForm from '@/components/AddReviewForm';
-import { Button, Modal } from 'react-bootstrap';
+import { Button, Modal, Card } from 'react-bootstrap';
 import { useState, Suspense } from 'react';
 import { MapFeature } from '@/lib/types';
 import SignInForm from '@/components/SignInForm';
@@ -29,16 +29,26 @@ const SignInPrompt = () => {
 
   return (
     <>
-      <Modal.Header closeButton>
-        <Modal.Title>Sign in to add a review</Modal.Title>
-      </Modal.Header>
-      <Modal.Body>
-        <SignInForm
-          idPrefix="modal-signin"
-          signupHref={signupHref}
-          onSuccess={() => router.refresh()}
-        />
-      </Modal.Body>
+    <Modal.Header
+      closeButton
+      closeVariant="white"
+      className="rma-modal-close border-0 p-0"
+    />
+    <Modal.Body className="p-0">
+      <Card className="rma-auth-card">
+        <div className="rma-auth-header">
+          <h2>Sign In To Add A Review</h2>
+        </div>
+
+        <Card.Body>
+          <SignInForm
+            idPrefix="modal-signin"
+            signupHref={signupHref}
+            onSuccess={() => router.refresh()}
+          />
+        </Card.Body>
+      </Card>
+    </Modal.Body>
     </>
   );
 };

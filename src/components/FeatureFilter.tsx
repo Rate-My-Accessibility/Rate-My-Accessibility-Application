@@ -5,17 +5,23 @@ import { Button, Dropdown } from "react-bootstrap";
 import { Funnel, XCircle } from "react-bootstrap-icons";
 
 type FeatureFilterProps = {
+  mode?: "features" | "reviews";
   features: {
-    id: number;
+    id: number | string;
     building: string;
     type: string;
     card: ReactNode;
   }[];
 };
 
-const FeatureFilter = ({ features }: FeatureFilterProps) => {
+const FeatureFilter = ({
+  features,
+  mode = "features",
+}: FeatureFilterProps) => {
   const [selectedBuilding, setSelectedBuilding] = useState("");
   const [selectedType, setSelectedType] = useState("");
+
+  const isReviewMode = mode === "reviews";
 
   // Get unique buildings
   const buildings = Array.from(
@@ -27,7 +33,7 @@ const FeatureFilter = ({ features }: FeatureFilterProps) => {
     new Set(features.map(feature => feature.type)),
   ).sort();
 
-  // Filter features by building and accessibility type
+  // Filter by building and accessibility type
   const filteredFeatures = features.filter(feature => (
     (!selectedBuilding || feature.building === selectedBuilding)
     &&
@@ -46,7 +52,9 @@ const FeatureFilter = ({ features }: FeatureFilterProps) => {
 
         <div className="d-flex align-items-center gap-2">
           <Funnel size={20} />
-          <strong>Filter Features</strong>
+          <strong>
+            {isReviewMode ? "Filter Reviews" : "Filter Features"}
+          </strong>
         </div>
 
         {/* Building Filter */}
@@ -116,7 +124,6 @@ const FeatureFilter = ({ features }: FeatureFilterProps) => {
 
         {/* Clear Filters */}
         <Button
-          variant="outline-secondary"
           className="clear-filter-button"
           onClick={clearFilters}
           disabled={!selectedBuilding && !selectedType}
@@ -127,12 +134,13 @@ const FeatureFilter = ({ features }: FeatureFilterProps) => {
 
       </div>
 
-      {/* Display number of matching features */}
+      {/* Display number of matching results */}
       <p className="text-secondary mb-4" aria-live="polite">
-        Showing {filteredFeatures.length} of {features.length} features
+        Showing {filteredFeatures.length} of {features.length}{" "}
+        {mode}
       </p>
 
-      {/* Original Feature Card Grid */}
+      {/* Display filtered cards */}
       <div className="rma-card-grid">
         {filteredFeatures.map(feature => (
           <Fragment key={feature.id}>
@@ -141,21 +149,31 @@ const FeatureFilter = ({ features }: FeatureFilterProps) => {
         ))}
       </div>
 
-      {/* No matching features */}
+      {/* No matching results */}
       {filteredFeatures.length === 0 && (
         <div className="text-center py-5">
-          <h4>No accessibility features found</h4>
+          <h4>
+            {isReviewMode
+              ? "No reviews found"
+              : "No accessibility features found"}
+          </h4>
 
           <p className="text-secondary">
-            Try selecting a different building or accessibility feature.
+            {features.length === 0
+              ? isReviewMode
+                ? "You have not submitted any reviews yet."
+                : "There are no accessibility features available."
+              : "Try selecting a different building or accessibility feature."}
           </p>
 
-          <Button
-            className="review-filter-button"
-            onClick={clearFilters}
-          >
-            Clear Filters
-          </Button>
+          {features.length > 0 && (
+            <Button
+              className="review-filter-button"
+              onClick={clearFilters}
+            >
+              Clear Filters
+            </Button>
+          )}
         </div>
       )}
     </>

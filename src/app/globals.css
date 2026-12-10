@@ -2427,7 +2427,8 @@ body .navbar {
   margin-bottom: 10px;
 }
 
-.review-filter-button {
+.review-filter-button,
+.clear-filter-button {
   background-color: rgb(0, 71, 48) !important;
   border: 1px solid white !important;
   border-radius: 0 !important;
@@ -2436,8 +2437,15 @@ body .navbar {
   transition: background-color 0.3s ease;
 }
 
-.review-filter-button:hover {
+.review-filter-button:hover,
+.clear-filter-button:hover {
   background-color: rgb(0, 100, 68) !important;
+}
+
+.clear-filter-button:disabled {
+  background-color: rgb(0, 71, 48) !important;
+  opacity: .75;
+  cursor: not-allowed;
 }
 
 .review-filter-bar .dropdown-menu {
@@ -2449,11 +2457,6 @@ body .navbar {
 .review-filter-bar .dropdown-item.active {
   background-color: rgb(0, 71, 48);
   color: white;
-}
-
-.clear-filter-button {
-  border-radius: 0;
-  padding: 12px 20px;
 }
 
 @media (max-width: 576px) {
@@ -2952,4 +2955,155 @@ legend.map-filter-label {
     width: auto;
     max-width: none;
   }
+}
+
+/* Authentication theme */
+.rma-auth-page {
+  background-color: #0f2920;
+  flex-grow: 1;
+  padding: 40px 0;
+  color: white;
+}
+
+/* Authentication card */
+.rma-auth-card {
+  background-color: #0f2920 !important;
+  color: white !important;
+  border: 1px solid #4b685e !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+
+  --bs-secondary-color: #b3cbc0;
+}
+
+/* Card header */
+.rma-auth-header {
+  background-color: rgb(0, 71, 48);
+  padding: 25px;
+  border-bottom: 1px solid #4b685e;
+}
+
+.rma-auth-header h1 {
+  color: white;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 10px 0 0;
+}
+
+.rma-auth-label {
+  color: #b3d5c7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Card body and footer */
+.rma-auth-card .card-body {
+  padding: 25px;
+}
+
+.rma-auth-card .card-footer {
+  background-color: #1d3930;
+  border-top: 1px solid #4b685e;
+  padding: 20px 25px;
+  color: white;
+}
+
+/* Form labels */
+.rma-auth-card .form-label {
+  color: white;
+  font-weight: 600;
+}
+
+/* Input fields */
+.rma-auth-card .form-control {
+  background-color: #1d3930;
+  border: 1px solid #4b685e;
+  border-radius: 5px;
+  color: white;
+  padding: 12px 15px;
+  color-scheme: dark;
+}
+
+.rma-auth-card .form-control::placeholder {
+  color: #b3cbc0;
+}
+
+.rma-auth-card .form-control:focus {
+  background-color: #1d3930;
+  border-color: #91cfae;
+  color: white;
+  box-shadow: 0 0 0 3px rgba(145, 207, 174, 0.2);
+}
+
+.rma-auth-card .form-control.is-invalid {
+  border-color: #ff9b9b;
+}
+
+.rma-auth-card .invalid-feedback {
+  color: #ffb4b4;
+}
+
+/* Password visibility button */
+.rma-auth-card .input-group .btn {
+  background-color: #1d3930;
+  border-color: #4b685e;
+  color: #b3cbc0;
+}
+
+/* Helper text */
+.rma-auth-card .form-text {
+  color: #b3cbc0;
+}
+
+/* Authentication buttons */
+.auth-button {
+  background-color: #1d3930 !important;
+  border: 1px solid #78998b !important;
+  border-radius: 5px !important;
+  color: white !important;
+  padding: 12px 20px;
+  font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.auth-button:hover:not(:disabled) {
+  background-color: rgb(0, 71, 48) !important;
+  border-color: #91cfae !important;
+}
+
+.auth-button:focus-visible {
+  outline: 3px solid #91cfae;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.auth-button:disabled {
+  opacity: 0.65;
+}
+
+/* Authentication links */
+.rma-auth-card a {
+  color: #91cfae;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rma-auth-card a:hover {
+  color: white;
+}
+
+.rma-auth-card a:focus-visible {
+  outline: 2px solid #91cfae;
+  outline-offset: 3px;
+}
+
+.rma-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
 }
