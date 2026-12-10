@@ -13,7 +13,7 @@ const suggestPage = async () => {
   );
 
   return (
-    <main>
+    <main className="rma-auth-page">
       <SuggestFeatureForm />
     </main>
   );

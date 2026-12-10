@@ -7,12 +7,12 @@ type AspectInfoModalProps = {
 };
 
 const ASPECT_DESCRIPTIONS: Record<string, string> = {
-    speed: "Speed measures how fast the elevator is. 10 is very fast.",
-    size: "Size measures how roomy the elevator is. 10 is very spacious.",
-    availability: "Availability measures how available this elevator is. 10 is very available",
-    crowding: "Crowding measures how many people use this elevator. 10 is a lot of people",
-    reliability: "Reliability measures how reliable this elevator is. 10 is very reliable",
-    cleanliness: "Cleanliness measures how clean this elevator is. 10 is very clean."
+    speed: "How quickly the elevator travels, including door open/close time. 1 = very slow, 10 = very fast.",
+    size: "How much room there is for people, wheelchairs, scooters, etc. 1 = very cramped, 10 = very spacious.",
+    availability: "How often is this elevator working. 1 = often out of service, 10 = almost always working",
+    crowding: "How often do people use this elevator. 1 = very often, 10 = rarely",
+    reliability: "How consistent does this elevator work without problems. 1 = unreliable, 10 = very reliable",
+    cleanliness: "How clean the elevator is. 1 = very dirty, 10 = very clean."
 };
 
 const AspectInfoModal = ({ id, open, aspect }: AspectInfoModalProps) => {

@@ -75,7 +75,7 @@ const FeatureDetailPage = async ({ params }: { params: Promise<{ id: string }> }
           </p>
           {feature.accessScore !== null
             ? <ScorePill score={feature.accessScore} count={feature.reviews.length} aspects={aspectMeans} />
-            : <span className="rma-empty">No reviews yet</span>}
+            : <span className="rma-empty">No ratings yet</span>}
         </div>
 
         <hr />

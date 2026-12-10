@@ -1,6 +1,7 @@
 'use client';
 
 import { Button, Card, Col, Container, Form, Row } from 'react-bootstrap';
+import { useRouter } from 'next/navigation';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import swal from 'sweetalert';
@@ -27,12 +28,12 @@ const LocationPicker = dynamic(() => import('@/components/LocationPicker'), {
 
 const SuggestFeatureForm: React.FC = () => {
   const { status } = useSession();
+  const router = useRouter();
   
   // console.log('AddStuffForm', status, session);
   const {
     register,
     handleSubmit,
-    reset,
     setValue,
     control,
     formState: { errors },
@@ -57,13 +58,15 @@ const SuggestFeatureForm: React.FC = () => {
   }
 
   return (
-    <Container className="py-3">
+    <Container className="py-4">
       <Row className="justify-content-center">
-        <Col xs={5}>
-          <Col className="text-center">
-            <h2>Suggest a Feature</h2>
-          </Col>
-          <Card>
+        <Col xs={12} md={8} lg={7}>
+          <Card className="rma-auth-card">
+            <div className="rma-auth-header">
+              <span className="rma-auth-label">Rate My Accessibility</span>
+              <h1>Suggest a Feature</h1>
+              <p className="mt-2 mb-0">Help us improve accessibility around campus.</p>
+            </div>
             <Card.Body>
               <Form onSubmit={handleSubmit(onSubmit)}>
                 <Form.Group>
@@ -97,25 +100,27 @@ const SuggestFeatureForm: React.FC = () => {
                 <Form.Group>
                   <Form.Label className='d-block mb-0'>Location</Form.Label>
                   <Form.Text>Drag the marker to correct location</Form.Text>
-                  <LocationPicker
-                  value={{ lat, lng }}
-                  onChange={({ lat: newLat, lng: newLng }) => {
-                      setValue("latitude", newLat);
-                      setValue("longitude", newLng);
-                  }}
-                  />
+                  <div className="rma-auth-map mt-2">
+                    <LocationPicker
+                    value={{ lat, lng }}
+                    onChange={({ lat: newLat, lng: newLng }) => {
+                        setValue("latitude", newLat);
+                        setValue("longitude", newLng);
+                    }}
+                    />
+                  </div>
                 </Form.Group>
 
                 <Form.Group className="form-group">
                   <Row className="pt-3">
                     <Col>
-                      <Button type="submit" variant="primary">
+                      <Button type="submit" variant="primary" className="auth-button">
                         Submit
                       </Button>
                     </Col>
                     <Col>
-                      <Button type="button" onClick={() => reset()} variant="warning" className="float-right">
-                        Reset
+                      <Button type="button" onClick={() => router.push('/listFeature')} className="auth-button">
+                        Cancel
                       </Button>
                     </Col>
                   </Row>

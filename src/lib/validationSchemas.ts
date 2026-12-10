@@ -8,33 +8,47 @@ export const SuggestFeatureSchema = Yup.object({
   type: Yup.string().oneOf(['ELEVATOR', 'RAMP', 'WHEELCHAIR_LIFT', 'PARKING']).required(),
 })
 
-export const EditReviewSchema = Yup.object({
-  featureId: Yup.number().required(),
+const isValidRating = (value: unknown): value is number =>
+  typeof value === 'number' &&
+  Number.isInteger(value) &&
+  value >= 1 &&
+  value <= 10;
 
-  scores: Yup.object()
-    .required('Please provide accessibility ratings.')
-    .test(
-      'has-ratings',
-      'Please provide at least one rating.',
-      (scores) =>
-        scores !== undefined &&
-        Object.keys(scores).length > 0,
-    )
-    .test(
-      'valid-ratings',
-      'Ratings must be whole numbers between 1 and 10.',
-      (scores) =>
-        scores !== undefined &&
-        Object.values(scores).every(
-          (score) =>
-            typeof score === 'number' &&
-            Number.isInteger(score) &&
-            score >= 1 &&
-            score <= 10,
-        ),
-    ),
-  text: Yup.string().required(),
-});
+export const createReviewSchema = (aspectKeys: string[]) =>
+  Yup.object({
+    featureId: Yup.number().required(),
+    scores: Yup.object()
+      .default({})
+      .test(
+        'valid-ratings',
+        'Ratings must be whole numbers between 1 and 10.',
+        (scores) =>
+          Object.entries(scores ?? {}).every(
+            ([key, score]) =>
+              aspectKeys.includes(key) &&
+              (score === null || isValidRating(score)),
+          ),
+      ),
+    text: Yup.string().trim().default(''),
+  }).test(
+    'text-or-all-ratings',
+    'Write a review or rate every aspect.',
+    function (review) {
+      const hasText =
+        typeof review?.text === 'string' && review.text.trim().length > 0;
+      const scores = review?.scores as Record<string, unknown> | undefined;
+      const allAspectsRated =
+        aspectKeys.length > 0 &&
+        aspectKeys.every((key) => isValidRating(scores?.[key]));
+
+      return hasText || allAspectsRated
+        ? true
+        : this.createError({
+            path: 'text',
+            message: 'Write a review or rate every aspect.',
+          });
+    },
+  );
 
 export const AddImageSchema = Yup.object({
   source: Yup.mixed<FileList>().optional(),
@@ -42,34 +56,6 @@ export const AddImageSchema = Yup.object({
   featureId: Yup.number().required(),
 });
 
-
-export const AddReviewSchema = Yup.object({
-  featureId: Yup.number().required(),
-
-  scores: Yup.object()
-    .required('Please provide accessibility ratings.')
-    .test(
-      'has-ratings',
-      'Please provide at least one rating.',
-      (scores) =>
-        scores !== undefined &&
-        Object.keys(scores).length > 0,
-    )
-    .test(
-      'valid-ratings',
-      'Ratings must be whole numbers between 1 and 10.',
-      (scores) =>
-        scores !== undefined &&
-        Object.values(scores).every(
-          (score) =>
-            typeof score === 'number' &&
-            Number.isInteger(score) &&
-            score >= 1 &&
-            score <= 10,
-        ),
-    ),
-  text: Yup.string().required(),
-});
 
 export const HawaiiEmailSchema = Yup.string()
   .trim()

@@ -89,7 +89,7 @@ const ListFeaturePage = async () => {
     <main>
       <Container fluid className="py-4 rma-feature-grid-container">
 
-        <div className="mb-4">
+        <div className="mb-4 review-list-header">
           <span className="rma-campus-label">
             University of Hawai&#699;i at Mānoa Campus
           </span>

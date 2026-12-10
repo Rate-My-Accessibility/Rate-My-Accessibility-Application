@@ -2034,11 +2034,15 @@ body .navbar {
 }
 
 .fixed-modal .modal-content {
-  height: min(600px, 90vh);
+  max-height: min(600px, 90vh);
+  background-color: #0f2920;
+  border-color: #4b685e;
 }
 
 .fixed-modal .modal-body {
+  min-height: 0;
   overflow-y: auto;
+  background-color: #0f2920;
 }
 
 .nav-link {
@@ -2604,11 +2608,11 @@ body .navbar {
 }
 
 /* ========================================
-   FILTER SIDEBAR
+   MAP SIDEBAR
 ======================================== */
 
 
-.campus-filter-sidebar {
+.campus-map-sidebar {
   position: absolute;
   top: 68px;              /* sits below the toggle button */
   right: 12px;
@@ -2633,10 +2637,95 @@ body .navbar {
   transition: transform 0.25s ease, visibility 0s linear 0.25s;
 }
 
-.campus-filter-sidebar.open {
+.campus-map-sidebar.open {
   transform: none;
   visibility: visible;
   transition: transform 0.25s ease, visibility 0s;
+}
+
+.map-feature-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #527363 var(--map-dark);
+}
+
+.map-feature-heading h3 {
+  color: white;
+  font-size: 18px;
+}
+
+.map-feature-heading {
+  margin: 0;
+  background: var(--map-green);
+  border-bottom: 1px solid var(--map-border);
+}
+
+.map-feature-back {
+  min-height: 44px;
+}
+
+.campus-map-sidebar .nav-tabs {
+  padding: 0 12px;
+  border-bottom-color: var(--map-border);
+}
+
+.campus-map-sidebar .nav-tabs .nav-link {
+  color: var(--map-muted);
+  border-color: transparent;
+}
+
+.campus-map-sidebar .nav-tabs .nav-link:hover,
+.campus-map-sidebar .nav-tabs .nav-link:focus {
+  color: white;
+  border-color: var(--map-border);
+}
+
+.campus-map-sidebar .nav-tabs .nav-link.active {
+  color: white;
+  background: var(--map-surface);
+  border-color: var(--map-border) var(--map-border) var(--map-surface);
+}
+
+.campus-map-sidebar .text-secondary,
+.campus-map-sidebar .blockquote-footer {
+  color: var(--map-muted) !important;
+}
+
+.campus-map-sidebar .list-group-item {
+  color: white;
+  background: var(--map-surface);
+  border-color: var(--map-border);
+}
+
+.campus-map-sidebar .rma-empty {
+  color: var(--map-muted);
+  border-color: var(--map-border);
+}
+
+.map-feature-link {
+  color: #b3d5c7;
+}
+
+.map-feature-link:hover,
+.map-feature-link:focus {
+  color: white;
+}
+
+.map-feature-add-review {
+  min-height: 44px;
+  color: white !important;
+  background: var(--map-green) !important;
+  border: 1px solid #779d89 !important;
+  font-weight: 600 !important;
+}
+
+.map-feature-add-review:hover,
+.map-feature-add-review:focus {
+  color: white !important;
+  background: #315b48 !important;
+  border-color: #779d89 !important;
 }
 
 .map-filter-header {
@@ -2832,7 +2921,7 @@ legend.map-filter-label {
    SIDEBAR TOGGLE
 ======================================== */
 
-.map-filter-toggle {
+.map-sidebar-toggle {
   position: absolute;
   top: 12px;
   right: 12px;
@@ -2859,7 +2948,7 @@ legend.map-filter-label {
   cursor: pointer;
 }
 
-.map-filter-toggle span {
+.map-sidebar-toggle span {
   background: white;
   color: var(--map-green);
 
@@ -2868,28 +2957,6 @@ legend.map-filter-label {
 
   font-size: 12px;
   font-weight: 700;
-}
-
-/* ========================================
-   FEATURE DETAILS SIDEBAR
-======================================== */
-
-.campus-feature-details {
-  position: absolute;
-  top: 65px;
-  bottom: 12px;
-  left: 12px;
-
-  width: 320px;
-  max-width: calc(100% - 24px);
-
-  z-index: 1000;
-  background: white;
-  color: #212529;
-
-  border-radius: 8px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-  overflow-y: auto;
 }
 
 /* ========================================
@@ -2904,10 +2971,10 @@ legend.map-filter-label {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .campus-filter-sidebar,
-  .campus-filter-sidebar.open,
-  .campus-filter-sidebar *,
-  .map-filter-toggle {
+  .campus-map-sidebar,
+  .campus-map-sidebar.open,
+  .campus-map-sidebar *,
+  .map-sidebar-toggle {
     transition: none;
   }
 }
@@ -2917,7 +2984,7 @@ legend.map-filter-label {
 ======================================== */
 
 @media (max-width: 767px) {
-  .campus-filter-sidebar {
+  .campus-map-sidebar {
     top: 65px;
     left: 10px;
     right: 10px;
@@ -2941,20 +3008,11 @@ legend.map-filter-label {
     padding: 14px;
   }
 
-  .map-filter-toggle {
+  .map-sidebar-toggle {
     top: 10px;
     right: 10px;
   }
 
-  .campus-feature-details {
-    top: 65px;
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
-
-    width: auto;
-    max-width: none;
-  }
 }
 
 /* Authentication theme */
@@ -3026,6 +3084,22 @@ legend.map-filter-label {
   color-scheme: dark;
 }
 
+.rma-auth-card .form-select {
+  background-color: #1d3930;
+  border: 1px solid #4b685e;
+  border-radius: 5px;
+  color: white;
+  padding: 12px 15px;
+  color-scheme: dark;
+}
+
+.rma-auth-card .form-select:focus {
+  background-color: #1d3930;
+  border-color: #91cfae;
+  color: white;
+  box-shadow: 0 0 0 3px rgba(145, 207, 174, 0.2);
+}
+
 .rma-auth-card .form-control::placeholder {
   color: #b3cbc0;
 }
@@ -3055,6 +3129,52 @@ legend.map-filter-label {
 /* Helper text */
 .rma-auth-card .form-text {
   color: #b3cbc0;
+}
+
+.rma-auth-muted {
+  color: #b3cbc0 !important;
+}
+
+.rma-auth-card .form-range::-webkit-slider-thumb {
+  background-color: var(--rma-page-bg);
+}
+
+.rma-auth-card .form-range::-moz-range-thumb {
+  background-color: var(--rma-page-bg);
+}
+
+.rma-auth-card .form-range::-webkit-slider-runnable-track {
+  background-color: var(--rma-page-bg);
+}
+
+.rma-auth-card .form-range::-moz-range-track {
+  background-color: var(--rma-page-bg);
+}
+
+.rma-auth-card .form-range.rma-score-unrated {
+  opacity: 0.4;
+}
+
+.rma-auth-card .form-range.rma-score-unrated::-webkit-slider-thumb {
+  border: 2px solid #b3cbc0;
+  box-shadow: 0 0 0 3px rgba(179, 203, 192, 0.2);
+}
+
+.rma-auth-card .form-range.rma-score-unrated::-moz-range-thumb {
+  border: 2px solid #b3cbc0;
+  box-shadow: 0 0 0 3px rgba(179, 203, 192, 0.2);
+}
+
+.rma-auth-card .list-group-item {
+  background-color: #1d3930;
+  border-color: #4b685e;
+  color: white;
+}
+
+.rma-auth-map {
+  overflow: hidden;
+  border: 1px solid #4b685e;
+  border-radius: 5px;
 }
 
 /* Authentication buttons */
@@ -3106,4 +3226,8 @@ legend.map-filter-label {
   top: 0.75rem;
   right: 0.75rem;
   z-index: 2;
+}
+
+.blockquote-footer::before {
+  content: none;
 }

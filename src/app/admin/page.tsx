@@ -1,6 +1,7 @@
 import { Container } from "react-bootstrap";
 import { prisma } from "@/lib/prisma";
 import AdminReviewCard from "@/components/AdminReviewCard";
+import FeatureFilter from "@/components/FeatureFilter";
 import { auth } from "@/lib/auth";
 import { adminProtectedPage } from "@/lib/page-protection";
 import { MapFeature } from "@/lib/types";
@@ -70,6 +71,39 @@ const ListAdminReviewPage = async () => {
       reviewCount: _count.reviews,
   }));
 
+  const reviewCards = reviews.map(review => {
+    const given = (review.scores ?? {}) as Record<string, number | null>;
+    const ratings = (aspectsByType[review.feature.type] ?? [])
+      .filter(({ aspectKey }) => given[aspectKey] != null)
+      .map(({ aspectKey, label }) => ({ label, value: given[aspectKey] as number }));
+
+    const feature = features.find((f) => f.id === review.feature.id);
+    const user = users.find((u) => u.id === review.userId);
+
+    return {
+      id: review.id,
+      building: review.feature.building,
+      type: review.feature.type,
+      card: (
+        <AdminReviewCard
+          key={review.id}
+          review={review}
+          feature={feature}
+          email={user?.email}
+          aspects={aspectsByType[review.feature.type] ?? []}
+          featureId={review.feature.id}
+          name={review.feature.name}
+          type={review.feature.type}
+          building={review.feature.building}
+          ratings={ratings}
+          text={review.text}
+          photos={review.photos}
+          createdAt={review.createdAt}
+        />
+      ),
+    };
+  });
+
   return (
         <main>
       <Container fluid className="py-4 rma-feature-grid-container">
@@ -81,30 +115,7 @@ const ListAdminReviewPage = async () => {
           </p>
         </div>
 
-        <div className="rma-card-grid">
-          {reviews.map(review => {
-            const given = (review.scores ?? {}) as Record<string, number | null>;
-            const ratings = (aspectsByType[review.feature.type] ?? [])
-              .filter(({ aspectKey }) => given[aspectKey] != null)
-              .map(({ aspectKey, label }) => ({ label, value: given[aspectKey] as number }));
-
-            const feature = features.find((f) => f.id === review.feature.id);
-            const user = users.find((u) => u.id === review.userId)
-
-            return (
-              <AdminReviewCard key={review.id}
-                review={review}
-                feature={feature}
-                email={user?.email}
-                aspects={aspectsByType[review.feature.type] ?? []}
-                featureId={review.feature.id} name={review.feature.name}
-                type={review.feature.type} building={review.feature.building}
-                ratings={ratings} text={review.text}
-                photos={review.photos} createdAt={review.createdAt} 
-              />
-            );
-          })}
-        </div>
+        <FeatureFilter features={reviewCards} mode="reviews" />
       </Container>
     </main>
 

@@ -15,7 +15,7 @@ export type MapFeature = {
 export type MapReview = {
   id: number;
   featureId: number;
-  author: string;
+  authorName: string;
   scores: Prisma.JsonValue;
   text: string | null;
   photos: string[];
