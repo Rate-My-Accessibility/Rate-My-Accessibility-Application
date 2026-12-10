@@ -29,7 +29,7 @@ const viewSuggestPage = async () => {
               <thead>
                 <tr>
                   <th>Name</th>
-                  <th>Building</th>
+                  <th>Comments</th>
                   <th>Type</th>
                   <th>Location</th>
                   <th>Suggested By</th>
@@ -39,7 +39,7 @@ const viewSuggestPage = async () => {
                 {suggestions.map((s) => (
                   <tr key={s.id}>
                     <td>{s.name}</td>
-                    <td>{s.building}</td>
+                    <td>{s.comments}</td>
                     <td>{s.type}</td>
                     <td>
                       <ViewSuggestMapButton latitude={s.latitude} longitude={s.longitude}/>

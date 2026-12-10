@@ -27,7 +27,7 @@ const ViewSuggestMapButton = ({ latitude, longitude } : ButtonProps ) => {
           show={show} 
           onHide={() => setShow(false)} 
           centered
-          dialogClassName="fixed-modal"
+          dialogClassName="fixed-modal view-suggest-map-modal"
         >
             <Modal.Header closeButton>
                 <Modal.Title>Close</Modal.Title>

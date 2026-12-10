@@ -12,7 +12,7 @@ import { SuggestFeatureSchema } from '@/lib/validationSchemas';
 import dynamic from 'next/dynamic';
 import { useSession } from 'next-auth/react';
 
-const onSubmit = async (data: { name: string; building: string; longitude: number; latitude: number; type: string; }) => {
+const onSubmit = async (data: { name: string; comments?: string; longitude: number; latitude: number; type: string; }) => {
 
   // console.log(`onSubmit data: ${JSON.stringify(data, null, 2)}`);
   await suggestFeature(data);
@@ -79,13 +79,13 @@ const SuggestFeatureForm: React.FC = () => {
                   <div className="invalid-feedback">{errors.name?.message}</div>
                 </Form.Group>
                 <Form.Group>
-                  <Form.Label>Building</Form.Label>
-                  <input
-                    type="text"
-                    {...register('building')}
-                    className={`form-control ${errors.building ? 'is-invalid' : ''}`}
+                  <Form.Label>Comments (optional)</Form.Label>
+                  <textarea
+                    {...register('comments')}
+                    className={`form-control ${errors.comments ? 'is-invalid' : ''}`}
+                    rows={3}
                   />
-                  <div className="invalid-feedback">{errors.building?.message}</div>
+                  <div className="invalid-feedback">{errors.comments?.message}</div>
                 </Form.Group>
                 <Form.Group>
                   <Form.Label>Feature Type</Form.Label>

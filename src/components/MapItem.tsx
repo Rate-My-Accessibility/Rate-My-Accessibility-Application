@@ -5,7 +5,7 @@ import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import MarkerItem from '@/components/MarkerItem';
 import MarkerClusterGroup from 'react-leaflet-cluster';
-import { FaElevator } from 'react-icons/fa6';
+import { FaPerson } from 'react-icons/fa6';
 import L from 'leaflet';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { MapFeature } from '@/lib/types';
@@ -21,7 +21,7 @@ const createClusterIcon = (
 
   const html = renderToStaticMarkup(
     <div className="elevator-marker feature-cluster">
-      <FaElevator
+      <FaPerson
         size={ICON_SIZE}
         color="#ffffff"
       />
@@ -62,11 +62,13 @@ const ResizeMap = () => {
 
 type MapItemProps = {
   features: MapFeature[];
+  selectedFeatureId: number | null;
   onSelect: (feature: MapFeature) => void;
 };
 
 const MapItem = ({
   features,
+  selectedFeatureId,
   onSelect,
 }: MapItemProps) => {
   return (
@@ -102,6 +104,7 @@ const MapItem = ({
           <MarkerItem
             key={feature.id}
             feature={feature}
+            selected={feature.id === selectedFeatureId}
             onSelect={onSelect}
           />
         ))}
