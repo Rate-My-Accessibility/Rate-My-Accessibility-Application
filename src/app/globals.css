@@ -73,7 +73,7 @@ body {
   --rma-border: #000000;
   --rma-brand: #004730;
   --rma-page-bg: #f7fbf2;
-  /* was #dcebdc */
+  --rma-track: #E3E8E4; /* unfilled aspect bar progress */
 
   --nat-navbar-bg: rgb(0, 71, 48);
   --nat-navbar-bg-color: #004730;
@@ -148,7 +148,7 @@ body {
 
 .rma-aspectbar-progress {
   height: 10px;
-  background: var(--rma-border);
+  background: var(--rma-track);
   border-radius: 99999px;
   overflow: hidden;
 }
