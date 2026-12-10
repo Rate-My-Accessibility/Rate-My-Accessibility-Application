@@ -67,7 +67,7 @@ const ReviewCard = ({ review, feature, email, aspects, featureId, name, type, bu
                         ))}
                     </Carousel>
                 ) : (
-                    <PersonWheelchair className="w-100 h-auto p-2" color="gray" aria-hidden />
+                    <PersonWheelchair className="w-auto h-100 p-2 d-block mx-auto" color="gray" aria-hidden />
                 )}
                 <span className="rma-badge">{type.replaceAll("_", " ")}</span>
                 <span className="rma-email">{email}</span>
