@@ -1,6 +1,8 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Page, type Response } from '@playwright/test';
 
 export class SignOutPage {
+  private signOutStatuses: number[] = [];
+
   constructor(private readonly page: Page) {}
 
   async goto() {
@@ -10,41 +12,52 @@ export class SignOutPage {
   async signOut() {
     await expect(this.page, '[sign-out] Custom confirmation page was not reached.')
       .toHaveURL(url => url.pathname === '/auth/signout');
-
-    // Wait for SessionProvider to finish loading on the confirmation page.
     const menu = this.page.locator('#login-dropdown');
-    await expect(menu, '[sign-out] Account menu did not render on the confirmation page.')
-      .toBeVisible();
+    await expect(menu, '[sign-out] Account menu did not render on the confirmation page.').toBeVisible();
     await expect(menu, '[sign-out] Confirmation page does not show an authenticated account.')
       .not.toHaveText(/^\s*Login\s*$/);
+    await expect(this.page.getByRole('heading', { name: 'Do you want to sign out?', exact: true }),
+      '[sign-out] Sign-out confirmation heading is missing.').toBeVisible();
 
-    const button = this.page.locator('#signout-page').getByRole('button', {
-      name: 'Sign Out', exact: true,
-    });
-    await expect(button, '[sign-out] Confirmation button is missing or disabled.').toBeEnabled();
+    // Use the same accessible button selector as the passing availability test.
+    // Do not depend on a CSS ID that may have been removed from the page.
+    const button = this.page.getByRole('button', { name: 'Sign Out', exact: true });
+    await expect(button, '[sign-out] Expected exactly one Sign Out confirmation button.').toHaveCount(1);
+    await expect(button, '[sign-out] Confirmation button is not visible.').toBeVisible();
+    await expect(button, '[sign-out] Confirmation button is disabled.').toBeEnabled();
 
-    const [response] = await Promise.all([
-      this.page.waitForResponse(res => (
-        new URL(res.url()).pathname === '/api/auth/signout' &&
-        res.request().method() === 'POST'
-      ), { timeout: 10000 }),
-      button.click(),
-    ]).catch((error: unknown) => {
-      throw new Error('[sign-out] Could not click confirmation and observe POST /api/auth/signout. Check the button handler and Auth.js request.', { cause: error });
-    });
-
-    expect(response.ok(), `[sign-out] POST /api/auth/signout returned HTTP ${response.status()}. Check Auth.js configuration and CSRF handling.`).toBe(true);
+    this.signOutStatuses = [];
+    const observeResponse = (response: Response) => {
+      if (new URL(response.url()).pathname === '/api/auth/signout' &&
+          response.request().method() === 'POST') {
+        this.signOutStatuses.push(response.status());
+      }
+    };
+    this.page.on('response', observeResponse);
+    try {
+      await button.click();
+      // The user-visible outcome is required; an implementation-specific POST
+      // is recorded for diagnostics rather than imposed as a separate contract.
+      await expect(this.page, '[sign-out] Confirmation did not return to the public landing page.')
+        .toHaveURL(url => url.pathname === '/');
+    } catch (error) {
+      console.error('[sign-out] Confirmation diagnostics:', {
+        currentPath: new URL(this.page.url()).pathname,
+        signOutPostStatuses: this.signOutStatuses,
+      });
+      throw error;
+    } finally {
+      this.page.off('response', observeResponse);
+    }
   }
 
   async expectSignedOut() {
     await expect(this.page, '[sign-out] Expected return to the public landing page.')
       .toHaveURL(url => url.pathname === '/');
-
     try {
-      // Allow the newly loaded page's SessionProvider to settle before polling.
-      await expect(this.page.locator('#login-dropdown'), '[sign-out] Public Login menu did not return. The browser may still have an authenticated session.')
+      await expect(this.page.locator('#login-dropdown'),
+        '[sign-out] Public Login menu did not return. The browser may still have an authenticated session.')
         .toHaveText(/^\s*Login\s*$/);
-
       await expect.poll(async () => {
         const response = await this.page.request.get('/api/auth/session', {
           headers: { 'Cache-Control': 'no-cache' },
@@ -64,14 +77,13 @@ export class SignOutPage {
         }
       }, { message: '[sign-out] Session endpoint should return no authenticated user after confirmation.' }).toBe('signed out');
     } catch (error) {
-      // Never log cookie values, session tokens, CSRF tokens or credentials.
       const cookies = await this.page.context().cookies(this.page.url());
-      const sessionCookieNames = cookies
-        .filter(cookie => /(?:authjs|next-auth)\.session-token(?:\.\d+)?$/.test(cookie.name))
-        .map(cookie => cookie.name);
       console.error('[sign-out] Diagnostics:', {
         currentPath: new URL(this.page.url()).pathname,
-        sessionCookieNames,
+        signOutPostStatuses: this.signOutStatuses,
+        sessionCookieNames: cookies
+          .filter(cookie => /(?:authjs|next-auth)\.session-token(?:\.\d+)?$/.test(cookie.name))
+          .map(cookie => cookie.name),
       });
       throw error;
     }

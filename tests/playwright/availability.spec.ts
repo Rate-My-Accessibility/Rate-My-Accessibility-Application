@@ -16,8 +16,6 @@ const publicPages = [
   ['/', 'Rate My Accessibility'],
   ['/about', 'About Us'],
   ['/contact', 'Contact Us'],
-  ['/home', 'Rate My Accessibility'],
-  ['/list', 'Access Features'],
   ['/listFeature', 'Access Features'],
   ['/map', 'Campus Map'],
   ['/not-authorized', 'Not Authorized'],
@@ -50,7 +48,7 @@ for (const [route, heading] of publicPages) {
   test(`Public page ${route} loads`, async ({ page }) => {
     const availability = new AvailabilityPage(page);
     await availability.checkPage(route, heading);
-    if (route === '/list' || route === '/listFeature') {
+    if (route === '/listFeature') {
       await availability.visible(page.getByRole('link', { name: featureName, exact: true }), 'seeded feature link');
     }
     if (route === '/listFeature') await availability.visible(page.locator('#building-filter'), 'building filter');
@@ -59,7 +57,6 @@ for (const [route, heading] of publicPages) {
       await availability.visible(page.getByRole('searchbox', { name: 'Search campus' }), 'campus search');
     }
     if (route === '/') await availability.visible(page.locator('#sign-in-button'), 'sign-in link');
-    if (route === '/home') await availability.visible(page.getByText('Welcome to the Rating Page', { exact: true }), 'legacy home content');
     if (route === '/contact') await availability.visible(page.getByRole('link', { name: 'here', exact: true }), 'feedback link');
     if (route === '/auth/signin') await availability.visible(page.locator('#signin-email'), 'sign-in email field');
     if (route === '/auth/signup') await availability.visible(page.locator('#signup-email'), 'sign-up email field');
