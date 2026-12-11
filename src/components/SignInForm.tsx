@@ -13,7 +13,7 @@ type SignInFormProps = {
   idPrefix?: string;
 };
 
-export default function SignInForm({ onSuccess, signupHref, idPrefix = 'signin' } : SignInFormProps) {
+export default function SignInForm({ onSuccess, signupHref } : SignInFormProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 

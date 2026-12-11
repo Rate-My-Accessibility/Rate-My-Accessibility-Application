@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import MapSidebar from '@/components/MapSidebar';
 import type { MapFeature, MapReview } from '@/lib/types';
 import type { FeatureType } from '@prisma/client';
@@ -24,6 +24,17 @@ type CampusMapProps = {
 
 type Category = MapFeature['type'];
 
+const desktopQuery = '(min-width: 768px)';
+
+const subscribeToDesktop = (onChange: () => void) => {
+  const media = window.matchMedia(desktopQuery);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+};
+
+const getDesktopSnapshot = () => window.matchMedia(desktopQuery).matches;
+const getServerDesktopSnapshot = () => false;
+
 /* Convert ACCESSIBLE_PARKING to Accessible Parking */
 const formatType = (type: string) =>
   type
@@ -42,7 +53,13 @@ const CampusMap = ({
   aspects,
 }: CampusMapProps) => {
   const [selected, setSelected] = useState<MapFeature | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const isDesktop = useSyncExternalStore(
+    subscribeToDesktop,
+    getDesktopSnapshot,
+    getServerDesktopSnapshot,
+  );
+  const [sidebarPreference, setSidebarOpen] = useState<boolean | null>(null);
+  const sidebarOpen = sidebarPreference ?? isDesktop;
   const [detailsOpen, setDetailsOpen] = useState(false);
 
   const [search, setSearch] = useState('');
@@ -50,13 +67,6 @@ const CampusMap = ({
   const [hiddenTypes, setHiddenTypes] = useState<Set<Category>>(
     new Set()
   );
-
-  /* Open filters by default on desktop */
-  useEffect(() => {
-    setSidebarOpen(
-      window.matchMedia('(min-width: 768px)').matches
-    );
-  }, []);
 
   /* Generate categories and counts from database features */
   const categories = useMemo(() => {
@@ -134,16 +144,15 @@ const CampusMap = ({
     setHiddenTypes(new Set());
   };
 
-  /* Close feature details if a feature becomes filtered out */
-  useEffect(() => {
-    if (
-      selected &&
-      !filteredFeatures.some((feature) => feature.id === selected.id)
-    ) {
-      setSelected(null);
-      setDetailsOpen(false);
-    }
-  }, [selected, filteredFeatures]);
+  /* Reset a selection once it is no longer visible. This guarded render-time
+     adjustment makes React retry before committing stale feature details. */
+  if (
+    selected &&
+    !filteredFeatures.some((feature) => feature.id === selected.id)
+  ) {
+    setSelected(null);
+    setDetailsOpen(false);
+  }
 
   const select = (feature: MapFeature | null) => {
     setSelected(feature);
@@ -166,7 +175,7 @@ const CampusMap = ({
           className={`map-sidebar-toggle ${sidebarOpen ? 'panel-open' : ''}`}
           aria-expanded={sidebarOpen}
           aria-controls="campus-map-sidebar"
-          onClick={() => setSidebarOpen((previous) => !previous)}
+          onClick={() => setSidebarOpen(!sidebarOpen)}
         >
           {sidebarOpen ? 'Hide sidebar' : selected ? 'Show sidebar' : 'Show sidebar'}
           <span>{filteredFeatures.length}</span>
