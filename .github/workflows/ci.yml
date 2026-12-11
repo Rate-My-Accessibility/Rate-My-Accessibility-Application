@@ -91,14 +91,14 @@ jobs:
             );
 
             const requiredFields = [
-              "id",
-              "name",
-              "building",
-              "type",
-              "latitude",
-              "longitude",
-              "userId"
-            ];
+            "id",
+            "name",
+            "comments",
+            "type",
+            "latitude",
+            "longitude",
+            "userId"
+          ];
 
             for (const field of requiredFields) {
               if (!model.fields.some((f) => f.name === field)) {
