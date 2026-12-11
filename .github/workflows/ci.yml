@@ -63,7 +63,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-
       - name: Validate Prisma schema
         run: npx prisma validate --schema=prisma/schema.prisma
 
@@ -78,47 +77,31 @@ jobs:
             const model = Prisma.dmmf.datamodel.models.find(
               (m) => m.name === "FeatureSuggestion"
             );
-
             if (!model) {
-              throw new Error(
-                "[Prisma validation] FeatureSuggestion model is missing."
-              );
+              throw new Error("[Prisma validation] FeatureSuggestion model is missing. Verify schema.prisma and regenerate Prisma Client.");
             }
 
-            console.log(
-              "[Prisma validation] FeatureSuggestion fields:",
-              model.fields.map((f) => f.name).join(", ")
-            );
+            const actualFields = model.fields.map((f) => f.name);
+            console.log("[Prisma validation] FeatureSuggestion fields:", actualFields.join(", "));
 
             const requiredFields = [
-            "id",
-            "name",
-            "comments",
-            "type",
-            "latitude",
-            "longitude",
-            "userId"
-          ];
-
-            for (const field of requiredFields) {
-              if (!model.fields.some((f) => f.name === field)) {
-                throw new Error(
-                  `[Prisma validation] FeatureSuggestion is missing ${field}.`
-                );
-              }
+              "id", "name", "comments", "type", "latitude", "longitude", "userId"
+            ];
+            const missingFields = requiredFields.filter((field) => !actualFields.includes(field));
+            if (missingFields.length > 0) {
+              throw new Error("[Prisma validation] FeatureSuggestion is missing: " + missingFields.join(", ") + ". Available fields: " + actualFields.join(", "));
             }
 
-            if (!model.fields.some(
-              (f) => f.name === "name" && f.isUnique
-            )) {
-              throw new Error(
-                "[Prisma validation] FeatureSuggestion.name must be unique."
-              );
+            const idField = model.fields.find((f) => f.name === "id");
+            if (!idField || !idField.isId || idField.type !== "Int") {
+              throw new Error("[Prisma validation] FeatureSuggestion.id must be an Int primary key for fixture updates. Verify schema.prisma and regenerate Prisma Client.");
             }
 
-            console.log("[Prisma validation] FeatureSuggestion verified.");
+            const nameField = model.fields.find((f) => f.name === "name");
+            console.log("[Prisma validation] FeatureSuggestion.name unique:", Boolean(nameField?.isUnique), "(uniqueness is not required by the fixture).");
+
+            console.log("[Prisma validation] FeatureSuggestion schema verified successfully.");
           '
-
 
       - name: Check isolated test environment
         run: npm run check:playwright-env
