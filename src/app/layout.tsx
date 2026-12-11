@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "./globals.css";
-import Footer from '@/components/Footer';
 import NavBar from '@/components/Navbar';
 import Providers from './providers';
 import Subfooter from "@/components/Subfooter";
-import TopFooter from "@/components/TopFooter";
-import MiddleFooter from "@/components/MiddleFooter";
 
 
 const geistSans = Geist({
@@ -40,7 +37,7 @@ export default function RootLayout({
             {children}
           </div>
           <Subfooter />
-          <Footer />
+   
         </Providers>
       </body>
     </html>

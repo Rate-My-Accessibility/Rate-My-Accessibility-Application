@@ -8,6 +8,7 @@ import { auth } from "@/lib/auth";
 import ReviewListItem from "@/components/ReviewListItem";
 import { MapFeature } from "@/lib/types";
 import FeaturePhotoGallery from "@/components/FeaturePhotoGallery";
+import AddReviewButton from "@/components/AddReviewButton";
 
 
 const FeatureDetailPage = async ({ params }: { params: Promise<{ id: string }> }) => {
@@ -78,6 +79,11 @@ const FeatureDetailPage = async ({ params }: { params: Promise<{ id: string }> }
             : <span className="rma-empty">No ratings yet</span>}
         </div>
 
+        {/* add review */}
+        <div className="rma-detail-actions">
+          <AddReviewButton feature={mapFeature} aspects={aspects} buttonClassName="rma-detail-add-review" />
+        </div>
+
         <hr />
 
         {/* aspect breakdown */}
@@ -112,7 +118,6 @@ const FeatureDetailPage = async ({ params }: { params: Promise<{ id: string }> }
           </a>
         </section>
 
-        {/* review form here once built */}
       </Container>
     </main>
   );

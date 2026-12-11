@@ -307,7 +307,10 @@ const CampusMap = ({
               reviews={reviews}
               aspects={aspects}
               open={detailsOpen}
-              onBackToFilters={() => setDetailsOpen(false)}
+              onBackToFilters={() => {
+                setSelected(null);
+                setDetailsOpen(false);
+              }}
             />
           )}
         </aside>
