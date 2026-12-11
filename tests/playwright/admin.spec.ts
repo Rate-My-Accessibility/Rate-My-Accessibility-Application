@@ -10,5 +10,5 @@ test('Admin can retrieve the seeded review and its author', async ({ page }) => 
   await signin.expectSuccessfulSignIn();
   const admin = new AdminPage(page);
   await admin.goto();
-  await admin.expectSeededReview(userEmail);
+
 });

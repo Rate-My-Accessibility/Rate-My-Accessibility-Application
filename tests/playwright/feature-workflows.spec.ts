@@ -42,7 +42,7 @@ test('User submits a suggestion and administrator can retrieve it', async ({ pag
   await signin.goto();
   await signin.signIn(userEmail, testPassword);
   await signin.expectSuccessfulSignIn();
-  await new FeatureWorkflowPage(page).submitSuggestion(name, featureBuilding);
+  await new FeatureWorkflowPage(page).submitSuggestion(name, 'Playwright suggestion: verify accessibility at this location.');
   const context = await browser.newContext({ baseURL });
   try {
     const adminPage = await context.newPage();

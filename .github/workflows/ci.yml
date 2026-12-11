@@ -63,8 +63,62 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+
+      - name: Validate Prisma schema
+        run: npx prisma validate --schema=prisma/schema.prisma
+
       - name: Generate Prisma Client
-        run: npx prisma generate
+        run: npx prisma generate --schema=prisma/schema.prisma
+
+      - name: Verify FeatureSuggestion schema
+        run: |
+          npx tsx -e '
+            import { Prisma } from "@prisma/client";
+
+            const model = Prisma.dmmf.datamodel.models.find(
+              (m) => m.name === "FeatureSuggestion"
+            );
+
+            if (!model) {
+              throw new Error(
+                "[Prisma validation] FeatureSuggestion model is missing."
+              );
+            }
+
+            console.log(
+              "[Prisma validation] FeatureSuggestion fields:",
+              model.fields.map((f) => f.name).join(", ")
+            );
+
+            const requiredFields = [
+              "id",
+              "name",
+              "building",
+              "type",
+              "latitude",
+              "longitude",
+              "userId"
+            ];
+
+            for (const field of requiredFields) {
+              if (!model.fields.some((f) => f.name === field)) {
+                throw new Error(
+                  `[Prisma validation] FeatureSuggestion is missing ${field}.`
+                );
+              }
+            }
+
+            if (!model.fields.some(
+              (f) => f.name === "name" && f.isUnique
+            )) {
+              throw new Error(
+                "[Prisma validation] FeatureSuggestion.name must be unique."
+              );
+            }
+
+            console.log("[Prisma validation] FeatureSuggestion verified.");
+          '
+
 
       - name: Check isolated test environment
         run: npm run check:playwright-env
