@@ -1,4 +1,4 @@
-import { PrismaClient, Role, FeatureType } from '@prisma/client';
+import { PrismaClient, Role, FeatureType, type Prisma } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { hash } from 'bcrypt';
 import { requireIsolatedTestEnvironment } from '../../src/lib/testEnvironment';
@@ -23,10 +23,38 @@ async function seed() {
       update: review,
       create: { featureId: feature.id, userId: user.id, ...review },
     });
-    const suggestion = { ...location, userId: user.id };
-    await prisma.featureSuggestion.upsert({
-      where: { name: seededSuggestionName }, update: suggestion, create: { name: seededSuggestionName, ...suggestion },
-    });
+
+    console.log('[Playwright fixture seed] Seeding feature suggestion...');
+
+    const suggestion = {
+      name: seededSuggestionName,
+      type: FeatureType.ELEVATOR,
+      latitude: 21.2969,
+      longitude: -157.8183,
+      userId: user.id,
+      comments: 'Playwright seeded availability suggestion.',
+    } satisfies Prisma.FeatureSuggestionUncheckedCreateInput;
+
+    try {
+      const result = await prisma.featureSuggestion.upsert({
+        where: {
+          name: seededSuggestionName,
+        },
+        update: suggestion,
+        create: suggestion,
+      });
+
+      console.log(
+        `[Playwright fixture seed] Created or updated suggestion ID: ${result.id}`,
+      );
+    } catch (error) {
+      console.error(
+        '[Playwright fixture seed] Failed to seed FeatureSuggestion.',
+        error,
+      );
+      throw error;
+    }
+
   } finally {
     await prisma.$disconnect();
   }
