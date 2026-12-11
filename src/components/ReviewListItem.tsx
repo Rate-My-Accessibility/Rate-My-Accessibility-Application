@@ -21,7 +21,7 @@ const ReviewListItem = ({ review, aspects, isOwn, mapFeature }: ReviewListItemPr
     return (
         <article className="rma-review-list-item">
             <header className="d-flex justify-content-between align-items-center">
-                <span className="fw-semibold">{poster}</span>
+                {isOwn && <span className="fw-semibold">{poster}</span>}
                 <span className="rma-text-muted small">
                     {review.createdAt.toLocaleDateString("en-US", { month: "short", 
                     day: "numeric", 

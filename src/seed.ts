@@ -1,35 +1,10 @@
 import { prisma } from './lib/prisma';
-import { Role, FeatureType } from '@prisma/client';
-import { hash } from 'bcrypt';
+import { FeatureType } from '@prisma/client';
 import * as config from '../config/settings.development.json';
 import updateFeatureScore from "@/lib/updateScore";
 
 async function main() {
   console.log('Seeding the database');
-  const password = await hash('changeme', 10);
-  for (const account of config.defaultAccounts) {
-    const role = account.role as Role || Role.USER;
-    console.log(`  Creating user: ${account.email} with role: ${role}`);
-    const emailVerified = account.emailVerified
-        ? new Date(account.emailVerified)
-        : null;
-    if (emailVerified && Number.isNaN(emailVerified.getTime())) {
-      throw new Error(`Invalid verification date for ${account.email}`);
-    }
-    await prisma.user.upsert({
-      where: { email: account.email },
-      update: {
-        password,
-        emailVerified,
-      },
-      create: {
-        email: account.email,
-        password,
-        role,
-        emailVerified,
-      },
-    });
-  }
   for (const aspect of config.defaultFeatureAspects) {
   const type = aspect.type as FeatureType;
   console.log(`  Adding aspect for ${aspect.type} feature: ${aspect.aspectKey} [Weight: ${aspect.weight}%]`);
@@ -37,7 +12,7 @@ async function main() {
     where: {
       type_aspectKey: { type, aspectKey: aspect.aspectKey }
      },
-    update: {},
+    update: { label: aspect.label, weight: aspect.weight },
     create: {
       type,
       aspectKey: aspect.aspectKey,
@@ -52,7 +27,7 @@ for (const feature of config.defaultFeatures) {
       where: { sourceObjectId: feature.sourceObjectId },
       update: {},
       create: {
-        type: FeatureType.ELEVATOR,
+        type: feature.type as FeatureType,
         name: feature.name,
         building: feature.building,
         longitude: feature.longitude,
@@ -71,20 +46,6 @@ for (const feature of config.defaultFeatures) {
         file: image.file,
         altText: image.altText,
         priority: image.priority,
-      },
-    });
-  }
-  for (const review of config.defaultFeatureReviews) {
-    const feature = await prisma.feature.findUniqueOrThrow({ where: { sourceObjectId: review.sourceObjectId } });
-    const user = await prisma.user.findUniqueOrThrow({ where: { email: review.user } });
-    await prisma.review.upsert({
-      where: { featureId_userId: { featureId: feature.id, userId: user.id } },
-      update: {},
-      create: {
-        featureId: feature.id,
-        userId: user.id,
-        scores: review.scores,
-        text: review.text,
       },
     });
   }

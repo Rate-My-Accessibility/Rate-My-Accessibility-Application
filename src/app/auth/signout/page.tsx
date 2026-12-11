@@ -31,7 +31,7 @@ const SignOut = () => {
   };
 
   return (
-    <main className="rma-auth-page" id="signout-page">
+    <main className="rma-auth-page">
       <Container className="py-4">
         <Row className="justify-content-center">
           <Col xs={12} md={8} lg={5}>

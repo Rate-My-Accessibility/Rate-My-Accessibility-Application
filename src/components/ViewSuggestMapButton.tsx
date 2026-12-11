@@ -19,7 +19,7 @@ const ViewSuggestMapButton = ({ latitude, longitude } : ButtonProps ) => {
 
   return (
     <>
-        <Button onClick={() => setShow(true)}>
+        <Button className="auth-button" onClick={() => setShow(true)}>
             View on map
         </Button>
 
