@@ -36,12 +36,32 @@ async function seed() {
     } satisfies Prisma.FeatureSuggestionUncheckedCreateInput;
 
     try {
-      const result = await prisma.featureSuggestion.upsert({
-        where: {
-          name: seededSuggestionName,
-        },
-        update: suggestion,
-        create: suggestion,
+      const result = await prisma.$transaction(async (tx) => {
+        // The suggestion name is not necessarily unique. Find only the fixture
+        // owned by the dedicated test user, then update by its primary key.
+        const matches = await tx.featureSuggestion.findMany({
+          where: { name: seededSuggestionName, userId: user.id },
+          select: { id: true },
+          orderBy: { id: 'asc' },
+          take: 2,
+        });
+
+        if (matches.length > 1) {
+          throw new Error(
+            `[Playwright fixture seed] Multiple seeded suggestions match name "${seededSuggestionName}" and test user ID ${user.id}. ` +
+            'Inspect duplicate fixtures in the isolated playwright_test database before reseeding.',
+          );
+        }
+
+        const existing = matches[0];
+        if (existing) {
+          return tx.featureSuggestion.update({
+            where: { id: existing.id },
+            data: suggestion,
+          });
+        }
+
+        return tx.featureSuggestion.create({ data: suggestion });
       });
 
       console.log(
