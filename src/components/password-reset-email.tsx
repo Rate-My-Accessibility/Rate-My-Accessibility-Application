@@ -3,6 +3,8 @@ import * as React from 'react';
 export function PasswordResetEmail({ resetUrl }: { resetUrl: string }) {
   return (
     <html lang="en">
+      {/* Server-rendered email HTML intentionally uses a head element. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

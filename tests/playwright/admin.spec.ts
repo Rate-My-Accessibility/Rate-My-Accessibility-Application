@@ -1,7 +1,7 @@
 import { test } from '@playwright/test';
 import { SignInPage } from '../page-objects/SignInPage';
 import { AdminPage } from '../page-objects/AdminPage';
-import { adminEmail, userEmail, testPassword } from '../fixtures/accounts';
+import { adminEmail, testPassword } from '../fixtures/accounts';
 
 test('Admin can retrieve the seeded review and its author', async ({ page }) => {
   const signin = new SignInPage(page);

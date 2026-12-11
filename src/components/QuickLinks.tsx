@@ -19,7 +19,6 @@ import {
   ChatSquareText,
   PlusCircle,
   InfoCircle,
-  PersonCircle,
   PersonPlusFill,
   ArrowRight,
 } from 'react-bootstrap-icons';
