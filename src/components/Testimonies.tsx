@@ -31,7 +31,7 @@ const testimonies = [
     author: 'Example student testimony',
     image: '/campus2.jpg',
     button: 'Share Your Experience',
-    href: '/add',
+    href: '/contact',
   },
   {
     title: 'Building a Better Community',
@@ -40,7 +40,7 @@ const testimonies = [
     author: 'Example student testimony',
     image: '/campus3.jpg',
     button: 'Browse Reviews',
-    href: '/list',
+    href: '/listFeature',
   },
 ];
 
