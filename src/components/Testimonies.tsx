@@ -19,7 +19,7 @@ const testimonies = [
     title: 'Making Campus Accessible',
     description:
       'Being able to find accessible entrances and elevators before arriving on campus would make navigating between classes much easier.',
-    author: 'Example student testimony',
+    author: 'Jane Doe',
     image: '/campus1.jpg',
     button: 'Explore Campus',
     href: '/map',
@@ -28,7 +28,7 @@ const testimonies = [
     title: 'Every Voice Matters',
     description:
       'Sharing our experiences with campus accessibility can help bring attention to areas that need improvement and create a better environment for everyone.',
-    author: 'Example student testimony',
+    author: 'John Doe',
     image: '/campus2.jpg',
     button: 'Share Your Experience',
     href: '/contact',
@@ -37,7 +37,7 @@ const testimonies = [
     title: 'Building a Better Community',
     description:
       'Having a centralized platform for accessibility information would help students feel more confident and independent when navigating campus.',
-    author: 'Example student testimony',
+    author: 'IShowSpeed',
     image: '/campus3.jpg',
     button: 'Browse Reviews',
     href: '/listFeature',

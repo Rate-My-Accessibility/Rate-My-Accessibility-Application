@@ -133,39 +133,42 @@ const NavBar: React.FC = () => {
           </Nav>
 
           <Nav className="ms-auto align-items-lg-center">
-        
-            {session ? (
-              <NavDropdown
-                id="login-dropdown"
-                title={currentUser}
-              >
-                <NavDropdown.Item
-                  href="/api/auth/signout"
-                >
-                  <BoxArrowRight /> Sign Out
-                </NavDropdown.Item>
+  {session ? (
+    <NavDropdown
+      id="login-dropdown"
+      className="custom-login-dropdown"
+      title={currentUser}
+      align="end"
+    >
+      <NavDropdown.Item href="/api/auth/signout">
+        <BoxArrowRight className="me-2" />
+        Sign Out
+      </NavDropdown.Item>
 
-                <NavDropdown.Item
-                  href="/auth/change-password"
-                >
-                  <Lock /> Change Password
-                </NavDropdown.Item>
-              </NavDropdown>
-            ) : (
-              <NavDropdown
-                id="login-dropdown"
-                title="Login"
-              >
-                <NavDropdown.Item href="/auth/signin">
-                  <PersonFill /> Sign in
-                </NavDropdown.Item>
+      <NavDropdown.Item href="/auth/change-password">
+        <Lock className="me-2" />
+        Change Password
+      </NavDropdown.Item>
+    </NavDropdown>
+  ) : (
+    <NavDropdown
+      id="login-dropdown"
+      className="custom-login-dropdown"
+      title="Login"
+      align="end"
+    >
+      <NavDropdown.Item href="/auth/signin">
+        <PersonFill className="me-2" />
+        Sign In
+      </NavDropdown.Item>
 
-                <NavDropdown.Item href="/auth/signup">
-                  <PersonPlusFill /> Sign up
-                </NavDropdown.Item>
-              </NavDropdown>
-            )}
-          </Nav>
+      <NavDropdown.Item href="/auth/signup">
+        <PersonPlusFill className="me-2" />
+        Sign Up
+      </NavDropdown.Item>
+    </NavDropdown>
+  )}
+</Nav>
         </Navbar.Collapse>
       </Container>
     </Navbar>
