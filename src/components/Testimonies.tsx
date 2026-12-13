@@ -16,10 +16,10 @@ import {
 
 const testimonies = [
   {
-    title: 'Making Campus Accessible',
+    title: 'I Like The Map',
     description:
-      'Being able to find accessible entrances and elevators before arriving on campus would make navigating between classes much easier.',
-    author: 'Jane Doe',
+      'The map is really cool. I like how when the elevator features group together, clicking them splits them up. Being able to find accessible entrances and elevators before arriving on campus would make navigating between classes much easier.',
+    author: 'Student A',
     image: '/campus1.jpg',
     button: 'Explore Campus',
     href: '/map',
@@ -27,17 +27,17 @@ const testimonies = [
   {
     title: 'Every Voice Matters',
     description:
-      'Sharing our experiences with campus accessibility can help bring attention to areas that need improvement and create a better environment for everyone.',
-    author: 'John Doe',
+      'Great website! There are a couple issues like: dead images, code not sending to sign up, and blending colors with the background. Other than that, well done!',
+    author: 'Student B',
     image: '/campus2.jpg',
     button: 'Share Your Experience',
     href: '/contact',
   },
   {
-    title: 'Building a Better Community',
+    title: 'Looks Cool',
     description:
-      'Having a centralized platform for accessibility information would help students feel more confident and independent when navigating campus.',
-    author: 'IShowSpeed',
+      'The background in the homepage looks wonderful, however it kind of blends in with the font color. I also like the carousel for the quick links in the home page I think it looks really cool and I believe that it is much more convenient.',
+    author: 'Student C',
     image: '/campus3.jpg',
     button: 'Browse Reviews',
     href: '/listFeature',
