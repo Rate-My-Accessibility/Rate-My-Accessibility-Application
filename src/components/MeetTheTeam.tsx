@@ -22,31 +22,31 @@ import {
 
 const teamMembers = [
   {
-    name: 'Team Member 1',
-    role: 'Project Lead',
+    name: 'Nathan Leung',
+    role: 'Photo Taker, Software Developer',
     image: '/team/member1.jpg',
     description: 'Rate My Accessibility',
   },
   {
-    name: 'Team Member 2',
+    name: 'Mace Mori',
     role: 'Software Developer',
     image: '/team/member2.jpg',
     description: 'Rate My Accessibility',
   },
   {
-    name: 'Team Member 3',
-    role: 'UI/UX Designer',
+    name: 'Ian Kubo',
+    role: 'UI/UX Designer, Software Developer',
     image: '/team/member3.jpg',
     description: 'Rate My Accessibility',
   },
   {
-    name: 'Team Member 4',
+    name: 'Maximo Vicente',
     role: 'Software Developer',
     image: '/team/member4.jpg',
     description: 'Rate My Accessibility',
   },
   {
-    name: 'Team Member 5',
+    name: 'Donovan Tapper',
     role: 'Software Developer',
     image: '/team/member5.jpg',
     description: 'Rate My Accessibility',
